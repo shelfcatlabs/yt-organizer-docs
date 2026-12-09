@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Support &amp; FAQ — YouTube Playlist &amp; Channel Organizer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lang.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>YouTube Playlist Organizer</span></a>
+      <nav class="links">
+        <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
+        <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span></a>
+        <a href="./refund.html"><span data-lang="en">Refund</span><span data-lang="ja">返金ポリシー</span></a>
+        <a href="./support.html" class="is-current"><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <span class="lang-switch">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+        </span>
+      </nav>
+    </header>
+
+    <div data-lang="en">
+      <h1>Support &amp; FAQ</h1>
+      <p class="meta">Billing, License Activation, Troubleshooting &amp; Bug Reports</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card">
+        <strong>Q. Does it sync across multiple PCs / devices?</strong>
+        <p>By design, the extension is <strong>100% local-first</strong> to protect your privacy and require zero accounts or cloud servers. To move your notes, snapshots, channel groups, favorites, and settings to another PC, simply use <strong>Settings (⚙) → JSON Backup &amp; Non-Destructive Merge Restore</strong> (1 click). Optional end-to-end encrypted sync is being considered for v2.x.</p>
+      </div>
+      <div class="card">
+        <strong>Q. What happens to my notes and Trash if my Pro trial or subscription ends?</strong>
+        <p>Nothing is locked or deleted. Your quick notes, Trash restore, deleted-video title snapshots, and JSON backup remain permanently free under our Zero Data Hostage promise.</p>
+      </div>
+      <div class="card">
+        <strong>Q. How do I transfer my Pro license key to a new PC or cancel my subscription?</strong>
+        <p>Open <strong>Settings (⚙) → Plan &amp; License</strong> inside the extension to deactivate this device or open the Polar.sh Customer Portal to manage billing and cancellation.</p>
+      </div>
+
+      <h2 id="bug-report">Bug Report &amp; Contact</h2>
+      <p>For billing, refunds, or license issues, email us at <strong>support@example.com</strong> (replace with your support email before publishing). For bug reports, use the helper below to generate a pre-filled report email (or link your Google Form / Tally form URL).</p>
+    </div>
+
+    <div data-lang="ja">
+      <h1>サポート・FAQ・バグ報告</h1>
+      <p class="meta">課金・ライセンス認証・トラブルシューティング・不具合報告</p>
+
+      <h2>よくある質問（FAQ）</h2>
+      <div class="card">
+        <strong>Q. 複数の PC 間でデータを同期できますか？</strong>
+        <p>本拡張機能はプライバシー保護とアカウント不要の安全設計を最優先するため、<strong>完全ローカル設計</strong>を採用しています。別 PC へひとことメモ・スナップショット・チャンネルグループ・★お気に入り・設定を移行したい場合は、<strong>設定（⚙）→ JSON バックアップ ＆ 非破壊マージ復元</strong>で 1クリック移行できます（将来の v2.x で任意 E2E 同期も検討予定です）。</p>
+      </div>
+      <div class="card">
+        <strong>Q. アクティブ3日パス終了や Pro 解約後、作成したメモやゴミ箱はどうなりますか？</strong>
+        <p>データ人質ゼロの原則により、作成済みのひとことメモ・ゴミ箱復元・消滅動画スナップショット閲覧・JSON バックアップは永久無料でそのまま利用できます。</p>
+      </div>
+      <div class="card">
+        <strong>Q. 別 PC へのライセンス移行やサブスク解約はどうすればよいですか？</strong>
+        <p>拡張機能内の <strong>設定（⚙）→ プラン・ライセンス</strong> からこの端末の認証解除や、Polar.sh の請求・解約ポータルへ直接アクセスできます。</p>
+      </div>
+
+      <h2 id="bug-report">バグ報告・お問い合わせ</h2>
+      <p>課金・返金・ライセンスに関するお問い合わせは専用サポートメール（<strong>support@example.com</strong> ※公開前に差し替え）までご連絡ください。不具合報告は下のテンプレート作成ツール（または Google フォーム / Tally URL）をご利用ください。</p>
+    </div>
+
+    <div class="card">
+      <div class="form-row">
+        <label for="f-os">OS / Chrome Version</label>
+        <input id="f-os" type="text" placeholder="e.g. Windows 11 / Chrome 131">
+      </div>
+      <div class="form-row">
+        <label for="f-tab">Tab / Feature</label>
+        <select id="f-tab">
+          <option value="Videos / Playlist">Videos / Playlist (動画一覧)</option>
+          <option value="Watch Companion / Smart Assist">Watch Companion / Smart Assist (視聴サイクル)</option>
+          <option value="Channels / Watchlist / Feed">Channels / Watchlist / Feed (チャンネル)</option>
+          <option value="Oshi / History / Takeout">Oshi / History / Takeout (推し・履歴)</option>
+          <option value="Export / Archive / Captions">Export / Archive / Captions (出力・字幕)</option>
+          <option value="License / Billing">License / Billing (ライセンス・課金)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="f-desc">Steps to reproduce / Details (再現手順・症状)</label>
+        <textarea id="f-desc" rows="4" placeholder="1. Opened Watch Later...&#10;2. Clicked..."></textarea>
+      </div>
+      <button type="button" class="btn" id="btn-gen-mail">
+        <span data-lang="en">Open Pre-filled Report Email</span>
+        <span data-lang="ja">入力済み報告メールを作成</span>
+      </button>
+    </div>
+
+    <footer>
+      <span>© YouTube Playlist &amp; Channel Organizer</span>
+      <span><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a></span>
+    </footer>
+  </div>
+  <script>
+    document.getElementById('btn-gen-mail').addEventListener('click', function () {
+      var os = document.getElementById('f-os').value || navigator.userAgent;
+      var tab = document.getElementById('f-tab').value;
+      var desc = document.getElementById('f-desc').value || '';
+      var subj = encodeURIComponent('[YT Organizer Bug Report] ' + tab);
+      var body = encodeURIComponent('Environment: ' + os + '\nLanguage: ' + navigator.language + '\nArea: ' + tab + '\n\nDetails:\n' + desc);
+      window.location.href = 'mailto:support@example.com?subject=' + subj + '&body=' + body;
+    });
+  </script>
+</body>
+</html>

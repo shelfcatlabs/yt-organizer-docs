@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privacy Policy — YouTube Playlist &amp; Channel Organizer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lang.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>YouTube Playlist Organizer</span></a>
+      <nav class="links">
+        <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./privacy.html" class="is-current"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
+        <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span></a>
+        <a href="./refund.html"><span data-lang="en">Refund</span><span data-lang="ja">返金ポリシー</span></a>
+        <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <span class="lang-switch">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+        </span>
+      </nav>
+    </header>
+
+    <div data-lang="en">
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: 2026-12-09</p>
+      <div class="callout callout--ok">
+        <strong>Summary:</strong> We do not collect, transmit, sell, or analyze your YouTube playlists, watch history, Google Takeout files, quick notes, captions, or browsing activity. Everything is processed and stored 100% locally in your browser.
+      </div>
+      <h2>1. Local-First Data Storage</h2>
+      <p>All operational data — including playlist caches, deleted-video Trash backups, video snapshots, preserved thumbnails, subtitles/captions, quick notes, channel groups, 14-day trial watchlist, gamification stats, and Google Takeout imports — is stored exclusively in your browser's local storage (IndexedDB and localStorage). No developer-operated backend server receives this data.</p>
+      <h2>2. Network Requests &amp; Permissions</h2>
+      <ul>
+        <li><strong>Free / Trial usage (Zero external servers):</strong> When using the Free tier or the 3 Active-Day Pro Pass, the extension makes <strong>zero requests to external developer or analytics servers</strong>.</li>
+        <li><strong>YouTube Same-Origin Requests (<code>https://www.youtube.com/*</code>):</strong> Uses your active YouTube browser session solely to read and organize your playlists, subscriptions, captions, and history as explicitly triggered by you.</li>
+        <li><strong>Thumbnail Preservation (<code>https://i.ytimg.com/*</code>):</strong> Used strictly to fetch video thumbnail images directly from YouTube's image CDN into your local IndexedDB so thumbnails remain viewable even if videos are later deleted or made private.</li>
+        <li><strong>Optional Pro License Verification (<code>https://api.polar.sh/*</code>):</strong> Contacted <strong>only</strong> when you explicitly activate, periodically validate (every 7 days), or deactivate a paid Pro license key through Polar.sh (our Merchant of Record). Only your license key, organization ID, and generic browser platform label are sent. Offline usage continues seamlessly using the locally cached activation state.</li>
+      </ul>
+      <h2>3. No Analytics, Ads, or Tracking</h2>
+      <p>The extension contains no Google Analytics, Mixpanel, telemetry beacons, advertising SDKs, or remote code loading.</p>
+      <h2>4. Data Deletion &amp; Portability</h2>
+      <p>You can export all your personal settings, notes, snapshots, and groups anytime via the built-in 1-click JSON Backup, and delete all locally cached data via the extension settings or by uninstalling the extension.</p>
+      <h2>5. Contact</h2>
+      <p>For privacy inquiries, please contact us via the <a href="./support.html">Support page</a>.</p>
+    </div>
+
+    <div data-lang="ja">
+      <h1>プライバシーポリシー</h1>
+      <p class="meta">最終更新日: 2026年12月9日</p>
+      <div class="callout callout--ok">
+        <strong>要点：</strong>本拡張機能は、ユーザーの YouTube プレイリスト・視聴履歴・Google Takeout データ・ひとことメモ・字幕・閲覧行動を外部サーバーへ送信・収集・売却しません。すべてお使いのブラウザ内で完全ローカル処理されます。
+      </div>
+      <h2>1. 完全ローカル保存</h2>
+      <p>プレイリストキャッシュ、ゴミ箱退避データ、消滅動画スナップショット、保全サムネイル、字幕データ、ひとことメモ、チャンネルグループ、14日仮登録リスト、ゲーミフィケーション戦果、Google Takeout 解析データは、すべてお使いのブラウザ内（IndexedDB および localStorage）にのみ保存されます。開発者サーバーへ送信されることは一切ありません。</p>
+      <h2>2. 通信先と最小権限の用途</h2>
+      <ul>
+        <li><strong>無料版・アクティブ3日パス利用時（外部通信ゼロ）：</strong>無料機能およびトライアル利用時は、開発者や外部解析サーバーへの通信は一切発生しません。</li>
+        <li><strong>YouTube 同一オリジン通信（<code>https://www.youtube.com/*</code>）：</strong>ユーザーの明示的な操作に基づき、ログイン中のブラウザセッションでプレイリスト・登録チャンネル・字幕・履歴の読込および整理を行うためにのみ使用します。</li>
+        <li><strong>サムネイル実体保全（<code>https://i.ytimg.com/*</code>）：</strong>将来動画が削除・非公開になった際にもサムネイルを復元表示できるよう、YouTube 公式画像 CDN からローカル IndexedDB へ画像を保存する用途にのみ使用します。</li>
+        <li><strong>Pro ライセンス認証（<code>https://api.polar.sh/*</code>）：</strong>有料 Pro ライセンスキーをユーザーが明示的に入力・認証した時、認証済みキーの定期再検証（7日間隔）、および端末解除時<strong>のみ</strong>決済基盤 Polar.sh へ最小限の情報（ライセンスキー、組織ID、汎用ブラウザ環境ラベル）を送信します。オフライン時はローカル保持結果により継続利用できます。</li>
+      </ul>
+      <h2>3. トラッキング・広告・外部コードの不使用</h2>
+      <p>本拡張機能にはアクセス解析、テレメトリ、広告 SDK、外部 CDN からのスクリプト読み込みは一切含まれていません。</p>
+      <h2>4. データの持ち出し・削除</h2>
+      <p>設定・メモ・スナップショット・グループ等は拡張機能内の JSON バックアップ機能でいつでも持ち出しでき、設定画面のキャッシュ削除または拡張機能のアンインストールにより完全に消去できます。</p>
+      <h2>5. お問い合わせ</h2>
+      <p>プライバシーに関するお問い合わせは、<a href="./support.html">サポートページ</a>よりご連絡ください。</p>
+    </div>
+
+    <footer>
+      <span>© YouTube Playlist &amp; Channel Organizer</span>
+      <span><a href="./index.html">Home</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a> · <a href="./support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
