@@ -26,7 +26,7 @@
 
     <div data-lang="en">
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 2026-12-09</p>
+      <p class="meta">Last updated: 2026-12-10</p>
       <div class="callout callout--ok">
         <strong>Summary:</strong> We do not collect, transmit, sell, or analyze your YouTube playlists, watch history, Google Takeout files, quick notes, captions, or browsing activity. Everything is processed and stored 100% locally in your browser.
       </div>
@@ -35,9 +35,9 @@
       <h2>2. Network Requests &amp; Permissions</h2>
       <ul>
         <li><strong>Free / Trial usage (Zero external servers):</strong> When using the Free tier or the 3 Active-Day Pro Pass, the extension makes <strong>zero requests to external developer or analytics servers</strong>.</li>
-        <li><strong>YouTube Same-Origin Requests (<code>https://www.youtube.com/*</code>):</strong> Uses your active YouTube browser session solely to read and organize your playlists, subscriptions, captions, and history as explicitly triggered by you.</li>
+        <li><strong>YouTube Same-Origin Requests (<code>https://www.youtube.com/*</code>):</strong> Uses your active YouTube browser session solely to read and organize your playlists, subscriptions, captions, and history as explicitly triggered by you. Only if you turn on the &quot;Check for external changes automatically&quot; setting (off by default; before it turns on, you are shown what it does and asked to agree), the extension also loads the first page of a playlist when you open the panel, at most once every 5 minutes per playlist, to check whether the locally cached copy is still up to date. Only the playlist ID and your signed-in session authentication are sent, and only to YouTube.</li>
         <li><strong>Thumbnail Preservation (<code>https://i.ytimg.com/*</code>):</strong> Used strictly to fetch video thumbnail images directly from YouTube's image CDN into your local IndexedDB so thumbnails remain viewable even if videos are later deleted or made private.</li>
-        <li><strong>Optional Pro License Verification (<code>https://api.polar.sh/*</code>):</strong> Contacted <strong>only</strong> when you explicitly activate, periodically validate (every 7 days), or deactivate a paid Pro license key through Polar.sh (our Merchant of Record). Only your license key, organization ID, and generic browser platform label are sent. Offline usage continues seamlessly using the locally cached activation state.</li>
+        <li><strong>Optional Pro License Verification (<code>https://api.gumroad.com/*</code>):</strong> Contacted <strong>only</strong> when you explicitly activate a paid Pro license key, and when an activated key is periodically re-validated (every 7 days), to verify the key with Gumroad (our Merchant of Record). Only your license key and the product ID are sent. Deactivating a device only clears the activation stored in your browser and does not contact Gumroad. Offline usage continues seamlessly using the locally cached activation state.</li>
       </ul>
       <h2>3. No Analytics, Ads, or Tracking</h2>
       <p>The extension contains no Google Analytics, Mixpanel, telemetry beacons, advertising SDKs, or remote code loading.</p>
@@ -49,7 +49,7 @@
 
     <div data-lang="ja">
       <h1>プライバシーポリシー</h1>
-      <p class="meta">最終更新日: 2026年12月9日</p>
+      <p class="meta">最終更新日: 2026年12月10日</p>
       <div class="callout callout--ok">
         <strong>要点：</strong>本拡張機能は、ユーザーの YouTube プレイリスト・視聴履歴・Google Takeout データ・ひとことメモ・字幕・閲覧行動を外部サーバーへ送信・収集・売却しません。すべてお使いのブラウザ内で完全ローカル処理されます。
       </div>
@@ -58,9 +58,9 @@
       <h2>2. 通信先と最小権限の用途</h2>
       <ul>
         <li><strong>無料版・アクティブ3日パス利用時（外部通信ゼロ）：</strong>無料機能およびトライアル利用時は、開発者や外部解析サーバーへの通信は一切発生しません。</li>
-        <li><strong>YouTube 同一オリジン通信（<code>https://www.youtube.com/*</code>）：</strong>ユーザーの明示的な操作に基づき、ログイン中のブラウザセッションでプレイリスト・登録チャンネル・字幕・履歴の読込および整理を行うためにのみ使用します。</li>
+        <li><strong>YouTube 同一オリジン通信（<code>https://www.youtube.com/*</code>）：</strong>ユーザーの明示的な操作に基づき、ログイン中のブラウザセッションでプレイリスト・登録チャンネル・字幕・履歴の読込および整理を行うためにのみ使用します。設定「外部変更を自動で確認する」を有効にした場合に限り、パネル表示時などに、キャッシュの鮮度確認のため同じプレイリストにつき最大5分に1回、プレイリストの先頭ページを読み込みます（初期設定は無効。有効にする際に内容を説明し、同意を確認します）。このとき送信するのはプレイリスト ID とログイン中のセッションの認証情報のみで、送信先は YouTube のみです。</li>
         <li><strong>サムネイル実体保全（<code>https://i.ytimg.com/*</code>）：</strong>将来動画が削除・非公開になった際にもサムネイルを復元表示できるよう、YouTube 公式画像 CDN からローカル IndexedDB へ画像を保存する用途にのみ使用します。</li>
-        <li><strong>Pro ライセンス認証（<code>https://api.polar.sh/*</code>）：</strong>有料 Pro ライセンスキーをユーザーが明示的に入力・認証した時、認証済みキーの定期再検証（7日間隔）、および端末解除時<strong>のみ</strong>決済基盤 Polar.sh へ最小限の情報（ライセンスキー、組織ID、汎用ブラウザ環境ラベル）を送信します。オフライン時はローカル保持結果により継続利用できます。</li>
+        <li><strong>Pro ライセンス認証（<code>https://api.gumroad.com/*</code>）：</strong>有料 Pro ライセンスキーをユーザーが明示的に入力・認証した時、および認証済みキーの定期再検証（7日間隔）の時<strong>のみ</strong>、決済代行の Gumroad へ最小限の情報（ライセンスキー、商品ID）を送信します。端末の認証解除はブラウザ内の認証状態を消すだけで、Gumroad とは通信しません。オフライン時はローカル保持結果により継続利用できます。</li>
       </ul>
       <h2>3. トラッキング・広告・外部コードの不使用</h2>
       <p>本拡張機能にはアクセス解析、テレメトリ、広告 SDK、外部 CDN からのスクリプト読み込みは一切含まれていません。</p>
