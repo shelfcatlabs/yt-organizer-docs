@@ -31,7 +31,7 @@
       <h2>Frequently Asked Questions</h2>
       <div class="card">
         <strong>Q. Does it sync across multiple PCs / devices?</strong>
-        <p>By design, the extension is <strong>100% local-first</strong> to protect your privacy and require zero accounts or cloud servers. To move your notes, snapshots, channel groups, favorites, and settings to another PC, simply use <strong>Settings (⚙) → JSON Backup &amp; Non-Destructive Merge Restore</strong> (1 click). Optional end-to-end encrypted sync is being considered for v2.x.</p>
+        <p>By design, the extension <strong>stores your data in your browser</strong> to protect your privacy: it requires no account, and the developer runs no cloud server that receives your data. To move your notes, snapshots, channel groups, favorites, and settings to another PC, simply use <strong>Settings (⚙) → JSON Backup &amp; Non-Destructive Merge Restore</strong> (1 click). Optional end-to-end encrypted sync is being considered for v2.x.</p>
       </div>
       <div class="card">
         <strong>Q. What happens to my notes and Trash if my Pro trial or subscription ends?</strong>
@@ -53,7 +53,7 @@
       <h2>よくある質問（FAQ）</h2>
       <div class="card">
         <strong>Q. 複数の PC 間でデータを同期できますか？</strong>
-        <p>本拡張機能はプライバシー保護とアカウント不要の安全設計を最優先するため、<strong>完全ローカル設計</strong>を採用しています。別 PC へひとことメモ・スナップショット・チャンネルグループ・★お気に入り・設定を移行したい場合は、<strong>設定（⚙）→ JSON バックアップ ＆ 非破壊マージ復元</strong>で 1クリック移行できます（将来の v2.x で任意 E2E 同期も検討予定です）。</p>
+        <p>本拡張機能はプライバシー保護とアカウント不要の安全設計を最優先するため、<strong>データをこのブラウザ内に保存し、開発者のサーバーへは送らない設計</strong>です（同期用のサーバーもありません）。別 PC へひとことメモ・スナップショット・チャンネルグループ・★お気に入り・設定を移行したい場合は、<strong>設定（⚙）→ JSON バックアップ ＆ 非破壊マージ復元</strong>で 1クリック移行できます（将来の v2.x で任意 E2E 同期も検討予定です）。</p>
       </div>
       <div class="card">
         <strong>Q. アクティブ3日パス終了や Pro 解約後、作成したメモやゴミ箱はどうなりますか？</strong>
@@ -79,7 +79,7 @@
           <option value="Videos / Playlist">Videos / Playlist (動画一覧)</option>
           <option value="Watch Companion / Smart Assist">Watch Companion / Smart Assist (視聴サイクル)</option>
           <option value="Channels / Watchlist / Feed">Channels / Watchlist / Feed (チャンネル)</option>
-          <option value="Oshi / History / Takeout">Oshi / History / Takeout (推し・履歴)</option>
+          <option value="Channel Insights / History / Takeout">Channel Insights / History / Takeout (チャンネル分析・履歴)</option>
           <option value="Export / Archive / Captions">Export / Archive / Captions (出力・字幕)</option>
           <option value="License / Billing">License / Billing (ライセンス・課金)</option>
         </select>
@@ -94,6 +94,45 @@
       </button>
     </div>
 
+    <section id="uninstall">
+      <div data-lang="en">
+        <h2>Uninstall Feedback (Optional)</h2>
+        <p>Thank you for trying TubeShelf! Uninstalling automatically removes all local data stored by the extension in this browser. If you have 10 seconds, letting us know why you left helps us make TubeShelf better.</p>
+      </div>
+      <div data-lang="ja">
+        <h2>アンインストール時のフィードバック（任意）</h2>
+        <p>TubeShelf をお試しいただきありがとうございました。アンインストールすると、このブラウザ内に保存されていた拡張機能のデータも自動で削除されます。差し支えなければ、削除された理由を10秒ほどでお知らせいただけると改善の大きな助けになります。</p>
+      </div>
+      <div class="card">
+        <div class="form-row">
+          <label for="f-uninstall-reason">
+            <span data-lang="en">Main reason (optional)</span>
+            <span data-lang="ja">主な理由（任意）</span>
+          </label>
+          <select id="f-uninstall-reason">
+            <option value="Could not open on YouTube">Could not open on YouTube / YouTube 上で開けなかった</option>
+            <option value="Too complex or hard to use">Too complex or hard to use / 操作が分かりにくかった</option>
+            <option value="Did not work as expected / Bug">Did not work as expected / 期待どおりに動かなかった・不具合</option>
+            <option value="Missing a feature I needed">Missing a feature I needed / 欲しい機能がなかった</option>
+            <option value="Price / Pro plan">Price / Pro plan / 料金・Pro プラン</option>
+            <option value="Only needed it once (finished organizing)">Only needed it once / 整理が終わった・一時利用のみ</option>
+            <option value="Other">Other / その他</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="f-uninstall-note">
+            <span data-lang="en">Comment (optional)</span>
+            <span data-lang="ja">ひとことコメント（任意）</span>
+          </label>
+          <textarea id="f-uninstall-note" rows="3" placeholder="What could we improve? / 改善してほしい点などがあればご記入ください"></textarea>
+        </div>
+        <button type="button" class="btn btn--ghost" id="btn-uninstall-mail">
+          <span data-lang="en">Send Optional Feedback Email</span>
+          <span data-lang="ja">フィードバックメールを作成（任意）</span>
+        </button>
+      </div>
+    </section>
+
     <footer>
       <span>© TubeShelf — Playlist &amp; Channel Organizer for YouTube</span>
       <span><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a></span>
@@ -106,6 +145,13 @@
       var desc = document.getElementById('f-desc').value || '';
       var subj = encodeURIComponent('[TubeShelf Bug Report] ' + tab);
       var body = encodeURIComponent('Environment: ' + os + '\nLanguage: ' + navigator.language + '\nArea: ' + tab + '\n\nDetails:\n' + desc);
+      window.location.href = 'mailto:shelfcatlabs@gmail.com?subject=' + subj + '&body=' + body;
+    });
+    document.getElementById('btn-uninstall-mail').addEventListener('click', function () {
+      var reason = document.getElementById('f-uninstall-reason').value;
+      var note = document.getElementById('f-uninstall-note').value || '';
+      var subj = encodeURIComponent('[TubeShelf Uninstall Feedback] ' + reason);
+      var body = encodeURIComponent('Reason: ' + reason + '\nLanguage: ' + navigator.language + '\n\nComment:\n' + note);
       window.location.href = 'mailto:shelfcatlabs@gmail.com?subject=' + subj + '&body=' + body;
     });
   </script>
