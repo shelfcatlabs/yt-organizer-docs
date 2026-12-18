@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Support &amp; FAQ — TubeShelf — Playlist &amp; Channel Organizer for YouTube</title>
+  <title>Support &amp; FAQ — ShelfCat — Playlist &amp; Channel Organizer for YouTube</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./lang.js" defer></script>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>TubeShelf</span></a>
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat</span></a>
       <nav class="links">
         <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
         <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
@@ -85,8 +85,26 @@
         </select>
       </div>
       <div class="form-row">
+        <label for="f-kind">What kind of problem? (不具合の種類)</label>
+        <select id="f-kind">
+          <option value="">(choose / 選んでください)</option>
+          <option value="Wrong display">Wrong display (表示がおかしい)</option>
+          <option value="No response when pressed">No response when pressed (押しても反応しない)</option>
+          <option value="Numbers do not match">Numbers do not match (数や件数が合わない)</option>
+          <option value="Slow or frozen">Slow or frozen (遅い・止まる)</option>
+          <option value="Other">Other (その他)</option>
+        </select>
+      </div>
+      <div class="form-row">
         <label for="f-desc">Steps to reproduce / Details (再現手順・症状)</label>
         <textarea id="f-desc" rows="4" placeholder="1. Opened Watch Later...&#10;2. Clicked..."></textarea>
+      </div>
+      <div class="form-row" id="env-from-ext" hidden>
+        <label>
+          <span data-lang="en">Info sent from the extension (will be included in the email)</span>
+          <span data-lang="ja">拡張機能から受け取った情報（メール本文に入ります）</span>
+        </label>
+        <div id="env-from-ext-text" style="font-size:13px;opacity:.85;word-break:break-word"></div>
       </div>
       <button type="button" class="btn" id="btn-gen-mail">
         <span data-lang="en">Open Pre-filled Report Email</span>
@@ -94,64 +112,175 @@
       </button>
     </div>
 
+    <section id="status">
+      <div data-lang="en">
+        <h2>📡 Known Issues &amp; Service Status</h2>
+        <div class="card">
+          <div class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>All Systems Normal</div>
+          <p class="status-meta">Last verified: 2026-12-15 · Static status page (no automatic background polling from the extension)</p>
+          <p>There are currently no known critical outages affecting YouTube playlist loading, local storage, or Gumroad license verification.</p>
+          <ul>
+            <li><strong>YouTube UI / API changes:</strong> Because ShelfCat operates directly on <code>www.youtube.com</code>, major YouTube layout or API updates can occasionally cause temporary loading failures. When an issue is confirmed, workarounds and fix ETAs will be posted here first.</li>
+            <li><strong>HTTP 429 rate limits:</strong> Temporary throttling during large bulk moves/deletes is normal YouTube protection. Wait 2–3 minutes and click <strong>▶ Resume</strong>.</li>
+            <li><strong>Ad blockers / privacy shields:</strong> If Pro key activation fails, ensure <code>api.gumroad.com</code> is not blocked by Brave Shields or similar blockers.</li>
+          </ul>
+          <p style="margin-bottom:0;">Still having trouble? Check <a href="#troubleshoot">10-Second Troubleshooting</a> below or send a report via <a href="#bug-report">Bug Report &amp; Contact</a>.</p>
+        </div>
+      </div>
+      <div data-lang="ja">
+        <h2>📡 既知の不具合・最新ステータス</h2>
+        <div class="card">
+          <div class="status-pill status-pill--ok"><span class="status-dot" aria-hidden="true"></span>正常稼働中（重大な障害なし）</div>
+          <p class="status-meta">最終確認日：2026-12-15 · 静的ステータスページ（拡張機能からの自動バックグラウンド通信はありません）</p>
+          <p>現在、YouTube プレイリスト読み込み・ローカル保存・Gumroad ライセンス認証に影響する重大な不具合は確認されていません。</p>
+          <ul>
+            <li><strong>YouTube の仕様変更・UI 更新時：</strong>本拡張機能は <code>www.youtube.com</code> 上で直接動作するため、YouTube 側の大きな仕様変更直後に一時的な読み込み失敗が起きることがあります。障害を確認した場合は、回避策と修正予定をこの欄に最優先で掲載します。</li>
+            <li><strong>HTTP 429（一時的な回数制限）：</strong>大量の移動・削除を連続実行した際の自動停止は YouTube 側の保護動作です。2〜3分待ってから<strong>「▶ 再開」</strong>を押してください。</li>
+            <li><strong>広告ブロッカー・プライバシー保護機能：</strong>Pro ライセンス認証に失敗する場合は、Brave Shields 等で <code>api.gumroad.com</code> が遮断されていないかご確認ください。</li>
+          </ul>
+          <p style="margin-bottom:0;">解決しない場合は、下の<a href="#troubleshoot">10秒トラブルシューティング</a>を確認するか、<a href="#bug-report">バグ報告・お問い合わせ</a>からご連絡ください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="troubleshoot">
+      <div data-lang="en">
+        <h2>🛟 10-Second Troubleshooting (6 Common Issues)</h2>
+        <div class="ts-grid">
+          <div class="card ts-card">
+            <strong>1. Panel does not open / red folder icon is missing</strong>
+            <p><span class="ts-badge">Cause</span> The YouTube tab was opened before installing or updating the extension, or you are on a non-YouTube page.</p>
+            <p><span class="ts-badge ts-badge--fix">10s Fix</span> Open <code>www.youtube.com</code>, reload the tab once (<code>F5</code>), then click the red folder icon or press <code>Alt + Shift + Y</code>.</p>
+          </div>
+          <div class="card ts-card">
+            <strong>2. Auto-paused with HTTP 429 rate limit</strong>
+            <p><span class="ts-badge">Cause</span> YouTube temporarily throttled rapid move/delete requests (normal safety protection).</p>
+            <p><span class="ts-badge ts-badge--fix">10s Fix</span> Your remaining queue is safely preserved. Wait 2–3 minutes and click <strong>▶ Resume</strong> at the bottom.</p>
+          </div>
+          <div class="card ts-card">
+            <strong>3. Playlist will not load or shows 0 videos</strong>
+            <p><span class="ts-badge">Cause</span> You are signed out of YouTube, temporarily offline, or a filter is hiding all rows.</p>
+            <p><span class="ts-badge ts-badge--fix">10s Fix</span> Confirm you are signed in to YouTube, click <strong>Reset</strong> in Filters, then click <strong>↻ Refresh</strong>.</p>
+          </div>
+          <div class="card ts-card">
+            <strong>4. Want to restore deleted videos or unsubscribed channels</strong>
+            <p><span class="ts-badge">Cause</span> Deletions and unsubscribes are automatically backed up to Trash first.</p>
+            <p><span class="ts-badge ts-badge--fix">10s Fix</span> Open the <strong>🗑 Trash</strong> tab (or Channels → <strong>⚙ Manage ▾</strong> → Channel Trash), select items, and click <strong>↩ Restore</strong>.</p>
+          </div>
+          <div class="card ts-card">
+            <strong>5. Pro license key activation fails</strong>
+            <p><span class="ts-badge">Cause</span> Brave Shields / ad blocker blocked <code>api.gumroad.com</code>, or the 3-device limit was reached / refunded.</p>
+            <p><span class="ts-badge ts-badge--fix">10s Fix</span> Allow <code>api.gumroad.com</code> and retry, or check your key status via the Gumroad receipt link in Settings (⚙).</p>
+          </div>
+          <div class="card ts-card">
+            <strong>6. UI feels heavy or sluggish with large playlists</strong>
+            <p><span class="ts-badge">Cause</span> Rendering thousands of cards and thumbnails at once increases browser memory use.</p>
+            <p><span class="ts-badge ts-badge--fix">10s Fix</span> Enable <strong>Low-Memory Mode</strong> in Settings (⚙) and use <strong>Trim temporary cache</strong> under Storage (notes and Trash stay untouched).</p>
+          </div>
+        </div>
+      </div>
+      <div data-lang="ja">
+        <h2>🛟 10秒トラブルシューティング（典型症状 6選）</h2>
+        <div class="ts-grid">
+          <div class="card ts-card">
+            <strong>1. パネルが開かない・赤いアイコンが出ない</strong>
+            <p><span class="ts-badge">原因</span> 拡張機能の導入・更新前から開いていた YouTube タブ、または YouTube 以外のページにいます。</p>
+            <p><span class="ts-badge ts-badge--fix">10秒で直す</span> <code>www.youtube.com</code> を開いた状態でタブを1回再読み込み（<code>F5</code>）し、右上の赤いフォルダアイコンまたは <code>Alt + Shift + Y</code> を押してください。</p>
+          </div>
+          <div class="card ts-card">
+            <strong>2. HTTP 429 で処理が自動停止した</strong>
+            <p><span class="ts-badge">原因</span> 短時間に大量の移動・削除を送ったため YouTube 側が一時制限をかけました（異常ではありません）。</p>
+            <p><span class="ts-badge ts-badge--fix">10秒で直す</span> 残りの動画は予約キューに保持されています。2〜3分待ってから画面下部の <strong>「▶ 再開」</strong> を押すと続きから処理されます。</p>
+          </div>
+          <div class="card ts-card">
+            <strong>3. プレイリストや動画が読み込めない・0件になる</strong>
+            <p><span class="ts-badge">原因</span> YouTube に未ログイン、通信の一時不調、または直前のフィルタ条件が残っています。</p>
+            <p><span class="ts-badge ts-badge--fix">10秒で直す</span> YouTube にログイン済みか確認し、フィルタの <strong>「リセット」</strong> を押してから <strong>「↻ 最新を再取得」</strong> を実行してください。</p>
+          </div>
+          <div class="card ts-card">
+            <strong>4. 消した動画・解除したチャンネルを元に戻したい</strong>
+            <p><span class="ts-badge">原因</span> 削除や登録解除は安全のため自動でゴミ箱へ退避されています。</p>
+            <p><span class="ts-badge ts-badge--fix">10秒で直す</span> 動画は <strong>「🗑 ゴミ箱」</strong> タブ、チャンネルは <strong>「チャンネル」タブ →「⚙ 管理 ▾」→「チャンネルゴミ箱」</strong> から選んで <strong>「↩ 復元」</strong> を押してください。</p>
+          </div>
+          <div class="card ts-card">
+            <strong>5. Pro ライセンスキー認証に失敗する</strong>
+            <p><span class="ts-badge">原因</span> Brave Shields 等の広告ブロッカーによる <code>api.gumroad.com</code> 遮断、または認証回数（3台上限）到達・返金済みです。</p>
+            <p><span class="ts-badge ts-badge--fix">10秒で直す</span> <code>api.gumroad.com</code> への通信を許可して再試行するか、設定（⚙）の Gumroad 領収書リンクでキー状態を確認してください。</p>
+          </div>
+          <div class="card ts-card">
+            <strong>6. 動画が多すぎて画面が重い・動作が遅い</strong>
+            <p><span class="ts-badge">原因</span> 数千件の動画や大量のサムネを一括描画しているためブラウザ負荷が上がっています。</p>
+            <p><span class="ts-badge ts-badge--fix">10秒で直す</span> 設定（⚙）で <strong>「省メモリーモード」</strong> を ON にし、必要に応じて「データ管理」から <strong>一時キャッシュ軽量化</strong> を実行してください（メモやゴミ箱は消えません）。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="uninstall">
       <div data-lang="en">
         <h2>Uninstall Feedback (Optional)</h2>
-        <p>Thank you for trying TubeShelf! Uninstalling automatically removes all local data stored by the extension in this browser. If you have 10 seconds, letting us know why you left helps us make TubeShelf better.</p>
+        <p>Thank you for trying ShelfCat! Uninstalling automatically removes all local data stored by the extension in this browser. If you have 10 seconds, letting us know why you left helps us make ShelfCat better.</p>
       </div>
       <div data-lang="ja">
         <h2>アンインストール時のフィードバック（任意）</h2>
-        <p>TubeShelf をお試しいただきありがとうございました。アンインストールすると、このブラウザ内に保存されていた拡張機能のデータも自動で削除されます。差し支えなければ、削除された理由を10秒ほどでお知らせいただけると改善の大きな助けになります。</p>
+        <p>ShelfCat をお試しいただきありがとうございました。アンインストールすると、このブラウザ内に保存されていた拡張機能のデータも自動で削除されます。差し支えなければ、削除された理由を10秒ほどでお知らせいただけると改善の大きな助けになります。</p>
       </div>
       <div class="card">
-        <div class="form-row">
-          <label for="f-uninstall-reason">
-            <span data-lang="en">Main reason (optional)</span>
-            <span data-lang="ja">主な理由（任意）</span>
-          </label>
-          <select id="f-uninstall-reason">
-            <option value="Could not open on YouTube">Could not open on YouTube / YouTube 上で開けなかった</option>
-            <option value="Too complex or hard to use">Too complex or hard to use / 操作が分かりにくかった</option>
-            <option value="Did not work as expected / Bug">Did not work as expected / 期待どおりに動かなかった・不具合</option>
-            <option value="Missing a feature I needed">Missing a feature I needed / 欲しい機能がなかった</option>
-            <option value="Price / Pro plan">Price / Pro plan / 料金・Pro プラン</option>
-            <option value="Only needed it once (finished organizing)">Only needed it once / 整理が終わった・一時利用のみ</option>
-            <option value="Other">Other / その他</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <label for="f-uninstall-note">
-            <span data-lang="en">Comment (optional)</span>
-            <span data-lang="ja">ひとことコメント（任意）</span>
-          </label>
-          <textarea id="f-uninstall-note" rows="3" placeholder="What could we improve? / 改善してほしい点などがあればご記入ください"></textarea>
-        </div>
-        <button type="button" class="btn btn--ghost" id="btn-uninstall-mail">
-          <span data-lang="en">Send Optional Feedback Email</span>
-          <span data-lang="ja">フィードバックメールを作成（任意）</span>
-        </button>
+        <p>
+          <span data-lang="en">A short survey (one required question, about 10 seconds). No email address or login is collected.</span>
+          <span data-lang="ja">アンケートは1問必須・約10秒です。メールアドレスの入力やログインは不要です。</span>
+        </p>
+        <a class="btn btn--ghost" id="btn-uninstall-form" href="https://forms.gle/21GA8qsFXke4fCgY9" target="_blank" rel="noopener noreferrer">
+          <span data-lang="en">Open the feedback form (optional)</span>
+          <span data-lang="ja">フィードバックフォームを開く（任意）</span>
+        </a>
       </div>
     </section>
 
     <footer>
-      <span>© TubeShelf — Playlist &amp; Channel Organizer for YouTube</span>
+      <span>© ShelfCat — Playlist &amp; Channel Organizer for YouTube</span>
       <span><a href="./index.html">Home</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a></span>
     </footer>
   </div>
   <script>
+    // 拡張機能から開いたときだけ付く URL の情報（版・言語・プラン・直近エラー）を読む。
+    // URL は他人が作れるので、決まった項目だけを短く切って、文字としてだけ扱う（HTML にしない）
+    var extEnv = (function () {
+      var out = [];
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var items = [['ver', 'Extension'], ['tier', 'License Tier'], ['plan', 'Plan'], ['lang', 'Extension language'], ['screen', 'Screen'], ['kind', 'Kind'], ['errCount', 'Recent errors'], ['lastErr', 'Last error']];
+        items.forEach(function (it) {
+          var v = q.get(it[0]);
+          if (!v) return;
+          v = String(v).replace(/[^\w.:\-\[\] ]/g, '').slice(0, 60);
+          if (v) out.push(it[1] + ': ' + (it[0] === 'ver' ? 'v' + v : v));
+        });
+      } catch (_e) {}
+      return out;
+    })();
+    if (extEnv.length > 0) {
+      document.getElementById('env-from-ext-text').textContent = extEnv.join(' / ');
+      document.getElementById('env-from-ext').hidden = false;
+    }
+    // 拡張機能の「🐞 この画面の不具合」から開いたとき、画面と種類を最初から選んでおく（決まった値だけを受け取る）
+    (function () {
+      try {
+        var q = new URLSearchParams(window.location.search);
+        var tabBy = { triage: 'Videos / Playlist', oshi: 'Channel Insights / History / Takeout', share: 'Channel Insights / History / Takeout', caption: 'Export / Archive / Captions' };
+        var kindBy = { display: 'Wrong display', noreact: 'No response when pressed', count: 'Numbers do not match', slow: 'Slow or frozen', other: 'Other' };
+        var sc = q.get('screen'), kd = q.get('kind');
+        if (sc && Object.prototype.hasOwnProperty.call(tabBy, sc)) document.getElementById('f-tab').value = tabBy[sc];
+        if (kd && Object.prototype.hasOwnProperty.call(kindBy, kd)) document.getElementById('f-kind').value = kindBy[kd];
+      } catch (_e) {}
+    })();
     document.getElementById('btn-gen-mail').addEventListener('click', function () {
       var os = document.getElementById('f-os').value || navigator.userAgent;
       var tab = document.getElementById('f-tab').value;
+      var kind = document.getElementById('f-kind').value || '';
       var desc = document.getElementById('f-desc').value || '';
-      var subj = encodeURIComponent('[TubeShelf Bug Report] ' + tab);
-      var body = encodeURIComponent('Environment: ' + os + '\nLanguage: ' + navigator.language + '\nArea: ' + tab + '\n\nDetails:\n' + desc);
-      window.location.href = 'mailto:shelfcatlabs@gmail.com?subject=' + subj + '&body=' + body;
-    });
-    document.getElementById('btn-uninstall-mail').addEventListener('click', function () {
-      var reason = document.getElementById('f-uninstall-reason').value;
-      var note = document.getElementById('f-uninstall-note').value || '';
-      var subj = encodeURIComponent('[TubeShelf Uninstall Feedback] ' + reason);
-      var body = encodeURIComponent('Reason: ' + reason + '\nLanguage: ' + navigator.language + '\n\nComment:\n' + note);
+      var subj = encodeURIComponent('[ShelfCat Bug Report] ' + tab);
+      var body = encodeURIComponent('Environment: ' + os + '\nLanguage: ' + navigator.language + '\n' + (extEnv.length ? extEnv.join('\n') + '\n' : '') + 'Area: ' + tab + (kind ? '\nKind: ' + kind : '') + '\n\nDetails:\n' + desc);
       window.location.href = 'mailto:shelfcatlabs@gmail.com?subject=' + subj + '&body=' + body;
     });
   </script>

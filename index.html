@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>TubeShelf — Playlist &amp; Channel Organizer for YouTube — Official Docs &amp; Plans</title>
+  <title>ShelfCat — Playlist &amp; Channel Organizer for YouTube — Official Docs &amp; Plans</title>
   <link rel="stylesheet" href="./style.css">
   <script src="./lang.js" defer></script>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>TubeShelf</span></a>
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat</span></a>
       <nav class="links">
         <a href="./index.html" class="is-current"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
         <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
@@ -25,12 +25,97 @@
     </header>
 
     <div data-lang="en">
-      <h1>Reclaim Your YouTube Watch Later &amp; Video Memory — Stored in Your Browser</h1>
-      <p class="meta">Chrome Extension (Manifest V3) · 11 Languages · No Tracking · No Account Required</p>
-      <div class="callout callout--ok">
-        <strong>Zero Data Hostage Promise:</strong> All your playlists cache, quick notes, deleted-video snapshots, Trash restore, and 1-click JSON backups stay in your browser and remain permanently free — even if you cancel Pro or finish a trial.
+      <section class="hero">
+        <span class="hero-badge">Chrome Extension (Manifest V3) · 11 Languages · Local-First</span>
+        <h1>Reclaim Your YouTube Watch Later &amp; Video Memory — Stored in Your Browser</h1>
+        <p class="hero-lead">Bulk-sort playlists, preserve titles &amp; thumbnails of deleted videos, and organize subscriptions — with no account, no tracking, and zero data hostage.</p>
+        <div class="hero-cta-row">
+          <!-- UX-87: Replace placeholder URL with the published Chrome Web Store listing URL after launch -->
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
+          <a class="btn btn--ghost" href="#compare-en">Compare Free vs Pro</a>
+          <a class="btn btn--ghost" href="./support.html#status">Service Status</a>
+        </div>
+        <p class="hero-cta-note">Works on Chrome, Edge, Brave, and Vivaldi. Free core features forever — optional Pro starts with a no-card 3 Active-Day Pass.</p>
+      </section>
+
+      <h2>3 Core Benefits</h2>
+      <div class="grid-3">
+        <div class="card benefit-card">
+          <div class="benefit-icon" aria-hidden="true">⚡</div>
+          <strong>Bulk-Clean Watch Later Safely</strong>
+          <p>Filter by duration, watch status, channel, or memo, then move or delete in bulk. Every deletion is backed up to local Trash for 1-click restore.</p>
+        </div>
+        <div class="card benefit-card">
+          <div class="benefit-icon" aria-hidden="true">🗂</div>
+          <strong>Never Lose Deleted Video Memory</strong>
+          <p>Keep local quick notes, deleted-video title snapshots, and offline thumbnail archives so vanished videos never turn into mysterious blank rows.</p>
+        </div>
+        <div class="card benefit-card">
+          <div class="benefit-icon" aria-hidden="true">🔒</div>
+          <strong>100% Local-First &amp; Zero Tracking</strong>
+          <p>No sign-up, no developer cloud server, and zero external requests in Free mode. Export or merge-restore all your data anytime via 1-click JSON backup.</p>
+        </div>
       </div>
-      <p>Your data is stored on your device and is never sent to the developer’s servers; there is no analytics or tracking. The extension talks only to YouTube, to YouTube’s image server (<code>i.ytimg.com</code>) to save thumbnails, and to Gumroad (<code>api.gumroad.com</code>) only when you activate a Pro license. See the <a href="./privacy.html">Privacy Policy</a> for details.</p>
+
+      <h2 id="compare-en">Free / 3-Day Pass / Pro Comparison</h2>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Free</th>
+              <th>3-Day Pass</th>
+              <th>Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Core sorting, search, notes, Trash &amp; JSON backup</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>CSV / TSV / Markdown export</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>Watch Companion &amp; all character skins</td>
+              <td class="cmp-no">×</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>Thumbnail archive &amp; HTML/ZIP gallery</td>
+              <td class="cmp-no">×</td>
+              <td class="cmp-cap">Up to 20</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>Save transcripts (SRT / VTT / TXT)</td>
+              <td class="cmp-cap">1 a day</td>
+              <td class="cmp-cap">Up to 10</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>AI-ready formatting</td>
+              <td class="cmp-no">×</td>
+              <td class="cmp-cap">Up to 10</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>Fast Triage, Tab Stash &amp; unlimited trial subs</td>
+              <td class="cmp-cap">Basic (3)</td>
+              <td class="cmp-cap">Up to 30</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Try Pro risk-free directly inside the extension with the <strong>3 Active-Day Pro Pass</strong> (no sign-up, no credit card; only counts days you actually use Pro features).</p>
+
       <h2>Pricing (Optional Pro)</h2>
       <div class="grid-3">
         <div class="card">
@@ -51,16 +136,115 @@
           <p style="color:var(--muted);font-size:13.5px;">No subscription. Includes all v1.x updates and unlimited local archiving.</p>
         </div>
       </div>
-      <p>Try Pro risk-free directly inside the extension with the <strong>3 Active-Day Pro Pass</strong> (no sign-up, no credit card; only counts days you actually use Pro features).</p>
+
+      <h2>Privacy Promise</h2>
+      <div class="callout callout--ok">
+        <strong>Zero Data Hostage Promise:</strong> All your playlist cache, quick notes, deleted-video snapshots, Trash restore, and 1-click JSON backups stay in your browser and remain permanently free — even if you cancel Pro or finish a trial.
+      </div>
+      <p>Your data is stored strictly on your device and is never sent to the developer’s servers; there is no analytics or tracking. In Free mode and during the 3-Day Pass, external requests outside YouTube are zero. The extension talks only to YouTube, to YouTube’s image server (<code>i.ytimg.com</code>) to save thumbnails locally, and to Gumroad (<code>api.gumroad.com</code>) only when you activate or verify a Pro license. See the <a href="./privacy.html">Privacy Policy</a> for full details.</p>
+
+      <h2>Documentation &amp; Legal</h2>
+      <div class="legal-grid">
+        <a class="btn btn--ghost" href="./privacy.html">Privacy Policy</a>
+        <a class="btn btn--ghost" href="./terms.html">Terms of Service</a>
+        <a class="btn btn--ghost" href="./refund.html">Refund Policy</a>
+        <a class="btn btn--ghost" href="./support.html">Support &amp; FAQ</a>
+        <a class="btn btn--ghost" href="./support.html#status">Known Issues &amp; Status</a>
+      </div>
     </div>
 
     <div data-lang="ja">
-      <h1>YouTubeの「後で見る」と動画の記憶を、この端末の中に取り戻す</h1>
-      <p class="meta">Chrome 拡張機能（Manifest V3） · 全11言語対応 · トラッキングなし · アカウント不要</p>
-      <div class="callout callout--ok">
-        <strong>データ人質ゼロの約束：</strong>作成済みのひとことメモ、ゴミ箱復元、消滅動画タイトルスナップショット閲覧、JSON バックアップ＆復元はこの端末に保存され、永久無料です。Pro パス終了や解約後も一切ロックされません。
+      <section class="hero">
+        <span class="hero-badge">Chrome 拡張機能（Manifest V3） · 全11言語対応 · ローカル完結</span>
+        <h1>YouTubeの「後で見る」と動画の記憶を、この端末の中に取り戻す</h1>
+        <p class="hero-lead">溜まったプレイリストの一括整理、消えた動画のタイトル・サムネ・メモ保全、登録チャンネル管理まで。アカウント不要・トラッキングなし・データ人質ゼロ。</p>
+        <div class="hero-cta-row">
+          <!-- UX-87: ストア公開後に確定の Chrome ウェブストア URL へ差し替える仮枠 -->
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Chrome に追加（無料）</a>
+          <a class="btn btn--ghost" href="#compare-ja">Free / Pro 機能比較</a>
+          <a class="btn btn--ghost" href="./support.html#status">最新ステータス</a>
+        </div>
+        <p class="hero-cta-note">Chrome / Edge / Brave / Vivaldi 対応。基本機能は永久無料、Pro も登録不要・クレカ不要の「3日間 Pro パス」でお試しできます。</p>
+      </section>
+
+      <h2>ShelfCat の 3 大メリット</h2>
+      <div class="grid-3">
+        <div class="card benefit-card">
+          <div class="benefit-icon" aria-hidden="true">⚡</div>
+          <strong>「後で見る」を安全に一括整理</strong>
+          <p>動画の長さ・視聴状態・チャンネル・メモで瞬時に絞り込み、まとめて移動・削除。消した動画はすべてローカルのゴミ箱へ退避され、1クリックで復元できます。</p>
+        </div>
+        <div class="card benefit-card">
+          <div class="benefit-icon" aria-hidden="true">🗂</div>
+          <strong>消えた動画の記憶を端末内に保全</strong>
+          <p>ひとことメモ、削除・非公開動画のタイトルスナップショット、サムネ保全で「何の動画だったか分からない」を防ぎます。</p>
+        </div>
+        <div class="card benefit-card">
+          <div class="benefit-icon" aria-hidden="true">🔒</div>
+          <strong>アカウント不要・外部通信ゼロ設計</strong>
+          <p>開発者サーバーもアクセス解析もなし。無料利用時は外部通信ゼロで動作し、JSON バックアップ＆非破壊マージ復元で別 PC への移行も 1クリックです。</p>
+        </div>
       </div>
-      <p>データはこの端末に保存し、開発者のサーバーへは送りません。アクセス解析やトラッキングもしません。通信するのは YouTube、サムネイル保存のための YouTube の画像サーバー（<code>i.ytimg.com</code>）、Pro ライセンスを認証するときの Gumroad（<code>api.gumroad.com</code>）だけです。詳しくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+
+      <h2 id="compare-ja">Free / 3日パス / Pro 機能比較</h2>
+      <div class="table-wrap">
+        <table class="cmp-table">
+          <thead>
+            <tr>
+              <th>主な機能</th>
+              <th>無料</th>
+              <th>3日パス</th>
+              <th>Pro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>基本整理・検索・メモ・ゴミ箱・JSONバックアップ</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>CSV / TSV / Markdown 出力</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>視聴コンパニオン・全キャラ着せ替え</td>
+              <td class="cmp-no">×</td>
+              <td class="cmp-yes">○</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>サムネ保全・HTML/ZIPギャラリー出力</td>
+              <td class="cmp-no">×</td>
+              <td class="cmp-cap">20本まで</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>文字起こしの保存（SRT / VTT / TXT）</td>
+              <td class="cmp-cap">1日1本</td>
+              <td class="cmp-cap">10本まで</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>AI向け整形（LLMパック）</td>
+              <td class="cmp-no">×</td>
+              <td class="cmp-cap">10本まで</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+            <tr>
+              <td>高速トリアージ・タブ回収・仮登録無制限</td>
+              <td class="cmp-cap">一部(3件)</td>
+              <td class="cmp-cap">30本まで</td>
+              <td class="cmp-yes">○</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>拡張機能内から登録不要・クレカ不要の<strong>「アクティブ3日間 Pro パス」</strong>（使った日だけカウント）で事前体験できます。</p>
+
       <h2>Pro プラン（任意アップグレード）</h2>
       <div class="grid-3">
         <div class="card">
@@ -81,12 +265,26 @@
           <p style="color:var(--muted);font-size:13.5px;">サブスク不要。v1.x メジャー版の全アップデート込みで永続利用。</p>
         </div>
       </div>
-      <p>拡張機能内から登録不要・クレカ不要の<strong>「アクティブ3日間 Pro パス」</strong>（使った日だけカウント）で事前体験できます。</p>
+
+      <h2>プライバシー宣言</h2>
+      <div class="callout callout--ok">
+        <strong>データ人質ゼロの約束：</strong>作成済みのひとことメモ、ゴミ箱復元、消滅動画タイトルスナップショット閲覧、JSON バックアップ＆復元はこの端末に保存され、永久無料です。Pro パス終了や解約後も一切ロックされません。
+      </div>
+      <p>データはこの端末に保存し、開発者のサーバーへは送りません。アクセス解析やトラッキングもしません。無料利用時・3日パス利用時は外部通信ゼロです。通信するのは YouTube、サムネイル保存のための YouTube の画像サーバー（<code>i.ytimg.com</code>）、Pro ライセンスを認証するときの Gumroad（<code>api.gumroad.com</code>）だけです。詳しくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+
+      <h2>法務情報・サポート</h2>
+      <div class="legal-grid">
+        <a class="btn btn--ghost" href="./privacy.html">プライバシーポリシー</a>
+        <a class="btn btn--ghost" href="./terms.html">利用規約</a>
+        <a class="btn btn--ghost" href="./refund.html">返金ポリシー</a>
+        <a class="btn btn--ghost" href="./support.html">サポート・FAQ</a>
+        <a class="btn btn--ghost" href="./support.html#status">既知の不具合・ステータス</a>
+      </div>
     </div>
 
     <footer>
-      <span>© TubeShelf — Playlist &amp; Channel Organizer for YouTube (Unofficial Extension)</span>
-      <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a> · <a href="./support.html">Support</a></span>
+      <span>© ShelfCat — Playlist &amp; Channel Organizer for YouTube (Unofficial Extension)</span>
+      <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a> · <a href="./support.html">Support</a> · <a href="./support.html#status">Status</a></span>
     </footer>
   </div>
 </body>
