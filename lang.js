@@ -19,8 +19,21 @@
       btn.classList.toggle('is-active', btn.getAttribute('data-set-lang') === l);
     });
   }
+  function scrollToHashTarget() {
+    const raw = window.location.hash;
+    if (!raw || raw.length < 2) return;
+    try {
+      const id = decodeURIComponent(raw.slice(1));
+      const el = document.getElementById(id);
+      if (el && typeof el.scrollIntoView === 'function') {
+        el.scrollIntoView({ behavior: 'auto', block: 'start' });
+      }
+    } catch (_e) {}
+  }
   document.addEventListener('DOMContentLoaded', () => {
     applyLang(detectLang());
+    scrollToHashTarget();
+    window.addEventListener('hashchange', scrollToHashTarget);
     document.querySelectorAll('[data-set-lang]').forEach((btn) => {
       btn.addEventListener('click', () => applyLang(btn.getAttribute('data-set-lang')));
     });
