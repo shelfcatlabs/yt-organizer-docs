@@ -3,7 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ShelfCat — Playlist &amp; Channel Organizer for YouTube — Official Docs &amp; Plans</title>
+  <title>ShelfCat — YouTube Watch Later &amp; Playlist Organizer — Official Docs</title>
+  <meta name="description" content="Bulk-sort YouTube Watch Later and playlists, keep deleted-video title snapshots and timestamped notes, and organize subscriptions — 100% free, no account, zero tracking.">
+  <link rel="canonical" href="https://shelfcatlabs.github.io/yt-organizer-docs/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ShelfCat">
+  <meta property="og:title" content="ShelfCat — YouTube Watch Later &amp; Playlist Organizer (Free &amp; Local-First)">
+  <meta property="og:description" content="Bulk-clean Watch Later, keep deleted-video titles, and take timestamped notes directly in your browser. 100% free, no sign-up, zero tracking.">
+  <meta property="og:url" content="https://shelfcatlabs.github.io/yt-organizer-docs/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ShelfCat — YouTube Watch Later &amp; Playlist Organizer">
+  <meta name="twitter:description" content="Bulk-clean YouTube Watch Later, keep deleted video titles, and take timestamped notes locally. 100% free, no sign-up.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ShelfCat — YouTube Watch Later & Playlist Organizer",
+    "applicationCategory": "BrowserApplication",
+    "operatingSystem": "Chrome, Edge, Brave, Vivaldi",
+    "url": "https://shelfcatlabs.github.io/yt-organizer-docs/",
+    "downloadUrl": "https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha",
+    "softwareVersion": "1.1.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script src="./lang.js" defer></script>
 </head>
@@ -13,9 +40,11 @@
       <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat</span></a>
       <nav class="links">
         <a href="./index.html" class="is-current"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./guide-watch-later.html"><span data-lang="en">Guide</span><span data-lang="ja">整理ガイド</span></a>
+        <a href="./guide-timestamp-notes.html"><span data-lang="en">Notes Guide</span><span data-lang="ja">メモ活用</span></a>
+        <a href="./guide-deleted-videos.html"><span data-lang="en">Deleted Videos</span><span data-lang="ja">消滅動画対策</span></a>
         <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
         <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span></a>
-        <a href="./refund.html"><span data-lang="en">Refund</span><span data-lang="ja">返金ポリシー</span></a>
         <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
         <span class="lang-switch">
           <button type="button" data-set-lang="en">EN</button>
@@ -28,126 +57,67 @@
       <section class="hero">
         <span class="hero-badge">Chrome Extension (Manifest V3) · 11 Languages · Local-First</span>
         <h1>Reclaim Your YouTube Watch Later &amp; Video Memory — Stored in Your Browser</h1>
-        <p class="hero-lead">Bulk-sort playlists, preserve titles &amp; thumbnails of deleted videos, and organize subscriptions — with no account, no tracking, and zero data hostage.</p>
+        <p class="hero-lead">Bulk-sort Watch Later &amp; playlists, keep deleted-video title snapshots and timestamped notes, and organize subscriptions — 100% free, no account, and zero tracking.</p>
         <div class="hero-cta-row">
           <!-- UX-87: Replace placeholder URL with the published Chrome Web Store listing URL after launch -->
           <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add to Chrome (Free)</a>
-          <a class="btn btn--ghost" href="#compare-en">Compare Free vs Pro</a>
-          <a class="btn btn--ghost" href="./support.html#status">Service Status</a>
+          <a class="btn btn--ghost" href="./guide-watch-later.html">Watch Later Cleanup Guide</a>
+          <a class="btn btn--ghost" href="#features-en">Key Features</a>
         </div>
-        <p class="hero-cta-note">Works on Chrome, Edge, Brave, and Vivaldi. Free core features forever — optional Pro starts with a no-card 3 Active-Day Pass.</p>
+        <p class="hero-cta-note">Works on Chrome, Edge, Brave, and Vivaldi. 100% Free — all features unlocked, no account, no subscription, and zero tracking.</p>
       </section>
 
       <h2>3 Core Benefits</h2>
       <div class="grid-3">
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">⚡</div>
-          <strong>Bulk-Clean Watch Later Safely</strong>
-          <p>Filter by duration, watch status, channel, or memo, then move or delete in bulk. Every deletion is backed up to local Trash for 1-click restore.</p>
+          <strong>Bulk-Clean &amp; Triage Watch Later</strong>
+          <p>Search across all playlists, bulk-filter or keyboard-triage thousands of videos, and move or delete safely with 1-click local Trash restore.</p>
         </div>
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">🗂</div>
-          <strong>Never Lose Deleted Video Memory</strong>
-          <p>Keep local quick notes, deleted-video title snapshots, and offline thumbnail archives so vanished videos never turn into mysterious blank rows.</p>
+          <strong>Never Lose Video Memory</strong>
+          <p>Keep timestamped local notes (up to 10,000 chars), deleted-video title &amp; thumbnail snapshots, offline HTML/ZIP archives, and transcript exports.</p>
         </div>
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">🔒</div>
           <strong>100% Local-First &amp; Zero Tracking</strong>
-          <p>No sign-up, no developer cloud server, and zero external requests in Free mode. Export or merge-restore all your data anytime via 1-click JSON backup.</p>
+          <p>No sign-up, no developer cloud server, and zero analytics. Sync across PCs via a local file or export 1-click JSON backups anytime.</p>
         </div>
       </div>
 
-      <h2 id="compare-en">Free / 3-Day Pass / Pro Comparison</h2>
-      <div class="table-wrap">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th>Feature</th>
-              <th>Free</th>
-              <th>3-Day Pass</th>
-              <th>Pro</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Core sorting, search, notes, Trash &amp; JSON backup</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>CSV / TSV / Markdown export</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>Watch Companion &amp; all character skins</td>
-              <td class="cmp-no">×</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>Thumbnail archive &amp; HTML/ZIP gallery</td>
-              <td class="cmp-no">×</td>
-              <td class="cmp-cap">Up to 20</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>Save transcripts (SRT / VTT / TXT)</td>
-              <td class="cmp-cap">1 a day</td>
-              <td class="cmp-cap">Up to 10</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>AI-ready formatting</td>
-              <td class="cmp-no">×</td>
-              <td class="cmp-cap">Up to 10</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>Fast Triage, Tab Stash &amp; unlimited trial subs</td>
-              <td class="cmp-cap">Basic (3)</td>
-              <td class="cmp-cap">Up to 30</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Try Pro risk-free directly inside the extension with the <strong>3 Active-Day Pro Pass</strong> (no sign-up, no credit card; only counts days you actually use Pro features).</p>
-
-      <h2>Pricing (Optional Pro)</h2>
+      <h2 id="features-en">Included Features (All Unlocked &amp; Free)</h2>
       <div class="grid-3">
         <div class="card">
-          <strong>Monthly</strong>
-          <div style="font-size:24px;font-weight:800;margin:6px 0;">$4.99 / mo</div>
-          <p style="color:var(--muted);font-size:13.5px;">Ideal for a one-month deep cleanup, ZIP/HTML archive &amp; subtitle export.</p>
-        </div>
-        <div class="card" style="border-color:var(--accent);">
-          <strong>Annual ★ Recommended</strong>
-          <div style="font-size:24px;font-weight:800;margin:6px 0;">$19 / yr</div>
-          <p style="color:var(--accent);font-weight:700;font-size:13px;">Early Bird: $12 / yr</p>
-          <p style="color:var(--muted);font-size:13.5px;">Best value for daily Watch Cycle automation, Watch Companion, and full analytics.</p>
+          <strong>Bulk Cleanup, Triage &amp; Cross-Search</strong>
+          <p style="color:var(--muted);font-size:13.5px;">All-playlist cache &amp; cross-search, keyboard Fast Triage, declutter suggestions, drag-and-drop move, and local Trash with 1-click restore.</p>
         </div>
         <div class="card">
-          <strong>One-time (v1.x)</strong>
-          <div style="font-size:24px;font-weight:800;margin:6px 0;">$39</div>
-          <p style="color:var(--accent);font-weight:700;font-size:13px;">Early Bird: $24</p>
-          <p style="color:var(--muted);font-size:13.5px;">No subscription. Includes all v1.x updates and unlimited local archiving.</p>
+          <strong>Watch Companion &amp; Transcripts</strong>
+          <p style="color:var(--muted);font-size:13.5px;">1-click remove or 5-slot move while watching, smart completion prompts, timestamped notes (10,000 chars), and SRT/VTT/TXT transcript saving with AI formatting.</p>
         </div>
+        <div class="card">
+          <strong>Archives, 18 Cat Styles &amp; Feeds</strong>
+          <p style="color:var(--muted);font-size:13.5px;">Deleted-video title &amp; thumbnail preservation, HTML/ZIP galleries, Backlog Meter (18 cat art styles), PNG share cards, custom feeds, Takeout analysis, and local PC sync.</p>
+        </div>
+      </div>
+
+      <h2>Support Development (Optional)</h2>
+      <div class="card">
+        <p style="margin-top:0;">ShelfCat is an indie project built 100% free with zero ads and zero tracking. If it saved you time, an optional treat keeps development going.</p>
+        <a class="btn btn--ghost" href="./support.html#support-dev">🐟 Support ShelfCat (Optional)</a>
       </div>
 
       <h2>Privacy Promise</h2>
       <div class="callout callout--ok">
-        <strong>Zero Data Hostage Promise:</strong> All your playlist cache, quick notes, deleted-video snapshots, Trash restore, and 1-click JSON backups stay in your browser and remain permanently free — even if you cancel Pro or finish a trial.
+        <strong>Zero Data Hostage Promise:</strong> All your playlist cache, quick notes, deleted-video snapshots, Trash restore, and 1-click JSON backups stay in your browser and remain permanently yours.
       </div>
-      <p>Your data is stored strictly on your device and is never sent to the developer’s servers; there is no analytics or tracking. In Free mode and during the 3-Day Pass, external requests outside YouTube are zero. The extension talks only to YouTube, to YouTube’s image server (<code>i.ytimg.com</code>) to save thumbnails locally, and to Gumroad (<code>api.gumroad.com</code>) only when you activate or verify a Pro license. See the <a href="./privacy.html">Privacy Policy</a> for full details.</p>
+      <p>Your data is stored strictly on your device (IndexedDB / localStorage) and is never sent to any developer server; there is no analytics or tracking. See the <a href="./privacy.html">Privacy Policy</a> for full details.</p>
 
       <h2>Documentation &amp; Legal</h2>
       <div class="legal-grid">
         <a class="btn btn--ghost" href="./privacy.html">Privacy Policy</a>
         <a class="btn btn--ghost" href="./terms.html">Terms of Service</a>
-        <a class="btn btn--ghost" href="./refund.html">Refund Policy</a>
         <a class="btn btn--ghost" href="./support.html">Support &amp; FAQ</a>
         <a class="btn btn--ghost" href="./support.html#status">Known Issues &amp; Status</a>
       </div>
@@ -157,126 +127,70 @@
       <section class="hero">
         <span class="hero-badge">Chrome 拡張機能（Manifest V3） · 全11言語対応 · ローカル完結</span>
         <h1>YouTubeの「後で見る」と動画の記憶を、この端末の中に取り戻す</h1>
-        <p class="hero-lead">溜まったプレイリストの一括整理、消えた動画のタイトル・サムネ・メモ保全、登録チャンネル管理まで。アカウント不要・トラッキングなし・データ人質ゼロ。</p>
+        <p class="hero-lead">溜まった「後で見る」・プレイリストの一括整理、視聴しながらのメモ＆消化、消えた動画のタイトル保全、登録チャンネル管理まで。完全無料・アカウント不要・トラッキングゼロ。</p>
         <div class="hero-cta-row">
           <!-- UX-87: ストア公開後に確定の Chrome ウェブストア URL へ差し替える仮枠 -->
           <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Chrome に追加（無料）</a>
-          <a class="btn btn--ghost" href="#compare-ja">Free / Pro 機能比較</a>
-          <a class="btn btn--ghost" href="./support.html#status">最新ステータス</a>
+          <a class="btn btn--ghost" href="./guide-watch-later.html">「後で見る」整理ガイド</a>
+          <a class="btn btn--ghost" href="#features-ja">主な機能</a>
         </div>
-        <p class="hero-cta-note">Chrome / Edge / Brave / Vivaldi 対応。基本機能は永久無料、Pro も登録不要・クレカ不要の「3日間 Pro パス」でお試しできます。</p>
+        <p class="hero-cta-note">Chrome / Edge / Brave / Vivaldi 対応。全機能を完全無料・アカウント登録不要・外部送信ゼロでご利用いただけます。</p>
       </section>
 
       <h2>ShelfCat の 3 大メリット</h2>
       <div class="grid-3">
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">⚡</div>
-          <strong>「後で見る」を安全に一括整理</strong>
-          <p>動画の長さ・視聴状態・チャンネル・メモで瞬時に絞り込み、まとめて移動・削除。消した動画はすべてローカルのゴミ箱へ退避され、1クリックで復元できます。</p>
+          <strong>「後で見る」を一括整理＆高速トリアージ</strong>
+          <p>全プレイリスト横断検索、詳細絞り込み、キーボード連打の高速トリアージで数千本を一気に仕分け。削除してもローカルゴミ箱から 1クリックで復元できます。</p>
         </div>
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">🗂</div>
-          <strong>消えた動画の記憶を端末内に保全</strong>
-          <p>ひとことメモ、削除・非公開動画のタイトルスナップショット、サムネ保全で「何の動画だったか分からない」を防ぎます。</p>
+          <strong>消えた動画の記憶・サムネ・文字起こしを保全</strong>
+          <p>タイムスタンプ付きメモ（最大 10,000 文字）、消滅動画のタイトル＆サムネ保全、HTML/ZIP オフライン書庫、文字起こし保存＆AI 向け整形まで完備。</p>
         </div>
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">🔒</div>
-          <strong>アカウント不要・外部通信ゼロ設計</strong>
-          <p>開発者サーバーもアクセス解析もなし。無料利用時は外部通信ゼロで動作し、JSON バックアップ＆非破壊マージ復元で別 PC への移行も 1クリックです。</p>
+          <strong>完全無料・アカウント不要・外部通信ゼロ</strong>
+          <p>開発者サーバーもアクセス解析も課金もなし。JSON バックアップやローカル同期ファイルで、別 PC への移行も 1クリックで完結します。</p>
         </div>
       </div>
 
-      <h2 id="compare-ja">Free / 3日パス / Pro 機能比較</h2>
-      <div class="table-wrap">
-        <table class="cmp-table">
-          <thead>
-            <tr>
-              <th>主な機能</th>
-              <th>無料</th>
-              <th>3日パス</th>
-              <th>Pro</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>基本整理・検索・メモ・ゴミ箱・JSONバックアップ</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>CSV / TSV / Markdown 出力</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>視聴コンパニオン・全キャラ着せ替え</td>
-              <td class="cmp-no">×</td>
-              <td class="cmp-yes">○</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>サムネ保全・HTML/ZIPギャラリー出力</td>
-              <td class="cmp-no">×</td>
-              <td class="cmp-cap">20本まで</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>文字起こしの保存（SRT / VTT / TXT）</td>
-              <td class="cmp-cap">1日1本</td>
-              <td class="cmp-cap">10本まで</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>AI向け整形（LLMパック）</td>
-              <td class="cmp-no">×</td>
-              <td class="cmp-cap">10本まで</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-            <tr>
-              <td>高速トリアージ・タブ回収・仮登録無制限</td>
-              <td class="cmp-cap">一部(3件)</td>
-              <td class="cmp-cap">30本まで</td>
-              <td class="cmp-yes">○</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p>拡張機能内から登録不要・クレカ不要の<strong>「アクティブ3日間 Pro パス」</strong>（使った日だけカウント）で事前体験できます。</p>
-
-      <h2>Pro プラン（任意アップグレード）</h2>
+      <h2 id="features-ja">主な機能（全機能・完全無料）</h2>
       <div class="grid-3">
         <div class="card">
-          <strong>月額プラン</strong>
-          <div style="font-size:24px;font-weight:800;margin:6px 0;">$4.99 / 月</div>
-          <p style="color:var(--muted);font-size:13.5px;">「今月だけ一気に大掃除・ZIP/字幕保全したい」方に最適。</p>
-        </div>
-        <div class="card" style="border-color:var(--accent);">
-          <strong>年額プラン ★おすすめ</strong>
-          <div style="font-size:24px;font-weight:800;margin:6px 0;">$19 / 年</div>
-          <p style="color:var(--accent);font-weight:700;font-size:13px;">初動限定 Early Bird: $12 / 年</p>
-          <p style="color:var(--muted);font-size:13.5px;">毎日の視聴サイクル・ウォッチコンパニオン・全分析を最安コスパで利用。</p>
+          <strong>一括整理・高速トリアージ・横断検索</strong>
+          <p style="color:var(--muted);font-size:13.5px;">全リスト一括キャッシュ＆横断検索、キーボード連打トリアージ、断捨離候補ビュー、ドラッグ＆ドロップ移動、ローカルゴミ箱＆1クリック復元。</p>
         </div>
         <div class="card">
-          <strong>v1.x 買い切り</strong>
-          <div style="font-size:24px;font-weight:800;margin:6px 0;">$39</div>
-          <p style="color:var(--accent);font-weight:700;font-size:13px;">初動限定 Early Bird: $24</p>
-          <p style="color:var(--muted);font-size:13.5px;">サブスク不要。v1.x メジャー版の全アップデート込みで永続利用。</p>
+          <strong>ウォッチ・コンパニオン＆文字起こし保存</strong>
+          <p style="color:var(--muted);font-size:13.5px;">視聴画面から 1クリック解除・5スロット仕分け・視聴完了スマート消化、タイムスタンプ付きメモ（10,000 文字）、SRT/VTT/TXT 文字起こし保存＆AI 整形。</p>
+        </div>
+        <div class="card">
+          <strong>書庫保全・全 18 種猫アート・フィード管理</strong>
+          <p style="color:var(--muted);font-size:13.5px;">消滅動画タイトル＆サムネ保全、HTML/ZIP 書庫、積読メーター（全 18 種猫アート）、PNG シェアカード、独自フィード、Takeout 解析、複数 PC 同期。</p>
+        </div>
+      </div>
+
+      <h2>開発を応援する（任意）</h2>
+      <div class="card">
+        <p style="margin-top:0;">ShelfCat は広告ゼロ・トラッキングゼロ・全機能無料で個人開発しています。役に立ったら、開発者（と猫）におやつを差し入れていただけると励みになります。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="btn" href="https://ofuse.me/6cf31b32" target="_blank" rel="noopener noreferrer">🐟 猫におやつを差し入れる（OFUSE）</a>
+          <a class="btn btn--ghost" href="./support.html#support-dev">詳細・QRコードを見る</a>
         </div>
       </div>
 
       <h2>プライバシー宣言</h2>
       <div class="callout callout--ok">
-        <strong>データ人質ゼロの約束：</strong>作成済みのひとことメモ、ゴミ箱復元、消滅動画タイトルスナップショット閲覧、JSON バックアップ＆復元はこの端末に保存され、永久無料です。Pro パス終了や解約後も一切ロックされません。
+        <strong>データ人質ゼロの約束：</strong>作成済みのメモ、ゴミ箱復元、消滅動画タイトルスナップショット閲覧、JSON バックアップ＆復元はすべてこの端末に保存され、いつでも自由に持ち出せます。
       </div>
-      <p>データはこの端末に保存し、開発者のサーバーへは送りません。アクセス解析やトラッキングもしません。無料利用時・3日パス利用時は外部通信ゼロです。通信するのは YouTube、サムネイル保存のための YouTube の画像サーバー（<code>i.ytimg.com</code>）、Pro ライセンスを認証するときの Gumroad（<code>api.gumroad.com</code>）だけです。詳しくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p>データはこの端末内（IndexedDB / localStorage）にのみ保存し、開発者のサーバーへ送信しません。アクセス解析やトラッキングも一切行いません。詳しくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
 
       <h2>法務情報・サポート</h2>
       <div class="legal-grid">
         <a class="btn btn--ghost" href="./privacy.html">プライバシーポリシー</a>
         <a class="btn btn--ghost" href="./terms.html">利用規約</a>
-        <a class="btn btn--ghost" href="./refund.html">返金ポリシー</a>
         <a class="btn btn--ghost" href="./support.html">サポート・FAQ</a>
         <a class="btn btn--ghost" href="./support.html#status">既知の不具合・ステータス</a>
       </div>
@@ -284,7 +198,7 @@
 
     <footer>
       <span>© ShelfCat — Playlist &amp; Channel Organizer for YouTube (Unofficial Extension)</span>
-      <span><a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./refund.html">Refund</a> · <a href="./support.html">Support</a> · <a href="./support.html#status">Status</a></span>
+      <span><a href="./guide-watch-later.html">Guide</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a> · <a href="./support.html#status">Status</a></span>
     </footer>
   </div>
 </body>

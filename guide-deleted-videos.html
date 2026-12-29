@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Keep Deleted &amp; Private YouTube Video Titles in Your Playlists — ShelfCat Guide</title>
+  <meta name="description" content="Stop losing track of '[Deleted video]' and '[Private video]' entries in your YouTube playlists. Automatically snapshot titles locally and export backups with ShelfCat (100% free, no account).">
+  <link rel="canonical" href="https://shelfcatlabs.github.io/yt-organizer-docs/guide-deleted-videos.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ShelfCat">
+  <meta property="og:title" content="How to Keep Deleted &amp; Private YouTube Video Titles — ShelfCat Guide">
+  <meta property="og:description" content="Automatically save YouTube video titles locally in your browser so deleted or private videos never turn into mysterious blank rows. 100% free, no account.">
+  <meta property="og:url" content="https://shelfcatlabs.github.io/yt-organizer-docs/guide-deleted-videos.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Keep Deleted &amp; Private YouTube Video Titles — ShelfCat">
+  <meta name="twitter:description" content="Automatically snapshot YouTube video titles locally in your browser. 100% free, no sign-up, zero tracking.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can ShelfCat recover titles of videos that were already deleted before installing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ShelfCat preserves titles from the moment you load a playlist with ShelfCat installed. Videos that were already deleted before your first scan cannot be recovered retroactively from YouTube, which is why scanning your playlists early is recommended."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where are deleted-video title snapshots stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All snapshots are stored strictly inside your browser (IndexedDB). Nothing is uploaded to any developer server, and you can export everything via CSV, Markdown, or 1-click JSON backup."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lang.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat</span></a>
+      <nav class="links">
+        <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./guide-watch-later.html"><span data-lang="en">Guide</span><span data-lang="ja">整理ガイド</span></a>
+        <a href="./guide-timestamp-notes.html"><span data-lang="en">Notes Guide</span><span data-lang="ja">メモ活用</span></a>
+        <a href="./guide-deleted-videos.html" class="is-current"><span data-lang="en">Deleted Videos</span><span data-lang="ja">消滅動画対策</span></a>
+        <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
+        <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span></a>
+        <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <span class="lang-switch">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+        </span>
+      </nav>
+    </header>
+
+    <div data-lang="en">
+      <section class="hero">
+        <span class="hero-badge">Video Memory Preservation · Free &amp; Local-First</span>
+        <h1>How to Never Forget What &ldquo;[Deleted video]&rdquo; Was in Your YouTube Playlists</h1>
+        <p class="hero-lead">YouTube quietly replaces removed or private videos in your playlists with &ldquo;[Deleted video]&rdquo; or &ldquo;[Private video]&rdquo;, erasing the title and channel name. ShelfCat automatically snapshots video titles locally in your browser so your saved memory stays intact.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add ShelfCat to Chrome (Free)</a>
+          <a class="btn btn--ghost" href="./guide-watch-later.html">Watch Later Cleanup Guide</a>
+        </div>
+      </section>
+
+      <h2>How Local Title Snapshots Work</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>Automatic Snapshot on Load</strong>
+          <p style="color:var(--muted);font-size:13.5px;">Simply open your playlists or Watch Later in ShelfCat. Video titles and channel names are automatically saved into your browser's IndexedDB.</p>
+        </div>
+        <div class="card">
+          <strong>Instant Identification Later</strong>
+          <p style="color:var(--muted);font-size:13.5px;">If a video is later deleted or made private, ShelfCat displays its saved original title and channel name right inside the list.</p>
+        </div>
+        <div class="card">
+          <strong>Portable Exports &amp; Backups</strong>
+          <p style="color:var(--muted);font-size:13.5px;">Export playlists to CSV, TSV, or Markdown anytime, or save a 1-click JSON backup to keep your snapshots across devices.</p>
+        </div>
+      </div>
+
+      <h2>3 Steps to Protect Your Playlists Today</h2>
+      <ol>
+        <li>Install <strong>ShelfCat</strong> (100% free, works on Chrome, Edge, Brave, and Vivaldi — no account needed).</li>
+        <li>Open YouTube, press <code>Alt + Shift + Y</code>, and load the playlists you care about (such as Music, Study, or Watch Later).</li>
+        <li>ShelfCat saves a local snapshot automatically. For extra safety, click <strong>JSON Backup</strong> in Settings whenever you finish organizing.</li>
+      </ol>
+      <div class="callout callout--ok">
+        <strong>Best practice:</strong> Scan your important playlists <em>before</em> videos disappear. Once a snapshot is saved in your browser, you can always see what vanished — even months or years later.
+      </div>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>Can ShelfCat recover titles of videos that were already deleted before installing?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">ShelfCat preserves titles starting from the first time you load a playlist with ShelfCat installed. Videos that were already deleted beforehand no longer expose their titles on YouTube, so scanning your important lists early is the best defense.</p>
+      </div>
+      <div class="card">
+        <strong>Where are my snapshots stored?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">Strictly inside your browser (IndexedDB). Nothing is sent to any developer server, and there is zero tracking.</p>
+      </div>
+
+      <div class="hero-cta-row" style="margin-top:24px;">
+        <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add ShelfCat to Chrome (Free)</a>
+        <a class="btn btn--ghost" href="./guide-timestamp-notes.html">Timestamp Notes Guide</a>
+      </div>
+    </div>
+
+    <div data-lang="ja">
+      <section class="hero">
+        <span class="hero-badge">消滅動画対策ガイド · 完全無料・ローカル完結</span>
+        <h1>YouTube「[削除された動画]」「[非公開動画]」の元タイトルを忘れない方法</h1>
+        <p class="hero-lead">お気に入りの音楽や勉強動画をプレイリストに保存していても、ある日突然「[削除された動画]」「[非公開動画]」に変わると、元のタイトルすら分からなくなってしまいます。ShelfCat なら、読み込むだけで元タイトルをブラウザ内へ自動スナップショット保存できます。</p>
+        <div class="hero-cta-row">
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">ShelfCat を Chrome に追加（無料）</a>
+          <a class="btn btn--ghost" href="./guide-watch-later.html">「後で見る」整理ガイド</a>
+        </div>
+      </section>
+
+      <h2>ローカル・タイトルスナップショットの仕組み</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>読み込むだけで自動保存</strong>
+          <p style="color:var(--muted);font-size:13.5px;">ShelfCat でプレイリストや「後で見る」を開くだけで、動画タイトルとチャンネル名がブラウザ内（IndexedDB）へ自動記録されます。</p>
+        </div>
+        <div class="card">
+          <strong>消えたあとも元の名前が分かる</strong>
+          <p style="color:var(--muted);font-size:13.5px;">後日その動画が削除・非公開になっても、保存済みスナップショットから元のタイトルとチャンネル名を確認できます。</p>
+        </div>
+        <div class="card">
+          <strong>CSV / Markdown / JSON で保全</strong>
+          <p style="color:var(--muted);font-size:13.5px;">プレイリストは CSV・TSV・Markdown で書き出せるほか、1 クリックの JSON バックアップで別 PC への移行も可能です。</p>
+        </div>
+      </div>
+
+      <h2>今すぐ大切なプレイリストを守る 3 ステップ</h2>
+      <ol>
+        <li>Chrome ウェブストアから <strong>ShelfCat</strong> を追加します（Chrome / Edge / Brave / Vivaldi 対応・完全無料・登録不要）。</li>
+        <li>YouTube を開き、<code>Alt + Shift + Y</code> でパネルを起動して、音楽・勉強・後で見るなどの大切なプレイリストを読み込みます。</li>
+        <li>読み込みと同時にスナップショットが自動保存されます。念のため設定画面の<strong>JSON バックアップ</strong>でファイルにも残しておくとさらに安心です。</li>
+      </ol>
+      <div class="callout callout--ok">
+        <strong>ポイント：</strong>動画が消えてしまう<strong>前に</strong>一度読み込んでおくのがコツです。一度スナップショットを残しておけば、数か月後・数年後に消えても元のタイトルをすぐ思い出せます。
+      </div>
+
+      <h2>よくある質問</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>導入する前からすでに削除されていた動画のタイトルも復元できますか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">いいえ。YouTube 側からすでにタイトル情報が消えているため、ShelfCat を導入して読み込んだ時点以降の動画がスナップショット保全の対象になります。大切なリストは早めに一度読み込んでおくことをおすすめします。</p>
+      </div>
+      <div class="card">
+        <strong>スナップショットのデータはどこに保存されますか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">すべてお使いのブラウザ内（IndexedDB）にだけ保存されます。開発者サーバーへの送信やトラッキングは一切ありません。</p>
+      </div>
+
+      <div class="hero-cta-row" style="margin-top:24px;">
+        <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">ShelfCat を Chrome に追加（無料）</a>
+        <a class="btn btn--ghost" href="./guide-timestamp-notes.html">タイムスタンプメモ活用ガイド</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© ShelfCat — YouTube Watch Later &amp; Playlist Organizer (Unofficial Extension)</span>
+      <span><a href="./index.html">Home</a> · <a href="./guide-watch-later.html">Guide</a> · <a href="./guide-timestamp-notes.html">Notes Guide</a> · <a href="./guide-deleted-videos.html">Deleted Videos</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

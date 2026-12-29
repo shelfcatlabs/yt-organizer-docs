@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Bulk Clean YouTube Watch Later &amp; Keep Deleted Video Titles — ShelfCat Guide</title>
+  <meta name="description" content="Step-by-step guide to bulk-sorting and deleting YouTube Watch Later videos, restoring accidental deletions from local Trash, and keeping deleted-video titles locally with ShelfCat (100% free, no account).">
+  <link rel="canonical" href="https://shelfcatlabs.github.io/yt-organizer-docs/guide-watch-later.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ShelfCat">
+  <meta property="og:title" content="How to Bulk Clean YouTube Watch Later &amp; Keep Deleted Video Titles — ShelfCat">
+  <meta property="og:description" content="Bulk-sort and delete YouTube Watch Later videos safely with local Trash restore and deleted-video title snapshots. 100% free, no account.">
+  <meta property="og:url" content="https://shelfcatlabs.github.io/yt-organizer-docs/guide-watch-later.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Bulk Clean YouTube Watch Later — ShelfCat">
+  <meta name="twitter:description" content="Filter, drag-and-drop, and safely clean up YouTube Watch Later with 1-click local Trash restore. 100% free.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does ShelfCat send my YouTube data to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. All playlist caches, notes, Trash backups, and snapshots stay strictly in your browser (IndexedDB / localStorage). There is no account, no analytics, and zero tracking."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I move my notes and snapshots to another PC?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Use the built-in 1-click JSON Backup to export a file, then import it on another PC with non-destructive merge restore."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it really free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Bulk Watch Later cleanup, local Trash, deleted-video title snapshots, Watch Companion, timestamped notes, Backlog Meter, and JSON backup are completely free to use."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lang.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat</span></a>
+      <nav class="links">
+        <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./guide-watch-later.html" class="is-current"><span data-lang="en">Guide</span><span data-lang="ja">整理ガイド</span></a>
+        <a href="./guide-timestamp-notes.html"><span data-lang="en">Notes Guide</span><span data-lang="ja">メモ活用</span></a>
+        <a href="./guide-deleted-videos.html"><span data-lang="en">Deleted Videos</span><span data-lang="ja">消滅動画対策</span></a>
+        <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
+        <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span></a>
+        <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <span class="lang-switch">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+        </span>
+      </nav>
+    </header>
+
+    <div data-lang="en">
+      <section class="hero">
+        <span class="hero-badge">Practical Guide · Free &amp; Local-First</span>
+        <h1>How to Bulk Clean YouTube Watch Later &amp; Never Lose Deleted Video Titles</h1>
+        <p class="hero-lead">YouTube's default Watch Later page only lets you remove videos one by one and offers no duration filter or undo. Here is how to clean up hundreds or thousands of saved videos safely — without creating an account or uploading your data anywhere.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add ShelfCat to Chrome (Free)</a>
+          <a class="btn btn--ghost" href="./index.html">Overview</a>
+        </div>
+      </section>
+
+      <h2>Why Watch Later Gets Out of Control</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>No Bulk Filtering</strong>
+          <p style="color:var(--muted);font-size:13.5px;">You cannot filter Watch Later by video length, unwatched status, Shorts, or channel on YouTube's built-in page.</p>
+        </div>
+        <div class="card">
+          <strong>One-by-One Deletion</strong>
+          <p style="color:var(--muted);font-size:13.5px;">Clicking the three-dot menu for each video makes cleaning up 500+ saved items feel impossible, and accidental clicks have no Trash bin.</p>
+        </div>
+        <div class="card">
+          <strong>"[Deleted video]" Blank Rows</strong>
+          <p style="color:var(--muted);font-size:13.5px;">Once a video is removed or made private, YouTube hides its original title, leaving you wondering what you saved.</p>
+        </div>
+      </div>
+
+      <h2>Step 1: Bulk Filter &amp; Move Watch Later Videos in One Panel</h2>
+      <ol>
+        <li>Install <strong>ShelfCat</strong> from the Chrome Web Store (works on Chrome, Edge, Brave, and Vivaldi — no sign-up required).</li>
+        <li>Open YouTube and press <code>Alt + Shift + Y</code> (or click the ShelfCat toolbar icon) to open the overlay panel.</li>
+        <li>Select <strong>Watch Later</strong>, press <code>F</code> to open filters, and narrow down by <strong>Unwatched</strong>, <strong>Duration</strong> (e.g., under 10 minutes), <strong>Shorts</strong>, or <strong>Duplicates</strong>.</li>
+        <li>Select multiple videos (Shift + Click or drag-select) and drag &amp; drop them onto any playlist in the right sidebar — or delete them in bulk.</li>
+      </ol>
+      <div class="callout callout--ok">
+        <strong>Safe by design:</strong> Every video you remove is backed up to ShelfCat's local <strong>Trash</strong> first. If you change your mind, open Trash and restore it back to its original playlist in 1 click.
+      </div>
+
+      <h2>Step 2: Keep Deleted &amp; Private Video Titles Automatically</h2>
+      <p>Whenever ShelfCat loads your playlists, it automatically stores a lightweight <strong>title &amp; channel snapshot</strong> inside your browser's IndexedDB. If a video is later deleted or made private by its uploader, ShelfCat still displays its saved original title so your playlist memory never vanishes.</p>
+      <p>You can also export any playlist to <strong>CSV, TSV, or Markdown</strong>, or create a full <strong>1-click JSON backup</strong> anytime.</p>
+
+      <h2>Step 3: Keep Watch Later Clean While Watching</h2>
+      <p>On any YouTube watch page (<code>/watch</code>), ShelfCat's unobtrusive <strong>Watch Companion</strong> dock lets you:</p>
+      <ul>
+        <li>Remove the current video from Watch Later in <strong>1 click</strong> without leaving the player.</li>
+        <li>Receive a gentle <strong>smart completion prompt</strong> when a video finishes so watched items don't pile up again.</li>
+        <li>Save <strong>timestamped notes</strong> (up to 2,000 characters per video) and click any timestamp to jump straight back to that moment.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>Does ShelfCat send my YouTube data to any server?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">No. All playlist caches, notes, Trash backups, and snapshots stay strictly in your browser (IndexedDB / localStorage). There is no account, no analytics, and zero tracking.</p>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>Can I move my notes and snapshots to another PC?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">Yes. Use the built-in 1-click JSON Backup to export a file, then import it on another PC with non-destructive merge restore.</p>
+      </div>
+      <div class="card">
+        <strong>Is it really free?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">Yes. All features described on this page — bulk Watch Later cleanup, local Trash, deleted-video title snapshots, Watch Companion, timestamped notes, Backlog Meter, and JSON backup — are completely free to use.</p>
+      </div>
+
+      <div class="hero-cta-row" style="margin-top:24px;">
+        <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add ShelfCat to Chrome (Free)</a>
+        <a class="btn btn--ghost" href="./support.html">Support &amp; FAQ</a>
+      </div>
+    </div>
+
+    <div data-lang="ja">
+      <section class="hero">
+        <span class="hero-badge">実用ガイド · 完全無料・ローカル完結</span>
+        <h1>YouTube「後で見る」を一括整理・削除して、消えた動画のタイトルも残す方法</h1>
+        <p class="hero-lead">YouTube 公式の「後で見る」画面では、1 本ずつメニューから削除するしかなく、長さでの絞り込みや復元もできません。アカウント登録なし・完全無料・ブラウザ完結で安全に片づける手順を解説します。</p>
+        <div class="hero-cta-row">
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">ShelfCat を Chrome に追加（無料）</a>
+          <a class="btn btn--ghost" href="./index.html">トップへ戻る</a>
+        </div>
+      </section>
+
+      <h2>YouTube「後で見る」が片づかない 3 つの理由</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>絞り込みができない</strong>
+          <p style="color:var(--muted);font-size:13.5px;">公式画面では「10 分以下」「未視聴だけ」「Shorts 除外」「チャンネル別」といった絞り込みができません。</p>
+        </div>
+        <div class="card">
+          <strong>1 本ずつしか消せない</strong>
+          <p style="color:var(--muted);font-size:13.5px;">数百〜数千本溜まると手作業での移動・削除が現実的でなくなり、誤って消した動画を戻すゴミ箱もありません。</p>
+        </div>
+        <div class="card">
+          <strong>「[削除された動画]」問題</strong>
+          <p style="color:var(--muted);font-size:13.5px;">あとから動画が削除・非公開になるとタイトルが消え、「何の動画だったか」が二度と分からなくなります。</p>
+        </div>
+      </div>
+
+      <h2>手順 1：「後で見る」を絞り込んで一括整理・削除する</h2>
+      <ol>
+        <li>Chrome ウェブストアから <strong>ShelfCat</strong> を追加します（Chrome / Edge / Brave / Vivaldi 対応・アカウント登録不要）。</li>
+        <li>YouTube を開き、ツールバーのアイコンまたは <code>Alt + Shift + Y</code> で整理パネルを開きます。</li>
+        <li><strong>「後で見る」</strong>を選び、<code>F</code> キーで絞り込みパネルを開いて<strong>未視聴・動画の長さ・Shorts・重複</strong>などで絞り込みます。</li>
+        <li>Shift + クリックやドラッグ範囲選択で複数本を選び、右端のプレイリスト一覧へドラッグ＆ドロップで一括移動、またはまとめて削除します。</li>
+      </ol>
+      <div class="callout callout--ok">
+        <strong>誤削除しても安心：</strong>ShelfCat で削除した動画はすべてローカルの<strong>ゴミ箱</strong>へ自動退避されます。あとからゴミ箱を開いて 1 クリックで元のリストへ復元できます。
+      </div>
+
+      <h2>手順 2：削除・非公開になった動画の元タイトルを自動保全する</h2>
+      <p>ShelfCat でプレイリストを読み込むだけで、動画の<strong>元タイトルとチャンネル名のスナップショット</strong>がブラウザ内（IndexedDB）へ自動保存されます。後日その動画が削除・非公開になっても、元のタイトルを確認できるため「何の動画だったか分からない」を防げます。</p>
+      <p>さらに、リストは <strong>CSV / TSV / Markdown</strong> で書き出せるほか、<strong>1 クリックの JSON バックアップ</strong>でいつでも手元に保全できます。</p>
+
+      <h2>手順 3：観ながら片づけて「後で見る」を二度と溜めない</h2>
+      <p>動画の視聴ページ（<code>/watch</code>）では、邪魔にならない最小化ドック型の<strong>ウォッチ・コンパニオン</strong>が利用できます。</p>
+      <ul>
+        <li>視聴画面のまま、<strong>1 クリックで「後で見る」から解除</strong>できます。</li>
+        <li>見終わったタイミングで整理を提案する<strong>視聴完了スマート消化アシスト</strong>を搭載しています。</li>
+        <li>再生位置のタイムスタンプ付きで<strong>最大 2,000 文字のメモ</strong>を残せ、タイムスタンプをクリックするとその場面へすぐジャンプできます。</li>
+      </ul>
+
+      <h2>よくある質問</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>YouTube のデータや履歴が外部サーバーに送信されますか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">送信されません。キャッシュ・メモ・ゴミ箱・スナップショットはすべてお使いのブラウザ内（IndexedDB / localStorage）にだけ保存され、アクセス解析やトラッキングも一切ありません。</p>
+      </div>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>別の PC へメモやスナップショットを移行できますか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">はい。1 クリックの JSON バックアップで書き出し、別 PC で非破壊マージ復元を行うだけで簡単に移行できます。</p>
+      </div>
+      <div class="card">
+        <strong>本当に無料で使えますか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">はい。このページで紹介している一括整理・ローカルゴミ箱・消滅動画タイトルスナップショット・ウォッチ・コンパニオン・2,000 文字タイムスタンプメモ・積読メーター・JSON バックアップはすべて無料・登録不要で使えます。</p>
+      </div>
+
+      <div class="hero-cta-row" style="margin-top:24px;">
+        <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">ShelfCat を Chrome に追加（無料）</a>
+        <a class="btn btn--ghost" href="./support.html">サポート・FAQ</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© ShelfCat — YouTube Watch Later &amp; Playlist Organizer (Unofficial Extension)</span>
+      <span><a href="./index.html">Home</a> · <a href="./guide-watch-later.html">Guide</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>

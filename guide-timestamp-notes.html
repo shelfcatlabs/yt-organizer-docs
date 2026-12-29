@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-active-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to Take Timestamped Notes &amp; Clean Watch Later While Watching YouTube — ShelfCat Guide</title>
+  <meta name="description" content="Take click-to-seek timestamped notes (up to 2,000 chars) directly on YouTube watch pages and remove videos from Watch Later in 1 click — 100% free, no account, stored locally with ShelfCat.">
+  <link rel="canonical" href="https://shelfcatlabs.github.io/yt-organizer-docs/guide-timestamp-notes.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ShelfCat">
+  <meta property="og:title" content="How to Take Timestamped Notes &amp; Clean Watch Later While Watching YouTube — ShelfCat">
+  <meta property="og:description" content="Take click-to-seek timestamped notes (up to 2,000 chars) on YouTube watch pages and remove videos from Watch Later in 1 click. 100% free, local-first.">
+  <meta property="og:url" content="https://shelfcatlabs.github.io/yt-organizer-docs/guide-timestamp-notes.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="YouTube Timestamped Notes &amp; 1-Click Watch Later Cleanup — ShelfCat">
+  <meta name="twitter:description" content="Take local click-to-seek timestamp notes while watching YouTube and tidy Watch Later in 1 click. 100% free.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does Watch Companion interfere with YouTube's player or other extensions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Watch Companion renders inside an isolated Shadow DOM dock and only reads playback time — it never modifies YouTube's player DOM. You can also turn it off anytime in Settings."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Where are my notes stored?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Strictly inside your browser's IndexedDB. Nothing is uploaded to any developer server, and you can back up or move all notes to another PC via 1-click JSON export."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lang.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat</span></a>
+      <nav class="links">
+        <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./guide-watch-later.html"><span data-lang="en">Guide</span><span data-lang="ja">整理ガイド</span></a>
+        <a href="./guide-timestamp-notes.html" class="is-current"><span data-lang="en">Notes Guide</span><span data-lang="ja">メモ活用</span></a>
+        <a href="./guide-deleted-videos.html"><span data-lang="en">Deleted Videos</span><span data-lang="ja">消滅動画対策</span></a>
+        <a href="./privacy.html"><span data-lang="en">Privacy</span><span data-lang="ja">プライバシー</span></a>
+        <a href="./terms.html"><span data-lang="en">Terms</span><span data-lang="ja">利用規約</span></a>
+        <a href="./support.html"><span data-lang="en">Support</span><span data-lang="ja">サポート</span></a>
+        <span class="lang-switch">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+        </span>
+      </nav>
+    </header>
+
+    <div data-lang="en">
+      <section class="hero">
+        <span class="hero-badge">Watch-Page Workflow · Free &amp; Local-First</span>
+        <h1>How to Take Timestamped Notes &amp; Tidy Watch Later While Watching YouTube</h1>
+        <p class="hero-lead">Whether you study tutorials, save cooking recipes, or review long lectures on YouTube, switching between the player and a separate note app breaks your focus. ShelfCat adds a compact Watch Companion dock right on the watch page — free, offline-friendly, and stored only in your browser.</p>
+        <div class="hero-cta-row">
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add ShelfCat to Chrome (Free)</a>
+          <a class="btn btn--ghost" href="./guide-watch-later.html">Watch Later Cleanup Guide</a>
+        </div>
+      </section>
+
+      <h2>3 Things You Can Do Without Leaving the Video Player</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>1-Click Timestamp Notes (2,000 Chars)</strong>
+          <p style="color:var(--muted);font-size:13.5px;">Insert the current playback time (e.g. <code>04:32</code>) in one click and write up to 2,000 characters per video. Click any timestamp later to seek straight back to that moment.</p>
+        </div>
+        <div class="card">
+          <strong>1-Click Remove from Watch Later</strong>
+          <p style="color:var(--muted);font-size:13.5px;">See which playlists the current video belongs to and remove it from Watch Later with a single click — no need to go back to the Watch Later page.</p>
+        </div>
+        <div class="card">
+          <strong>Smart Completion Assist</strong>
+          <p style="color:var(--muted);font-size:13.5px;">When you finish watching a video, ShelfCat shows a gentle toast prompt so you can tidy it up immediately and keep your backlog from growing again.</p>
+        </div>
+      </div>
+
+      <h2>How to Use Watch Companion in 3 Steps</h2>
+      <ol>
+        <li>Install <strong>ShelfCat</strong> (free, works on Chrome, Edge, Brave, and Vivaldi — no sign-up required).</li>
+        <li>Open any YouTube video (<code>/watch</code>). You will see a small minimized dock in the corner that never alters YouTube's native player controls.</li>
+        <li>Click the dock to expand it: click the timestamp button to capture the current playback time, type your takeaway, and remove the video from Watch Later once you're done.</li>
+      </ol>
+      <div class="callout callout--ok">
+        <strong>Searchable &amp; Portable:</strong> Every note you write is searchable inside ShelfCat's main panel (<code>Alt + Shift + Y</code>) and is included in CSV / Markdown exports and 1-click JSON backups.
+      </div>
+
+      <h2>Best Use Cases</h2>
+      <ul>
+        <li><strong>Learning &amp; coding tutorials:</strong> Bookmark key explanations, code snippets, or formulas with exact timestamps.</li>
+        <li><strong>Cooking &amp; DIY videos:</strong> Note ingredient ratios or tool sizes right next to the exact step in the video.</li>
+        <li><strong>Long podcasts &amp; livestreams:</strong> Record highlight timestamps so you can revisit the best moments in seconds.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>Does Watch Companion interfere with YouTube's player or other extensions?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">No. Watch Companion renders inside an isolated Shadow DOM dock and only reads playback time — it never modifies YouTube's player DOM. You can also turn it off anytime in Settings.</p>
+      </div>
+      <div class="card">
+        <strong>Where are my notes stored?</strong>
+        <p style="color:var(--muted);margin-bottom:0;">Strictly inside your browser's IndexedDB. Nothing is uploaded to any developer server, and you can back up or move all notes to another PC via 1-click JSON export.</p>
+      </div>
+
+      <div class="hero-cta-row" style="margin-top:24px;">
+        <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">Add ShelfCat to Chrome (Free)</a>
+        <a class="btn btn--ghost" href="./guide-watch-later.html">Watch Later Cleanup Guide</a>
+      </div>
+    </div>
+
+    <div data-lang="ja">
+      <section class="hero">
+        <span class="hero-badge">視聴ページ活用ガイド · 完全無料・ローカル完結</span>
+        <h1>YouTube を観ながらタイムスタンプメモを取り、「後で見る」を 1 クリック消化する方法</h1>
+        <p class="hero-lead">勉強動画・料理レシピ・長い配信アーカイブを観ながら、別アプリにメモを取るのは手間がかかります。ShelfCat の「ウォッチ・コンパニオン」なら、視聴ページの小窓からタイムスタンプ付きメモと「後で見る」解除をまとめて完結できます。</p>
+        <div class="hero-cta-row">
+          <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">ShelfCat を Chrome に追加（無料）</a>
+          <a class="btn btn--ghost" href="./guide-watch-later.html">「後で見る」整理ガイド</a>
+        </div>
+      </section>
+
+      <h2>視聴ページから離れずにできる 3 つのこと</h2>
+      <div class="grid-3">
+        <div class="card">
+          <strong>1 クリック・タイムスタンプメモ（最大 2,000 文字）</strong>
+          <p style="color:var(--muted);font-size:13.5px;">今の再生位置（例 <code>04:32</code>）を 1 クリックで差し込み、動画ごとに最大 2,000 文字までメモできます。書いたタイムスタンプを押すだけでその場面へシークできます。</p>
+        </div>
+        <div class="card">
+          <strong>「後で見る」をその場で 1 クリック解除</strong>
+          <p style="color:var(--muted);font-size:13.5px;">再生中の動画が入っているプレイリストを確認し、「後で見る」画面へ戻ることなく 1 クリックで解除できます。</p>
+        </div>
+        <div class="card">
+          <strong>視聴完了スマート消化アシスト</strong>
+          <p style="color:var(--muted);font-size:13.5px;">動画を見終わったタイミングで控えめな整理提案トーストを表示。観終わった動画が「後で見る」に溜まり続けるのを防ぎます。</p>
+        </div>
+      </div>
+
+      <h2>ウォッチ・コンパニオンの使い方（3 ステップ）</h2>
+      <ol>
+        <li>Chrome ウェブストアから <strong>ShelfCat</strong> を追加します（Chrome / Edge / Brave / Vivaldi 対応・完全無料・登録不要）。</li>
+        <li>YouTube の動画視聴ページ（<code>/watch</code>）を開くと、画面端に邪魔にならない最小化ドックが表示されます。</li>
+        <li>ドックをクリックして展開し、タイムスタンプ追記ボタンで要点をメモ。見終わったら「後で見る」を 1 クリックで解除します。</li>
+      </ol>
+      <div class="callout callout--ok">
+        <strong>検索も持ち出しも自由：</strong>書いたメモはメインパネル（<code>Alt + Shift + Y</code>）からキーワード検索できるほか、CSV / Markdown 出力や 1 クリックの JSON バックアップにもすべて含まれます。
+      </div>
+
+      <h2>おすすめの活用シーン</h2>
+      <ul>
+        <li><strong>プログラミング・資格勉強動画：</strong>重要な解説箇所やコード・公式の登場タイミングをタイムスタンプ付きで記録。</li>
+        <li><strong>料理レシピ・DIY 動画：</strong>材料の分量や手順の切り替わりをメモして、次回すぐ該当箇所から再生。</li>
+        <li><strong>長尺配信・ポッドキャスト：</strong>お気に入りの見どころや名言シーンを時刻付きで残す。</li>
+      </ul>
+
+      <h2>よくある質問</h2>
+      <div class="card" style="margin-bottom:12px;">
+        <strong>YouTube プレイヤーの操作や他の拡張機能と干渉しませんか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">干渉しません。ウォッチ・コンパニオンは独立した Shadow DOM 内に描画され、YouTube 本体のプレイヤー DOM を改変しない設計です。設定画面からいつでもオフにできます。</p>
+      </div>
+      <div class="card">
+        <strong>メモのデータはどこに保存されますか？</strong>
+        <p style="color:var(--muted);margin-bottom:0;">すべてお使いのブラウザ内（IndexedDB）にだけ保存されます。開発者サーバーへの送信やトラッキングは一切なく、1 クリックの JSON バックアップで別 PC へも安全に移行できます。</p>
+      </div>
+
+      <div class="hero-cta-row" style="margin-top:24px;">
+        <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha" target="_blank" rel="noopener noreferrer">ShelfCat を Chrome に追加（無料）</a>
+        <a class="btn btn--ghost" href="./guide-watch-later.html">「後で見る」整理ガイド</a>
+      </div>
+    </div>
+
+    <footer>
+      <span>© ShelfCat — YouTube Watch Later &amp; Playlist Organizer (Unofficial Extension)</span>
+      <span><a href="./index.html">Home</a> · <a href="./guide-watch-later.html">Guide</a> · <a href="./guide-timestamp-notes.html">Notes Guide</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a> · <a href="./support.html">Support</a></span>
+    </footer>
+  </div>
+</body>
+</html>
