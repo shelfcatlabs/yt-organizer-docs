@@ -233,6 +233,7 @@
             <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1 1 240px;">
               <a class="btn" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha/reviews" target="_blank" rel="noopener noreferrer">⭐ Chrome ウェブストアでレビューを書く</a>
               <a class="btn btn--ghost" id="btn-tip-ja" data-tip-url="https://ofuse.me/6cf31b32" hidden target="_blank" rel="noopener noreferrer">🐟 猫におやつを差し入れる（OFUSE）</a>
+              <a class="btn btn--ghost" id="btn-tip-ja-gumroad" data-tip-url="https://shelfcat.gumroad.com/l/treat" hidden target="_blank" rel="noopener noreferrer">🎁 お礼壁紙つき任意応援（Gumroad · $0+）</a>
             </div>
             <a href="https://ofuse.me/6cf31b32" target="_blank" rel="noopener noreferrer" style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--muted);font-size:11.5px;">
               <img src="./ofuse-qr.png" alt="OFUSE ファンレター QRコード" width="128" style="border-radius:10px;border:1px solid var(--border);display:block;">
@@ -303,7 +304,7 @@
     })();
     // 投げ銭リンク（data-tip-url に https:// URL が設定されたときだけ表示）
     (function () {
-      ['btn-tip-en', 'btn-tip-ja'].forEach(function (id) {
+      ['btn-tip-en', 'btn-tip-ja', 'btn-tip-ja-gumroad'].forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
         var u = String(el.getAttribute('data-tip-url') || '').trim();
