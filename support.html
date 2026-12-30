@@ -36,6 +36,12 @@
     <div data-lang="en">
       <h1>Support &amp; FAQ</h1>
       <p class="meta">Troubleshooting, Feature Requests, Bug Reports &amp; Optional Support</p>
+      <nav class="quick-nav" aria-label="Quick links">
+        <a href="#bug-report">🐞 Bug Report</a>
+        <a href="#status">📡 Service Status</a>
+        <a href="#troubleshoot">🛟 10s Fixes</a>
+        <a href="#support-dev" class="quick-nav--accent">🐟 Review &amp; Support</a>
+      </nav>
 
       <h2>Frequently Asked Questions</h2>
       <div class="card">
@@ -58,6 +64,12 @@
     <div data-lang="ja">
       <h1>サポート・FAQ・バグ報告</h1>
       <p class="meta">トラブルシューティング・機能要望・不具合報告・開発応援</p>
+      <nav class="quick-nav" aria-label="ページ内ショートカット">
+        <a href="#bug-report-ja">🐞 バグ報告・要望</a>
+        <a href="#status">📡 稼働ステータス</a>
+        <a href="#troubleshoot">🛟 10秒トラブル解決</a>
+        <a href="#support-dev" class="quick-nav--accent">🐟 レビュー・開発応援</a>
+      </nav>
 
       <h2>よくある質問（FAQ）</h2>
       <div class="card">
@@ -73,7 +85,7 @@
         <p>はい。データはすべてお使いのブラウザ内（IndexedDB）にのみ保存されているため、ブラウザの「Cookie とその他のサイトデータ」を削除すると一緒に消去されます。大掃除や PC 移行の前には、<strong>設定（⚙）→ データ管理・ヘルプ</strong> から 1クリックで JSON バックアップを書き出しておくと安心です。</p>
       </div>
 
-      <h2 id="bug-report">バグ報告・機能要望・お問い合わせ</h2>
+      <h2 id="bug-report-ja">バグ報告・機能要望・お問い合わせ</h2>
       <p>不具合のご報告や「こんな機能があったらいいな」というご要望は、専用サポートメール（<strong>shelfcatlabs@gmail.com</strong>）または下のテンプレート作成ツールからお気軽にお送りください。</p>
     </div>
 
@@ -216,31 +228,98 @@
 
     <section id="support-dev">
       <div data-lang="en">
-        <h2>🐟 No Coffee for Cats! ☕❌ (Optional Support)</h2>
-        <div class="card">
-          <p style="margin-top:0;">ShelfCat is developed independently as a <strong>100% free, zero-ads, zero-tracking</strong> extension. Cats can't drink coffee — so if ShelfCat helped clear your Watch Later pile, a quick Chrome Web Store review or an optional treat keeps the developer purring (completely voluntary, with zero locked features or perks).</p>
-          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;">
-            <a class="btn" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha/reviews" target="_blank" rel="noopener noreferrer">⭐ Write a Chrome Web Store Review</a>
-            <a class="btn btn--ghost" id="btn-tip-en" data-tip-url="https://shelfcat.gumroad.com/l/treat" hidden target="_blank" rel="noopener noreferrer">🐟 Toss a Treat for the Cat (Gumroad · $0+)</a>
+        <h2>🐟 Support &amp; Reviews (100% Optional)</h2>
+        <div class="support-hero">
+          <div class="support-cat-wrap">
+            <img class="support-cat" src="./cat-cheer.webp" alt="Nyan-chan, the ShelfCat Hachiware mascot">
           </div>
-        </div>
-      </div>
-      <div data-lang="ja">
-        <h2>🐟 猫にコーヒーは NG です！☕❌（開発を応援・任意）</h2>
-        <div class="card">
-          <p style="margin-top:0;">ShelfCat は<strong>全機能無料・広告ゼロ・トラッキングゼロ</strong>の個人開発ツールです。猫にカフェインは厳禁！コーヒーの代わりに、Chrome ウェブストアのレビューや猫へのおやつ（OFUSE）を差し入れていただけると開発者が歓喜のゴロゴロを鳴らします（完全に任意であり、機能差や特典は一切ありません）。</p>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:12px;">
-            <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1 1 240px;">
-              <a class="btn" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha/reviews" target="_blank" rel="noopener noreferrer">⭐ Chrome ウェブストアでレビューを書く</a>
-              <a class="btn btn--ghost" id="btn-tip-ja" data-tip-url="https://ofuse.me/6cf31b32" hidden target="_blank" rel="noopener noreferrer">🐟 猫におやつを差し入れる（OFUSE）</a>
-              <a class="btn btn--ghost" id="btn-tip-ja-gumroad" data-tip-url="https://shelfcat.gumroad.com/l/treat" hidden target="_blank" rel="noopener noreferrer">🎁 お礼壁紙つき任意応援（Gumroad · $0+）</a>
+          <div class="support-hero-body">
+            <p class="support-hero-title">No Coffee for Cats! ☕❌ — Keep Nyan-chan Purring</p>
+            <p class="support-hero-desc">ShelfCat is built independently as a <strong>100% free, local-first</strong> tool with no servers, no accounts, and zero tracking. If it helped tame your Watch Later pile, a 30-second review or an optional treat means the world to a solo developer.</p>
+            <div class="support-trust-row">
+              <span class="support-trust-pill">✓ 100% Free Forever</span>
+              <span class="support-trust-pill">✓ Zero Ads &amp; Zero Tracking</span>
+              <span class="support-trust-pill">✓ No Locked Features</span>
             </div>
-            <a href="https://ofuse.me/6cf31b32" target="_blank" rel="noopener noreferrer" style="display:inline-flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--muted);font-size:11.5px;">
-              <img src="./ofuse-qr.png" alt="OFUSE ファンレター QRコード" width="128" style="border-radius:10px;border:1px solid var(--border);display:block;">
-              <span>スマホから応援（OFUSE）</span>
-            </a>
           </div>
         </div>
+
+        <div class="support-grid">
+          <div class="support-card support-card--primary">
+            <div>
+              <span class="support-card-tag">★ Best Way to Help · Free · 30 sec</span>
+              <h3>⭐ Write a Chrome Web Store Review</h3>
+              <p>For an indie extension with zero ad budget, a single star rating or short review is the strongest boost possible — it helps other Watch Later hoarders discover ShelfCat.</p>
+            </div>
+            <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha/reviews" target="_blank" rel="noopener noreferrer">⭐ Leave a Review on Chrome Web Store</a>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <span class="support-card-tag">🎁 Pay What You Want · $0+</span>
+              <h3>🐟 Toss a Treat on Gumroad</h3>
+              <p>Voluntary tip jar accepting cards, PayPal, and Apple Pay. Includes Nyan-chan's original <strong>Full HD Thank-You Wallpaper Pack in all 11 languages</strong> (available even at $0!).</p>
+            </div>
+            <a class="btn btn--ghost btn--lg" id="btn-tip-en" data-tip-url="https://shelfcat.gumroad.com/l/treat" hidden target="_blank" rel="noopener noreferrer">🐟 Toss a Treat (Gumroad · $0+)</a>
+          </div>
+        </div>
+
+        <p class="support-note">※ Supporting is 100% voluntary. Every feature in ShelfCat is already unlocked for everyone regardless of whether you leave a tip or choose $0.</p>
+      </div>
+
+      <div data-lang="ja">
+        <h2>🐟 レビュー・開発を応援（完全任意）</h2>
+        <div class="support-hero">
+          <div class="support-cat-wrap">
+            <img class="support-cat" src="./cat-cheer.webp" alt="ShelfCat のハチワレ猫・にゃんちゃん">
+          </div>
+          <div class="support-hero-body">
+            <p class="support-hero-title">猫にコーヒーは NG です！☕❌ — にゃんちゃんとおやつ応援</p>
+            <p class="support-hero-desc">ShelfCat は<strong>全機能無料・広告ゼロ・トラッキングゼロ</strong>の個人開発ツールです。「後で見る」の整理に少しでも役立ったら、30 秒のストア評価や猫へのおやつを差し入れていただけると開発者が歓喜のゴロゴロを鳴らします。</p>
+            <div class="support-trust-row">
+              <span class="support-trust-pill">✓ 全機能ずっと無料</span>
+              <span class="support-trust-pill">✓ 広告・トラッキングゼロ</span>
+              <span class="support-trust-pill">✓ 機能制限・有料壁なし</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card support-card--primary">
+            <div>
+              <span class="support-card-tag">★ いちばん嬉しい応援・無料・30秒</span>
+              <h3>⭐ Chrome ウェブストアで評価を書く</h3>
+              <p>広告費ゼロの個人開発ツールにとって、星 1 つ・一言レビューが最強の追い風になります。30 秒の評価が、同じように積読に悩む誰かを救います！</p>
+            </div>
+            <a class="btn btn--lg" href="https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha/reviews" target="_blank" rel="noopener noreferrer">⭐ ストアでレビューを書く</a>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <span class="support-card-tag">🇯🇵 国内・メッセージ付き応援</span>
+              <h3>🐟 OFUSE でおやつを差し入れる</h3>
+              <p>日本円で気軽に応援レターを送れます。スマホから下の QR コードを読み取るだけでもすぐ開けます。</p>
+            </div>
+            <div class="support-ofuse-row">
+              <a class="btn btn--ghost" id="btn-tip-ja" data-tip-url="https://ofuse.me/6cf31b32" hidden target="_blank" rel="noopener noreferrer" style="flex:1 1 140px;">🐟 OFUSE で応援する</a>
+              <a class="support-qr-box" href="https://ofuse.me/6cf31b32" target="_blank" rel="noopener noreferrer">
+                <img src="./ofuse-qr.png" alt="OFUSE ファンレター QRコード">
+                <span>スマホ QR</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="support-card">
+            <div>
+              <span class="support-card-tag">🎁 自由金額（$0〜）・11言語壁紙つき</span>
+              <h3>🎁 Gumroad でおやつを差し入れる</h3>
+              <p>$0 から自由に金額を決められます。にゃんちゃんの<strong>全 11 言語・Full HD お礼壁紙パック（PNG）</strong>が $0 でもそのまま受け取れます！</p>
+            </div>
+            <a class="btn btn--ghost btn--lg" id="btn-tip-ja-gumroad" data-tip-url="https://shelfcat.gumroad.com/l/treat" hidden target="_blank" rel="noopener noreferrer">🎁 お礼壁紙つき応援（Gumroad · $0+）</a>
+          </div>
+        </div>
+
+        <p class="support-note">※ すべての応援は完全に任意であり、金額の有無による機能差・限定特典・サブスクリプションは一切ありません。</p>
       </div>
     </section>
 
