@@ -510,9 +510,9 @@ html[data-active-lang="en"] a[data-lang="en"] { display: inline; }
 }
 .support-qr-box img {
   display: block;
-  width: 88px;
-  height: 88px;
-  border-radius: 6px;
+  width: 112px;
+  height: auto;
+  border-radius: 8px;
 }
 .support-note {
   margin: 4px 0 0;
