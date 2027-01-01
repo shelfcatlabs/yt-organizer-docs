@@ -21,6 +21,28 @@
   var tokenClient = null;
   var gisLoadPromise = null;
 
+  // 期限内のトークンはこの端末に保存し、開き直しても認証なしで使う
+  var TOKEN_KEY = 'shelfcat_gdrive_token_v1';
+
+  function saveToken(token, expiresAt) {
+    accessToken = token;
+    tokenExpiresAt = expiresAt;
+    try {
+      if (token) global.localStorage.setItem(TOKEN_KEY, JSON.stringify({ t: token, e: expiresAt }));
+      else global.localStorage.removeItem(TOKEN_KEY);
+    } catch (_e) { /* 保存できない環境ではメモリのみ */ }
+  }
+
+  try {
+    var saved = JSON.parse(global.localStorage.getItem(TOKEN_KEY) || 'null');
+    if (saved && saved.t && Number(saved.e) > Date.now() + 15000) {
+      accessToken = String(saved.t);
+      tokenExpiresAt = Number(saved.e);
+    } else if (saved) {
+      saveToken('', 0);
+    }
+  } catch (_e) { /* 無視 */ }
+
   function isConfigured() {
     return Boolean(GDRIVE_CLIENT_ID && GDRIVE_CLIENT_ID.trim());
   }
@@ -56,7 +78,8 @@
           tokenClient = global.google.accounts.oauth2.initTokenClient({
             client_id: GDRIVE_CLIENT_ID.trim(),
             scope: SCOPE,
-            callback: function () {}
+            callback: function () {},
+            error_callback: function () {}
           });
         }
         tokenClient.callback = function (resp) {
@@ -64,10 +87,13 @@
             reject(new Error(resp.error));
             return;
           }
-          accessToken = resp && resp.access_token ? resp.access_token : '';
           var expiresIn = Number(resp && resp.expires_in) || 3500;
-          tokenExpiresAt = Date.now() + expiresIn * 1000;
+          saveToken(resp && resp.access_token ? resp.access_token : '', Date.now() + expiresIn * 1000);
           resolve(accessToken);
+        };
+        // 認証の窓が閉じられた・ブロックされた場合
+        tokenClient.error_callback = function (err) {
+          reject(new Error((err && err.type) || 'AUTH_CANCELED'));
         };
         tokenClient.requestAccessToken({ prompt: promptMode || '' });
       });
@@ -84,6 +110,7 @@
       var headers = Object.assign({ Authorization: 'Bearer ' + token }, (opts && opts.headers) || {});
       return fetch(url, Object.assign({}, opts, { headers: headers }));
     }).then(function (res) {
+      if (res.status === 401) saveToken('', 0);
       if (!res.ok) {
         return res.json().catch(function () { return null; }).then(function (errJson) {
           var detail = errJson && errJson.error && errJson.error.message ? errJson.error.message : '';
@@ -143,19 +170,16 @@
     });
   }
 
+  // この端末のトークンを破棄するだけ。許可の取り消しは PC 側の接続も切れるため行わない
   function disconnect() {
-    var tok = accessToken;
-    accessToken = '';
-    tokenExpiresAt = 0;
-    if (tok && global.google && global.google.accounts && global.google.accounts.oauth2) {
-      try { global.google.accounts.oauth2.revoke(tok, function () {}); } catch (_e) {}
-    }
+    saveToken('', 0);
   }
 
   global.ShelfCatMobileCloud = {
     isConfigured: isConfigured,
     isConnected: isConnected,
-    connect: function () { return requestToken('consent'); },
+    // 同意画面は初回（または許可の取り消し後）だけ表示される
+    connect: function () { return requestToken(''); },
     pullPack: pullPack,
     pushPatch: pushPatch,
     disconnect: disconnect

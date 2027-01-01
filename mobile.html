@@ -202,11 +202,20 @@
             <span data-lang="ja">🔄 最新を同期</span>
             <span data-lang="en">🔄 Sync Latest</span>
           </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="mc-cloud-disconnect-btn" style="display:none;">
+            <span data-lang="ja">この端末の接続を解除</span>
+            <span data-lang="en">Disconnect this device</span>
+          </button>
           <span class="mc-badge" id="mc-cloud-pending-badge" style="display:none;">
             <span data-lang="ja">Drive 連携準備中</span>
             <span data-lang="en">Drive Sync Coming Soon</span>
           </span>
         </div>
+        <details style="width:100%;">
+          <summary><span data-lang="ja">アクセストークンとは</span><span data-lang="en">What is an access token?</span></summary>
+          <p data-lang="ja">Google が発行する一時的な通行証です（パスワードではありません）。使えるのはドライブ内の ShelfCat 専用領域だけで、約1時間で期限が切れます。期限が切れるまではこの端末のブラウザに保存し、開き直しても認証せずに使えます。切れた後は、接続ボタンをもう一度押してください。共有の端末では、使い終わったら接続を解除してください。許可そのものは <a href="https://myaccount.google.com/permissions">Google アカウント</a>で取り消せます。</p>
+          <p data-lang="en">A temporary pass issued by Google (not your password). It only opens ShelfCat's app-only area in your Drive and expires after about one hour. Until then it is stored in this browser, so reopening the page needs no sign-in. After that, press the connect button again. On a shared device, disconnect when you are done. You can revoke the permission itself in your <a href="https://myaccount.google.com/permissions">Google Account</a>.</p>
+        </details>
       </div>
 
       <div class="mc-row" style="margin-top:8px;">
@@ -1518,12 +1527,21 @@
         if (box) box.style.display = 'none';
         return;
       }
-      connectBtn.style.display = 'inline-block';
+      var disconnectBtn = document.getElementById('mc-cloud-disconnect-btn');
+      function showConnected(connected) {
+        connectBtn.style.display = connected ? 'none' : 'inline-block';
+        syncBtn.style.display = connected ? 'inline-block' : 'none';
+        disconnectBtn.style.display = connected ? 'inline-block' : 'none';
+        updateSlimHeader();
+      }
+      showConnected(cloud.isConnected());
+      disconnectBtn.addEventListener('click', function () {
+        cloud.disconnect();
+        showConnected(false);
+      });
       connectBtn.addEventListener('click', function () {
         cloud.connect().then(function () {
-          connectBtn.style.display = 'none';
-          syncBtn.style.display = 'inline-block';
-          updateSlimHeader();
+          showConnected(true);
           showToast(msg('☁️ Google Drive に接続しました', '☁️ Connected to Google Drive'));
           return cloud.pullPack();
         }).then(function (pack) {
