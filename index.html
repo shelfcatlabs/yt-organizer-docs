@@ -27,7 +27,7 @@
     "operatingSystem": "Chrome, Edge, Brave, Vivaldi",
     "url": "https://shelfcatlabs.github.io/yt-organizer-docs/",
     "downloadUrl": "https://chromewebstore.google.com/detail/pfklbmnhhhnmkkpgidnmnimhieglogha",
-    "softwareVersion": "1.2.0",
+    "softwareVersion": "1.2.1",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -140,7 +140,7 @@
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">🔒</div>
           <strong>100% Local-First &amp; Zero Tracking</strong>
-          <p>No sign-up, no developer cloud server, and zero analytics. Sync across PCs via a local file or export 1-click JSON backups anytime.</p>
+          <p>No sign-up, no developer server, and zero analytics. Sync across PCs via a local file (or optional Google Drive sync in versions after 1.2.x), and export 1-click JSON backups anytime.</p>
         </div>
       </div>
 
@@ -156,7 +156,7 @@
         </div>
         <div class="card">
           <strong>Archives, 18 Cat Styles &amp; Feeds</strong>
-          <p style="color:var(--muted);font-size:13.5px;">Deleted-video title &amp; thumbnail preservation, HTML/ZIP galleries, Backlog Meter (18 cat art styles), PNG share cards, custom feeds, Takeout analysis, and local PC sync.</p>
+          <p style="color:var(--muted);font-size:13.5px;">Deleted-video title &amp; thumbnail preservation, HTML/ZIP galleries, Backlog Meter (18 cat art styles), PNG share cards, custom feeds, Takeout analysis, local PC sync, and optional Google Drive sync (versions after 1.2.x).</p>
         </div>
       </div>
 
@@ -170,7 +170,13 @@
       <div class="callout callout--ok">
         <strong>Zero Data Hostage Promise:</strong> All your playlist cache, quick notes, deleted-video snapshots, Trash restore, and 1-click JSON backups stay in your browser and remain permanently yours.
       </div>
-      <p>Your data is stored strictly on your device (IndexedDB / localStorage) and is never sent to any developer server; there is no analytics or tracking. See the <a href="./privacy.html">Privacy Policy</a> for full details.</p>
+      <p>Your data is stored on your device (IndexedDB / localStorage) and is never sent to any developer server; there is no analytics or tracking. See the <a href="./privacy.html">Privacy Policy</a> for full details.</p>
+
+      <h2>Optional Google Drive Sync</h2>
+      <div class="card">
+        <p style="margin-top:0;">Available in versions after 1.2.x and off by default. If you turn it on and sign in with Google, ShelfCat syncs your organizing data (playlist and video details, notes, captions, Trash, settings and similar) between your PCs and the Mobile Companion through the app-only area of <strong>your own</strong> Google Drive (<code>drive.appdata</code>). It cannot access your other Drive files, and no data passes through developer servers.</p>
+        <a class="btn btn--ghost" href="./privacy.html">What is sent and how to delete it</a>
+      </div>
 
       <h2>Documentation &amp; Legal</h2>
       <div class="legal-grid">
@@ -191,7 +197,7 @@
           <a class="btn btn--ghost" href="./guide-watch-later.html">「後で見る」整理ガイド</a>
           <a class="btn btn--ghost" href="#features-ja">主な機能</a>
         </div>
-        <p class="hero-cta-note">Chrome / Edge / Brave / Vivaldi 対応。全機能を完全無料・アカウント登録不要・外部送信ゼロでご利用いただけます。</p>
+        <p class="hero-cta-note">Chrome / Edge / Brave / Vivaldi 対応。全機能を完全無料・アカウント登録不要・開発者への送信ゼロでご利用いただけます。</p>
         <div class="mobile-pc-bar">
           <span class="mobile-pc-label">📱 スマホで閲覧中ですか？あとで PC から入れる用に保存：</span>
           <div class="mobile-pc-actions">
@@ -262,8 +268,8 @@
         </div>
         <div class="card benefit-card">
           <div class="benefit-icon" aria-hidden="true">🔒</div>
-          <strong>完全無料・アカウント不要・外部通信ゼロ</strong>
-          <p>開発者サーバーもアクセス解析も課金もなし。JSON バックアップやローカル同期ファイルで、別 PC への移行も 1クリックで完結します。</p>
+          <strong>完全無料・アカウント不要・開発者への送信ゼロ</strong>
+          <p>開発者サーバーもアクセス解析も課金もなし。JSON バックアップやローカル同期ファイル（1.2.x より後の版では任意の Google ドライブ同期も）で、別 PC へ移行できます。</p>
         </div>
       </div>
 
@@ -279,7 +285,7 @@
         </div>
         <div class="card">
           <strong>書庫保全・全 18 種猫アート・フィード管理</strong>
-          <p style="color:var(--muted);font-size:13.5px;">消滅動画タイトル＆サムネ保全、HTML/ZIP 書庫、積読メーター（全 18 種猫アート）、PNG シェアカード、独自フィード、Takeout 解析、複数 PC 同期。</p>
+          <p style="color:var(--muted);font-size:13.5px;">消滅動画タイトル＆サムネ保全、HTML/ZIP 書庫、積読メーター（全 18 種猫アート）、PNG シェアカード、独自フィード、Takeout 解析、複数 PC 同期、任意の Google ドライブ同期（1.2.x より後の版）。</p>
         </div>
       </div>
 
@@ -296,7 +302,13 @@
       <div class="callout callout--ok">
         <strong>データ人質ゼロの約束：</strong>作成済みのメモ、ゴミ箱復元、消滅動画タイトルスナップショット閲覧、JSON バックアップ＆復元はすべてこの端末に保存され、いつでも自由に持ち出せます。
       </div>
-      <p>データはこの端末内（IndexedDB / localStorage）にのみ保存し、開発者のサーバーへ送信しません。アクセス解析やトラッキングも一切行いません。詳しくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+      <p>データはこの端末内（IndexedDB / localStorage）に保存し、開発者のサーバーへ送信しません。アクセス解析やトラッキングも一切行いません。詳しくは<a href="./privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+
+      <h2>任意の Google ドライブ同期</h2>
+      <div class="card">
+        <p style="margin-top:0;">1.2.x より後の版で提供する機能で、初期設定は無効です。有効にして Google にログインすると、整理データ（プレイリストと動画の情報、メモ、字幕、ゴミ箱、設定など）を、<strong>あなた自身の</strong> Google ドライブのアプリ専用領域（<code>drive.appdata</code>）を通して PC 間とスマホ版コンパニオンで同期します。ドライブ内のほかのファイルにはアクセスできず、開発者のサーバーは経由しません。</p>
+        <a class="btn btn--ghost" href="./privacy.html">送るデータと削除の方法</a>
+      </div>
 
       <h2>法務情報・サポート</h2>
       <div class="legal-grid">
