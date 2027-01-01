@@ -134,10 +134,31 @@
         <h1>📱 ShelfCat Mobile Companion</h1>
         <p>Swipe-triage your YouTube Watch Later and take timestamped notes with one thumb on the go. Sync back to PC ShelfCat to apply everything to YouTube in 1 click (100% local PWA).</p>
       </div>
-      <div class="mc-row">
-        <label class="btn btn--sm" for="mc-file-input">
-          <span data-lang="ja">📂 パック読込 (.json)</span>
-          <span data-lang="en">📂 Load Pack (.json)</span>
+      <div class="mc-cloud-box" id="mc-cloud-box">
+        <div id="mc-cloud-status">
+          <span data-lang="ja">☁️ <strong>Google Drive 自動同期（おすすめ）</strong>：あなた自身のドライブ領域で PC と自動同期（開発者サーバー 0 台）</span>
+          <span data-lang="en">☁️ <strong>Google Drive Auto-Sync (Recommended)</strong>: Direct sync via your own Drive app folder (zero developer servers)</span>
+        </div>
+        <div class="mc-row">
+          <button type="button" class="btn btn--sm" id="mc-cloud-connect-btn" style="display:none;">
+            <span data-lang="ja">☁️ Google で接続</span>
+            <span data-lang="en">☁️ Connect Google</span>
+          </button>
+          <button type="button" class="btn btn--sm" id="mc-cloud-sync-btn" style="display:none;">
+            <span data-lang="ja">🔄 最新を同期</span>
+            <span data-lang="en">🔄 Sync Latest</span>
+          </button>
+          <span class="mc-badge" id="mc-cloud-pending-badge" style="display:none;">
+            <span data-lang="ja">Drive 連携準備中</span>
+            <span data-lang="en">Drive Sync Coming Soon</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="mc-row" style="margin-top:8px;">
+        <label class="btn btn--ghost btn--sm" for="mc-file-input">
+          <span data-lang="ja">📂 手動読込 (.json)</span>
+          <span data-lang="en">📂 Manual Load (.json)</span>
         </label>
         <input id="mc-file-input" type="file" accept=".json,application/json" style="display:none;">
         <button type="button" class="btn btn--ghost btn--sm" id="mc-demo-btn">
@@ -150,44 +171,23 @@
         </button>
       </div>
 
-      <div class="mc-cloud-box" id="mc-cloud-box">
-        <div id="mc-cloud-status">
-          <span data-lang="ja">☁️ <strong>Google Drive 自動同期</strong>：あなた自身のドライブ領域で自動同期（開発者サーバー 0 台）</span>
-          <span data-lang="en">☁️ <strong>Google Drive Auto-Sync</strong>: Direct sync via your own Drive app folder (zero developer servers)</span>
-        </div>
-        <div class="mc-row">
-          <button type="button" class="btn btn--sm" id="mc-cloud-connect-btn" style="display:none;">
-            <span data-lang="ja">☁️ Google で接続</span>
-            <span data-lang="en">☁️ Connect Google</span>
-          </button>
-          <button type="button" class="btn btn--ghost btn--sm" id="mc-cloud-sync-btn" style="display:none;">
-            <span data-lang="ja">🔄 今すぐ同期</span>
-            <span data-lang="en">🔄 Sync Now</span>
-          </button>
-          <span class="mc-badge" id="mc-cloud-pending-badge" style="display:none;">
-            <span data-lang="ja">Drive 連携準備中（今は JSON 読込で利用可）</span>
-            <span data-lang="en">Drive Sync Coming Soon (Use JSON Load now)</span>
-          </span>
-        </div>
-      </div>
-
       <details class="mc-guide" id="mc-guide">
         <summary>
-          <span data-lang="ja">📖 3 ステップでわかる PC との連携方法</span>
-          <span data-lang="en">📖 How to sync with PC in 3 simple steps</span>
+          <span data-lang="ja">📖 3 ステップでわかる PC との自動同期</span>
+          <span data-lang="en">📖 How to auto-sync with PC in 3 steps</span>
         </summary>
         <div data-lang="ja">
           <ol>
-            <li><strong>PC 版 ShelfCat</strong> の設定 →「データ管理」で <strong>「📁 同期先ファイルに上書き保存」</strong> を選び、Google Drive / iCloud フォルダへ保存します（2 回目以降は 1 クリック上書き）。</li>
-            <li><strong>スマホ（この画面）</strong> の「📂 パック読込」でファイルを選ぶと端末内に保存され、<strong>親指スワイプ仕分け＆視聴メモ</strong>が使えます（ホーム画面に追加するとアプリ感覚で起動できます）。</li>
-            <li>仕分けが終わったら上部の <strong>「📋 コードをコピー」</strong>（または「💬 共有」）を押し、PC 版の <strong>「📋 コード貼付でパッチ適用」</strong> へ貼るだけでファイル保存なしに一括反映できます（従来の .json 往復も利用可）。</li>
+            <li><strong>PC 版 ShelfCat</strong> の設定 →「データ管理」→「📱 スマホ連携」で <strong>「☁️ Google で接続」→「☁️ スマホへ送信」</strong> を押します。</li>
+            <li><strong>スマホ（この画面）</strong> で <strong>「☁️ Google で接続」</strong> を押すと、PC のリストが自動で読み込まれます（ホーム画面に追加するとアプリ感覚で使えます）。</li>
+            <li>親指スワイプやメモ編集をすると <strong>Google Drive へ自動保存</strong> されます。PC 側で <strong>「☁️ スマホから反映」</strong> を押せば 1 クリックで YouTube 本体へ反映完了！（Google 連携を使わない場合は手動 .json 往復も利用できます）</li>
           </ol>
         </div>
         <div data-lang="en">
           <ol>
-            <li>In <strong>PC ShelfCat</strong> Settings → Data, click <strong>"📁 Save to Sync Folder"</strong> to overwrite a single file in your Google Drive / iCloud folder (1-click overwrite from next time).</li>
-            <li>Open this page on your phone, tap <strong>"📂 Load Pack"</strong>, and swipe-triage or take timestamped notes (Add to Home Screen for an app-like experience).</li>
-            <li>Tap <strong>"📋 Copy Code"</strong> (or "💬 Share") and paste it via <strong>"📋 Paste Patch Code"</strong> in PC ShelfCat — no file transfer needed (.json export also available).</li>
+            <li>In <strong>PC ShelfCat</strong> Settings → Data → "📱 Mobile Sync", click <strong>"☁️ Connect Google" → "☁️ Push to Phone"</strong>.</li>
+            <li>Tap <strong>"☁️ Connect Google"</strong> on this page to automatically load your playlists (Add to Home Screen for an app-like experience).</li>
+            <li>Swipe-triage and notes are <strong>auto-saved to Google Drive</strong>. Click <strong>"☁️ Pull from Phone"</strong> on PC to apply everything in 1 click (manual .json sync is also available).</li>
           </ol>
         </div>
       </details>
@@ -208,20 +208,10 @@
 
     <div class="mc-patch-bar" id="mc-patch-bar">
       <div class="mc-patch-stats" id="mc-patch-stats"></div>
-      <div class="mc-row">
-        <button type="button" class="btn btn--sm" id="mc-copy-patch-btn">
-          <span data-lang="ja">📋 コードをコピー</span>
-          <span data-lang="en">📋 Copy Code</span>
-        </button>
-        <button type="button" class="btn btn--ghost btn--sm" id="mc-share-patch-btn">
-          <span data-lang="ja">💬 共有</span>
-          <span data-lang="en">💬 Share</span>
-        </button>
-        <button type="button" class="btn btn--ghost btn--sm" id="mc-export-patch-btn">
-          <span data-lang="ja">📤 .json 書出</span>
-          <span data-lang="en">📤 .json</span>
-        </button>
-      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="mc-export-patch-btn">
+        <span data-lang="ja">📤 手動 .json 書出</span>
+        <span data-lang="en">📤 Export .json</span>
+      </button>
     </div>
 
     <div class="mc-toolbar-mini" id="mc-top-toolbar" style="display:none;">
@@ -1227,83 +1217,6 @@
       renderAllViews();
     });
 
-    function bytesToBase64Url(bytes) {
-      var bin = '';
-      var chunkSize = 0x8000;
-      for (var i = 0; i < bytes.length; i += chunkSize) {
-        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-      }
-      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function encodePatchCode(patchObj) {
-      var jsonStr = JSON.stringify(patchObj);
-      var rawBytes = new TextEncoder().encode(jsonStr);
-      if (typeof CompressionStream === 'function') {
-        try {
-          var stream = new Blob([rawBytes]).stream().pipeThrough(new CompressionStream('gzip'));
-          return new Response(stream).arrayBuffer().then(function (buf) {
-            return 'SC1:' + bytesToBase64Url(new Uint8Array(buf));
-          }).catch(function () {
-            return 'SC0:' + bytesToBase64Url(rawBytes);
-          });
-        } catch (_e) {
-          return Promise.resolve('SC0:' + bytesToBase64Url(rawBytes));
-        }
-      }
-      return Promise.resolve('SC0:' + bytesToBase64Url(rawBytes));
-    }
-
-    function copyTextToClipboard(text) {
-      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        return navigator.clipboard.writeText(text);
-      }
-      return new Promise(function (resolve, reject) {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          var ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (ok) resolve(); else reject(new Error('COPY_FAILED'));
-        } catch (err) {
-          reject(err);
-        }
-      });
-    }
-
-    document.getElementById('mc-copy-patch-btn').addEventListener('click', function () {
-      encodePatchCode(buildPatchObject()).then(function (code) {
-        return copyTextToClipboard(code).then(function () {
-          showToast(msg(
-            'パッチコードをコピーしました（' + code.length + '文字）！PC 版の「📋 コード貼付でパッチ適用」へ貼るだけで反映できます',
-            'Patch code copied (' + code.length + ' chars)! Paste it in PC ShelfCat.'
-          ));
-        });
-      }).catch(function () {
-        showToast(msg('コピーに失敗しました。「📤 .json 書出」をお試しください', 'Copy failed. Try .json export instead.'));
-      });
-    });
-
-    document.getElementById('mc-share-patch-btn').addEventListener('click', function () {
-      encodePatchCode(buildPatchObject()).then(function (code) {
-        if (typeof navigator.share === 'function') {
-          return navigator.share({
-            title: 'ShelfCat Mobile Patch',
-            text: code
-          }).catch(function () {});
-        }
-        return copyTextToClipboard(code).then(function () {
-          showToast(msg('共有非対応のためクリップボードへコピーしました', 'Copied patch code to clipboard'));
-        });
-      }).catch(function () {
-        showToast(msg('共有に失敗しました', 'Share failed'));
-      });
-    });
-
     document.getElementById('mc-export-patch-btn').addEventListener('click', function () {
       var patch = buildPatchObject();
       var filename = 'shelfcat_mobile_patch.json';
@@ -1340,95 +1253,6 @@
       });
     }
 
-    function base64UrlToBytes(b64url) {
-      var padLen = (4 - (b64url.length % 4)) % 4;
-      var b64 = b64url.replace(/-/g, '+').replace(/_/g, '/') + new Array(padLen + 1).join('=');
-      var bin = atob(b64);
-      var out = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
-      return out;
-    }
-
-    function decodeCompactBatchFromHash(hashStr) {
-      var raw = String(hashStr || '');
-      var m = raw.match(/pack=(SB[01]):([A-Za-z0-9_-]+)/);
-      if (!m) return Promise.resolve(null);
-      var prefix = m[1];
-      var bytes = base64UrlToBytes(m[2]);
-      var textPromise;
-      if (prefix === 'SB0') {
-        textPromise = Promise.resolve(new TextDecoder().decode(bytes));
-      } else if (typeof DecompressionStream === 'function') {
-        var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-        textPromise = new Response(stream).text();
-      } else {
-        return Promise.reject(new Error('DECOMPRESSION_UNSUPPORTED'));
-      }
-      return textPromise.then(function (jsonText) {
-        var obj = JSON.parse(jsonText);
-        if (!obj || obj.s !== 'sb1' || !Array.isArray(obj.p) || !Array.isArray(obj.v)) {
-          throw new Error('INVALID_COMPACT_BATCH');
-        }
-        var pid = String(obj.p[0] || 'WL');
-        var pTitle = String(obj.p[1] || pid);
-        var videos = obj.v.map(function (row) {
-          var flags = Number(row[4]) || 0;
-          return {
-            videoId: String(row[0] || ''),
-            title: String(row[1] || row[0] || ''),
-            channelName: String(row[2] || ''),
-            durationSec: Number(row[3]) || 0,
-            watched: Boolean(flags & 1),
-            isShort: Boolean(flags & 2),
-            setVideoId: row[5] ? String(row[5]) : ''
-          };
-        }).filter(function (v) { return Boolean(v.videoId); });
-
-        var playlists = [{ id: pid, title: pTitle, count: videos.length }];
-        var quickSlots = [];
-        var videosByPlaylist = {};
-        videosByPlaylist[pid] = videos;
-
-        if (Array.isArray(obj.q)) {
-          obj.q.forEach(function (pair) {
-            if (!Array.isArray(pair) || !pair[0]) return;
-            var qid = String(pair[0]);
-            var qTitle = String(pair[1] || qid);
-            if (qid !== pid) {
-              playlists.push({ id: qid, title: qTitle, count: 0 });
-              videosByPlaylist[qid] = [];
-            }
-            quickSlots.push(qid);
-          });
-        }
-
-        var videoNotes = {};
-        if (obj.n && typeof obj.n === 'object') {
-          Object.keys(obj.n).forEach(function (vid) {
-            videoNotes[vid] = { text: String(obj.n[vid] || ''), updatedAt: Date.now() };
-          });
-        }
-
-        return {
-          schema: 'shelfcat_mobile_pack_v1',
-          exportedAt: Date.now(),
-          lang: isJa() ? 'ja' : 'en',
-          quickSlots: quickSlots,
-          playlists: playlists,
-          videosByPlaylist: videosByPlaylist,
-          videoNotes: videoNotes
-        };
-      });
-    }
-
-    function clearLocationHash() {
-      try {
-        if (window.history && typeof window.history.replaceState === 'function') {
-          window.history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
-      } catch (_e) {}
-    }
-
     // 初期化
     window.addEventListener('DOMContentLoaded', initCloudUi);
     loadSessionFromDb().then(function (saved) {
@@ -1447,36 +1271,6 @@
         renderAllViews();
       } else {
         document.getElementById('mc-guide').open = true;
-      }
-
-      // オフライン QR（#pack=SB1:...）が URL フラグメントにあれば自動復号して即読込
-      if (window.location.hash && window.location.hash.indexOf('pack=SB') !== -1) {
-        var incomingHash = window.location.hash;
-        clearLocationHash();
-        decodeCompactBatchFromHash(incomingHash).then(function (qrPack) {
-          if (!qrPack) return;
-          var hasPending = Object.keys(state.opsMap || {}).length > 0 || Object.keys(state.editedNotes || {}).length > 0;
-          if (hasPending) {
-            var ok = window.confirm(msg(
-              '未反映の仕分け予約／メモがあります。QR から読み込んだ新しいバッチで上書きしますか？',
-              'You have unapplied triage operations or notes. Replace with the new QR batch?'
-            ));
-            if (!ok) return;
-          }
-          state.opsMap = {};
-          state.editedNotes = {};
-          state.swipeSkipped = {};
-          state.swipeHistory = [];
-          loadPackObject(qrPack, false);
-          var firstPl = qrPack.playlists && qrPack.playlists[0];
-          var cnt = firstPl ? firstPl.count : 0;
-          showToast(msg(
-            '⚡ オフライン QR から ' + cnt + ' 本を読み込みました（データ通信ゼロ）',
-            '⚡ Loaded ' + cnt + ' videos from offline QR (zero server transfer)'
-          ));
-        }).catch(function () {
-          showToast(msg('QR データの復号に失敗しました', 'Failed to decode QR batch'));
-        });
       }
     });
   })();
