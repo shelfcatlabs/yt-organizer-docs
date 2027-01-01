@@ -1024,8 +1024,9 @@
           return cloud.pullPack();
         }).then(function (pack) {
           if (pack) loadPackObject(pack, true);
-        }).catch(function () {
-          showToast(msg('Google Drive 接続がキャンセルされました', 'Google Drive sign-in canceled'));
+        }).catch(function (err) {
+          var detail = err && err.message ? ' (' + err.message + ')' : '';
+          showToast(msg('Google Drive 接続に失敗しました', 'Google Drive sign-in failed') + detail);
         });
       });
       syncBtn.addEventListener('click', function () {
@@ -1034,8 +1035,9 @@
         }).then(function (pack) {
           if (pack) loadPackObject(pack, true);
           else showToast(msg('☁️ 同期完了（PC 側パック未作成）', '☁️ Synced (no PC pack yet)'));
-        }).catch(function () {
-          showToast(msg('同期に失敗しました', 'Sync failed'));
+        }).catch(function (err) {
+          var detail = err && err.message ? ' (' + err.message + ')' : '';
+          showToast(msg('同期に失敗しました', 'Sync failed') + detail);
         });
       });
     }

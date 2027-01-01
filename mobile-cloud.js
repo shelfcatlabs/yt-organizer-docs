@@ -84,7 +84,12 @@
       var headers = Object.assign({ Authorization: 'Bearer ' + token }, (opts && opts.headers) || {});
       return fetch(url, Object.assign({}, opts, { headers: headers }));
     }).then(function (res) {
-      if (!res.ok) throw new Error('DRIVE_HTTP_' + res.status);
+      if (!res.ok) {
+        return res.json().catch(function () { return null; }).then(function (errJson) {
+          var detail = errJson && errJson.error && errJson.error.message ? errJson.error.message : '';
+          throw new Error(detail ? ('DRIVE_HTTP_' + res.status + ': ' + detail) : ('DRIVE_HTTP_' + res.status));
+        });
+      }
       return res;
     });
   }
