@@ -1020,8 +1020,9 @@
       var connectBtn = document.getElementById('mc-cloud-connect-btn');
       var syncBtn = document.getElementById('mc-cloud-sync-btn');
       var badge = document.getElementById('mc-cloud-pending-badge');
+      var box = document.getElementById('mc-cloud-box');
       if (!cloud || !cloud.isConfigured()) {
-        badge.style.display = 'inline-block';
+        if (box) box.style.display = 'none';
         return;
       }
       connectBtn.style.display = 'inline-block';
@@ -1339,6 +1340,95 @@
       });
     }
 
+    function base64UrlToBytes(b64url) {
+      var padLen = (4 - (b64url.length % 4)) % 4;
+      var b64 = b64url.replace(/-/g, '+').replace(/_/g, '/') + new Array(padLen + 1).join('=');
+      var bin = atob(b64);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function decodeCompactBatchFromHash(hashStr) {
+      var raw = String(hashStr || '');
+      var m = raw.match(/pack=(SB[01]):([A-Za-z0-9_-]+)/);
+      if (!m) return Promise.resolve(null);
+      var prefix = m[1];
+      var bytes = base64UrlToBytes(m[2]);
+      var textPromise;
+      if (prefix === 'SB0') {
+        textPromise = Promise.resolve(new TextDecoder().decode(bytes));
+      } else if (typeof DecompressionStream === 'function') {
+        var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+        textPromise = new Response(stream).text();
+      } else {
+        return Promise.reject(new Error('DECOMPRESSION_UNSUPPORTED'));
+      }
+      return textPromise.then(function (jsonText) {
+        var obj = JSON.parse(jsonText);
+        if (!obj || obj.s !== 'sb1' || !Array.isArray(obj.p) || !Array.isArray(obj.v)) {
+          throw new Error('INVALID_COMPACT_BATCH');
+        }
+        var pid = String(obj.p[0] || 'WL');
+        var pTitle = String(obj.p[1] || pid);
+        var videos = obj.v.map(function (row) {
+          var flags = Number(row[4]) || 0;
+          return {
+            videoId: String(row[0] || ''),
+            title: String(row[1] || row[0] || ''),
+            channelName: String(row[2] || ''),
+            durationSec: Number(row[3]) || 0,
+            watched: Boolean(flags & 1),
+            isShort: Boolean(flags & 2),
+            setVideoId: row[5] ? String(row[5]) : ''
+          };
+        }).filter(function (v) { return Boolean(v.videoId); });
+
+        var playlists = [{ id: pid, title: pTitle, count: videos.length }];
+        var quickSlots = [];
+        var videosByPlaylist = {};
+        videosByPlaylist[pid] = videos;
+
+        if (Array.isArray(obj.q)) {
+          obj.q.forEach(function (pair) {
+            if (!Array.isArray(pair) || !pair[0]) return;
+            var qid = String(pair[0]);
+            var qTitle = String(pair[1] || qid);
+            if (qid !== pid) {
+              playlists.push({ id: qid, title: qTitle, count: 0 });
+              videosByPlaylist[qid] = [];
+            }
+            quickSlots.push(qid);
+          });
+        }
+
+        var videoNotes = {};
+        if (obj.n && typeof obj.n === 'object') {
+          Object.keys(obj.n).forEach(function (vid) {
+            videoNotes[vid] = { text: String(obj.n[vid] || ''), updatedAt: Date.now() };
+          });
+        }
+
+        return {
+          schema: 'shelfcat_mobile_pack_v1',
+          exportedAt: Date.now(),
+          lang: isJa() ? 'ja' : 'en',
+          quickSlots: quickSlots,
+          playlists: playlists,
+          videosByPlaylist: videosByPlaylist,
+          videoNotes: videoNotes
+        };
+      });
+    }
+
+    function clearLocationHash() {
+      try {
+        if (window.history && typeof window.history.replaceState === 'function') {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (_e) {}
+    }
+
     // 初期化
     window.addEventListener('DOMContentLoaded', initCloudUi);
     loadSessionFromDb().then(function (saved) {
@@ -1357,6 +1447,36 @@
         renderAllViews();
       } else {
         document.getElementById('mc-guide').open = true;
+      }
+
+      // オフライン QR（#pack=SB1:...）が URL フラグメントにあれば自動復号して即読込
+      if (window.location.hash && window.location.hash.indexOf('pack=SB') !== -1) {
+        var incomingHash = window.location.hash;
+        clearLocationHash();
+        decodeCompactBatchFromHash(incomingHash).then(function (qrPack) {
+          if (!qrPack) return;
+          var hasPending = Object.keys(state.opsMap || {}).length > 0 || Object.keys(state.editedNotes || {}).length > 0;
+          if (hasPending) {
+            var ok = window.confirm(msg(
+              '未反映の仕分け予約／メモがあります。QR から読み込んだ新しいバッチで上書きしますか？',
+              'You have unapplied triage operations or notes. Replace with the new QR batch?'
+            ));
+            if (!ok) return;
+          }
+          state.opsMap = {};
+          state.editedNotes = {};
+          state.swipeSkipped = {};
+          state.swipeHistory = [];
+          loadPackObject(qrPack, false);
+          var firstPl = qrPack.playlists && qrPack.playlists[0];
+          var cnt = firstPl ? firstPl.count : 0;
+          showToast(msg(
+            '⚡ オフライン QR から ' + cnt + ' 本を読み込みました（データ通信ゼロ）',
+            '⚡ Loaded ' + cnt + ' videos from offline QR (zero server transfer)'
+          ));
+        }).catch(function () {
+          showToast(msg('QR データの復号に失敗しました', 'Failed to decode QR batch'));
+        });
       }
     });
   })();
