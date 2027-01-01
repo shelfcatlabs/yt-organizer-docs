@@ -398,7 +398,10 @@
       cloudPushTimer = window.setTimeout(function () {
         window.ShelfCatMobileCloud.pushPatch(buildPatchObject()).then(function () {
           showToast(msg('☁️ Google Drive へ自動保存しました', '☁️ Auto-saved to Google Drive'));
-        }).catch(function () {});
+        }).catch(function (err) {
+          var detail = err && err.message ? ' (' + err.message + ')' : '';
+          showToast(msg('☁️ Google Drive 自動保存に失敗しました', '☁️ Drive auto-save failed') + detail);
+        });
       }, 1500);
     }
 
@@ -1061,8 +1064,9 @@
     document.getElementById('mc-file-input').addEventListener('change', function (ev) {
       var file = ev.target.files && ev.target.files[0];
       if (!file) return;
-      file.text().then(function (txt) { loadPackObject(JSON.parse(txt), false); }).catch(function () {
-        showToast(msg('JSON の読み込みに失敗しました', 'Failed to parse JSON'));
+      file.text().then(function (txt) { loadPackObject(JSON.parse(txt), false); }).catch(function (err) {
+        var detail = err && err.message ? ' (' + err.message + ')' : '';
+        showToast(msg('JSON の読み込みに失敗しました', 'Failed to parse JSON') + detail);
       });
       ev.target.value = '';
     });
