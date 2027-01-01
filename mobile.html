@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="ja" data-active-lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>ShelfCat Mobile Companion — Swipe Triage, Notes &amp; PC Sync</title>
+  <meta name="description" content="Lightweight mobile companion PWA for ShelfCat. Swipe-triage Watch Later, take timestamped notes, and sync back to PC ShelfCat in 1 click.">
+  <meta name="theme-color" content="#faf6ef">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ShelfCat">
+  <link rel="manifest" href="./mobile.webmanifest">
+  <link rel="apple-touch-icon" href="./mobile-icon-128.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lang.js" defer></script>
+  <script src="./mobile-cloud.js" defer></script>
+  <style>
+    .mc-wrap { max-width: 720px; margin: 0 auto; padding: 14px 12px 90px; }
+    .mc-hero { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .mc-hero h1 { font-size: 19px; margin: 0 0 6px; }
+    .mc-hero p { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .mc-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .mc-guide { margin-top: 10px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 12.5px; }
+    .mc-guide summary { font-weight: 700; cursor: pointer; color: var(--text-strong); }
+    .mc-guide ol { margin: 8px 0 2px; padding-left: 18px; }
+    .mc-guide li { margin: 4px 0; color: var(--text); }
+    .mc-cloud-box { margin-top: 10px; padding: 9px 12px; border-radius: 10px; background: #f4faf7; border: 1px solid rgba(15, 138, 95, 0.28); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; }
+    .mc-meter { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; display: none; align-items: center; gap: 12px; }
+    .mc-meter.is-show { display: flex; }
+    .mc-meter img { width: 46px; height: auto; border-radius: 8px; flex-shrink: 0; }
+    .mc-meter-main { flex: 1; min-width: 0; }
+    .mc-meter-title { font-size: 13.5px; font-weight: 800; color: var(--text-strong); margin: 0 0 2px; }
+    .mc-meter-sub { font-size: 12px; color: var(--muted); margin: 0; }
+    .mc-patch-bar { position: sticky; top: 6px; z-index: 25; background: #fff8ee; border: 1px solid rgba(217, 72, 59, 0.4); border-radius: 12px; padding: 9px 12px; margin-bottom: 12px; display: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 4px 14px rgba(38, 20, 9, 0.1); }
+    .mc-patch-bar.is-show { display: flex; }
+    .mc-patch-stats { font-size: 12px; font-weight: 700; color: var(--text-strong); display: flex; flex-wrap: wrap; gap: 6px; }
+    .mc-badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--surface-2); color: var(--text-strong); border: 1px solid var(--border); }
+    .mc-badge--del { background: rgba(217, 72, 59, 0.14); color: #b83227; border-color: rgba(217, 72, 59, 0.35); }
+    .mc-badge--move { background: rgba(15, 138, 95, 0.14); color: #0c6e4b; border-color: rgba(15, 138, 95, 0.35); }
+    .mc-badge--note { background: rgba(200, 82, 31, 0.14); color: #9c3d14; border-color: rgba(200, 82, 31, 0.35); }
+    .mc-tabs { display: none; gap: 6px; margin-bottom: 12px; background: var(--surface-2); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+    .mc-tabs.is-show { display: flex; }
+    .mc-tab { flex: 1; padding: 8px 10px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .mc-tab.is-active { background: var(--surface); color: var(--text-strong); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .mc-toolbar-mini { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+    .mc-select, .mc-input { padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text-strong); font-family: inherit; font-size: 13.5px; }
+    .mc-toggle-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none; }
+
+    /* スワイプ仕分けカード */
+    .mc-swipe-wrap { display: none; }
+    .mc-swipe-wrap.is-active { display: block; }
+    .mc-swipe-stage { position: relative; min-height: 330px; margin-bottom: 12px; touch-action: pan-y; }
+    .mc-swipe-card { position: relative; background: var(--surface); border: 2px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(38, 20, 9, 0.08); transition: transform 0.18s ease, border-color 0.15s ease; user-select: none; }
+    .mc-swipe-card.is-dragging { transition: none; }
+    .mc-swipe-card.is-hint-del { border-color: #d9483b; }
+    .mc-swipe-card.is-hint-keep { border-color: #0f8a5f; }
+    .mc-swipe-stamp { position: absolute; top: 14px; padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 14px; opacity: 0; pointer-events: none; z-index: 5; }
+    .mc-swipe-stamp--del { right: 14px; background: rgba(217, 72, 59, 0.92); color: #fff; }
+    .mc-swipe-stamp--keep { left: 14px; background: rgba(15, 138, 95, 0.92); color: #fff; }
+    .mc-swipe-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #1c1714; }
+    .mc-swipe-body { padding: 14px; }
+    .mc-swipe-title { font-size: 16px; font-weight: 800; color: var(--text-strong); margin: 0 0 6px; line-height: 1.38; }
+    .mc-swipe-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+    .mc-swipe-progress { font-size: 12px; color: var(--muted); text-align: center; margin-bottom: 8px; }
+    .mc-swipe-btns { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; margin-bottom: 10px; }
+    .mc-btn-del { background: #d9483b; color: #fff; border-color: #d9483b; padding: 12px 10px; font-size: 14px; }
+    .mc-btn-keep { background: #0f8a5f; color: #fff; border-color: #0f8a5f; padding: 12px 10px; font-size: 14px; }
+    .mc-slots-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .mc-slots-label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .mc-slots-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mc-slot-btn { padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-size: 12px; font-weight: 700; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mc-slot-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 埋め込みコンパニオン */
+    .mc-player-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; display: none; }
+    .mc-player-card.is-open { display: block; }
+    .mc-player-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .mc-player-title { font-size: 14.5px; font-weight: 800; color: var(--text-strong); margin: 0; line-height: 1.35; }
+    .mc-player-frame-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #14100d; border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+    .mc-player-frame-wrap > div, .mc-player-frame-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .mc-embed-fallback, .mc-ended-prompt { display: none; padding: 9px 11px; border-radius: 10px; font-size: 12.5px; margin-bottom: 8px; }
+    .mc-embed-fallback { background: #fff3cd; border: 1px solid #e6c86e; color: #5c4300; }
+    .mc-ended-prompt { background: #eefaf4; border: 1px solid rgba(15, 138, 95, 0.35); color: #0b5e40; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-embed-fallback.is-show { display: block; }
+    .mc-ended-prompt.is-show { display: flex; }
+    .mc-companion-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+    .mc-note-area { width: 100%; min-height: 86px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-family: inherit; font-size: 14px; resize: vertical; }
+    .mc-ts-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .mc-ts-chip { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    /* 一覧＆多いチャンネルチップ */
+    .mc-list-wrap { display: none; }
+    .mc-list-wrap.is-active { display: block; }
+    .mc-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .mc-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mc-chip { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .mc-chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .mc-topch-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mc-bulk-bar { display: none; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+    .mc-bulk-bar.is-show { display: flex; }
+    .mc-list { display: flex; flex-direction: column; gap: 8px; }
+    .mc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .mc-item:hover { border-color: var(--accent); }
+    .mc-item.is-selected { border-color: var(--accent); background: #fff9f5; }
+    .mc-item-thumb { width: 104px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: #1c1714; }
+    .mc-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .mc-item-title { font-weight: 700; font-size: 13.5px; color: var(--text-strong); line-height: 1.35; }
+    .mc-item-meta { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .mc-empty { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 13.5px; background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; }
+    .mc-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #261409; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 99; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.22); max-width: 90vw; text-align: center; }
+    .mc-toast.is-show { display: block; }
+    .is-data-saver .mc-item-thumb, .is-data-saver .mc-swipe-thumb { display: none; }
+  </style>
+</head>
+<body>
+  <div class="mc-wrap" id="mc-root">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-dot"></span><span>ShelfCat Mobile</span></a>
+      <nav class="links">
+        <a href="./index.html"><span data-lang="en">Home</span><span data-lang="ja">ホーム</span></a>
+        <a href="./guide-watch-later.html"><span data-lang="en">Guide</span><span data-lang="ja">整理ガイド</span></a>
+        <span class="lang-switch">
+          <button type="button" data-set-lang="en">EN</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+        </span>
+      </nav>
+    </header>
+
+    <section class="mc-hero">
+      <div data-lang="ja">
+        <h1>📱 ShelfCat Mobile Companion</h1>
+        <p>スキマ時間に親指だけで YouTube「後で見る」をスワイプ振り分け＆タイムスタンプメモ。PC へ戻したら 1 クリックで YouTube 本体へ一括反映できます（完全ローカル・ホーム画面アプリ対応）。</p>
+      </div>
+      <div data-lang="en">
+        <h1>📱 ShelfCat Mobile Companion</h1>
+        <p>Swipe-triage your YouTube Watch Later and take timestamped notes with one thumb on the go. Sync back to PC ShelfCat to apply everything to YouTube in 1 click (100% local PWA).</p>
+      </div>
+      <div class="mc-row">
+        <label class="btn btn--sm" for="mc-file-input">
+          <span data-lang="ja">📂 パック読込 (.json)</span>
+          <span data-lang="en">📂 Load Pack (.json)</span>
+        </label>
+        <input id="mc-file-input" type="file" accept=".json,application/json" style="display:none;">
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-demo-btn">
+          <span data-lang="ja">✨ サンプルで試す</span>
+          <span data-lang="en">✨ Try Sample</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-clear-btn">
+          <span data-lang="ja">🧹 消去</span>
+          <span data-lang="en">🧹 Clear</span>
+        </button>
+      </div>
+
+      <div class="mc-cloud-box" id="mc-cloud-box">
+        <div id="mc-cloud-status">
+          <span data-lang="ja">☁️ <strong>Google Drive 自動同期</strong>：あなた自身のドライブ領域で自動同期（開発者サーバー 0 台）</span>
+          <span data-lang="en">☁️ <strong>Google Drive Auto-Sync</strong>: Direct sync via your own Drive app folder (zero developer servers)</span>
+        </div>
+        <div class="mc-row">
+          <button type="button" class="btn btn--sm" id="mc-cloud-connect-btn" style="display:none;">
+            <span data-lang="ja">☁️ Google で接続</span>
+            <span data-lang="en">☁️ Connect Google</span>
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="mc-cloud-sync-btn" style="display:none;">
+            <span data-lang="ja">🔄 今すぐ同期</span>
+            <span data-lang="en">🔄 Sync Now</span>
+          </button>
+          <span class="mc-badge" id="mc-cloud-pending-badge" style="display:none;">
+            <span data-lang="ja">Drive 連携準備中（今は JSON 読込で利用可）</span>
+            <span data-lang="en">Drive Sync Coming Soon (Use JSON Load now)</span>
+          </span>
+        </div>
+      </div>
+
+      <details class="mc-guide" id="mc-guide">
+        <summary>
+          <span data-lang="ja">📖 3 ステップでわかる PC との連携方法</span>
+          <span data-lang="en">📖 How to sync with PC in 3 simple steps</span>
+        </summary>
+        <div data-lang="ja">
+          <ol>
+            <li><strong>PC 版 ShelfCat</strong> の設定 →「データ管理」で <strong>「📱 モバイル同期パック書出」</strong> を押し、Google Drive / iCloud 等へ保存します。</li>
+            <li><strong>スマホ（この画面）</strong> の「📂 パック読込」でファイルを選ぶと端末内に保存され、<strong>親指スワイプ仕分け＆視聴メモ</strong>が使えます（ホーム画面に追加するとアプリ感覚で起動できます）。</li>
+            <li>仕分けが終わったら上部の <strong>「📤 PC 反映用パッチを書き出す」</strong> を押し、PC 版の <strong>「📱 モバイル差分パッチ適用」</strong> で 1 クリック一括反映します。</li>
+          </ol>
+        </div>
+        <div data-lang="en">
+          <ol>
+            <li>In <strong>PC ShelfCat</strong> Settings → Data, click <strong>"📱 Export Mobile Pack"</strong> and save it to Google Drive / iCloud.</li>
+            <li>Open this page on your phone, tap <strong>"📂 Load Pack"</strong>, and swipe-triage or take timestamped notes (Add to Home Screen for an app-like experience).</li>
+            <li>Tap <strong>"📤 Export Patch for PC"</strong> and import it via <strong>"📱 Apply Mobile Patch"</strong> in PC ShelfCat to apply all changes in 1 click.</li>
+          </ol>
+        </div>
+      </details>
+      <div id="mc-pack-info" style="margin-top:8px;font-size:12px;color:var(--muted);"></div>
+    </section>
+
+    <section class="mc-meter" id="mc-meter" aria-label="Backlog Meter">
+      <img src="./cat-cheer.webp" alt="ShelfCat">
+      <div class="mc-meter-main">
+        <p class="mc-meter-title" id="mc-meter-title"></p>
+        <p class="mc-meter-sub" id="mc-meter-sub"></p>
+      </div>
+      <a class="btn btn--ghost btn--sm" id="mc-meter-share" href="#" target="_blank" rel="noopener noreferrer">
+        <span data-lang="ja">X で報告</span>
+        <span data-lang="en">Share</span>
+      </a>
+    </section>
+
+    <div class="mc-patch-bar" id="mc-patch-bar">
+      <div class="mc-patch-stats" id="mc-patch-stats"></div>
+      <button type="button" class="btn btn--sm" id="mc-export-patch-btn">
+        <span data-lang="ja">📤 PC 反映用パッチ書出</span>
+        <span data-lang="en">📤 Export Patch for PC</span>
+      </button>
+    </div>
+
+    <div class="mc-toolbar-mini" id="mc-top-toolbar" style="display:none;">
+      <select id="mc-playlist-select" class="mc-select" style="flex:1;min-width:170px;" aria-label="Select playlist"></select>
+      <label class="mc-toggle-label">
+        <input type="checkbox" id="mc-datasaver-chk">
+        <span data-lang="ja">省データ（画像OFF）</span>
+        <span data-lang="en">Data Saver</span>
+      </label>
+    </div>
+
+    <div class="mc-tabs" id="mc-tabs" role="tablist">
+      <button type="button" class="mc-tab is-active" data-tab="swipe" role="tab">
+        <span data-lang="ja">⚡ スワイプ仕分け</span>
+        <span data-lang="en">⚡ Swipe Triage</span>
+      </button>
+      <button type="button" class="mc-tab" data-tab="list" role="tab">
+        <span data-lang="ja">📋 一覧・視聴メモ</span>
+        <span data-lang="en">📋 List &amp; Notes</span>
+      </button>
+    </div>
+
+    <!-- 共通：埋め込みウォッチ・コンパニオン -->
+    <section class="mc-player-card" id="mc-player-card" aria-label="Embedded Watch Companion">
+      <div class="mc-player-head">
+        <div>
+          <p class="mc-player-title" id="mc-player-title"></p>
+          <div class="mc-item-meta" id="mc-player-meta"></div>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-player-close">✕</button>
+      </div>
+      <div class="mc-player-frame-wrap"><div id="mc-yt-player"></div></div>
+      <div class="mc-embed-fallback" id="mc-embed-fallback">
+        <span data-lang="ja">埋め込み再生が制限された動画です。</span>
+        <span data-lang="en">Embedding is disabled by the uploader.</span>
+        <a id="mc-open-yt-link" href="#" target="_blank" rel="noopener noreferrer" style="font-weight:700;margin-left:6px;">
+          <span data-lang="ja">YouTube アプリで開く ↗</span>
+          <span data-lang="en">Open in YouTube ↗</span>
+        </a>
+      </div>
+      <div class="mc-ended-prompt" id="mc-ended-prompt">
+        <span>
+          <span data-lang="ja">🎉 観終わりました！リストから削除予約しますか？</span>
+          <span data-lang="en">🎉 Finished watching! Queue for removal?</span>
+        </span>
+        <button type="button" class="btn btn--sm" id="mc-ended-remove-btn">
+          <span data-lang="ja">🗑️ 削除予約する</span>
+          <span data-lang="en">🗑️ Queue Remove</span>
+        </button>
+      </div>
+      <div class="mc-companion-actions">
+        <button type="button" class="btn btn--sm" id="mc-insert-ts-btn">
+          <span data-lang="ja">⏱ 現在秒を挿入</span>
+          <span data-lang="en">⏱ Insert Time</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-toggle-remove-btn"></button>
+        <select id="mc-move-select" class="mc-select" aria-label="Move target playlist"></select>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-queue-move-btn">
+          <span data-lang="ja">📂 移動予約</span>
+          <span data-lang="en">📂 Move</span>
+        </button>
+      </div>
+      <textarea id="mc-note-area" class="mc-note-area" placeholder="[01:23] メモを入力（スマホの音声入力も便利です） / Timestamped notes..."></textarea>
+      <div class="mc-ts-chips" id="mc-ts-chips"></div>
+    </section>
+
+    <!-- タブ 1：親指スワイプ仕分け -->
+    <section class="mc-swipe-wrap is-active" id="mc-tab-swipe">
+      <div id="mc-swipe-content">
+        <div class="mc-empty">
+          <span data-lang="ja">上の「📂 パック読込」または「✨ サンプルで試す」をタップすると、親指スワイプ仕分けが始まります🐈</span>
+          <span data-lang="en">Tap "📂 Load Pack" or "✨ Try Sample" above to start thumb-swipe triage 🐈</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- タブ 2：一覧・多いチャンネル一括・検索 -->
+    <section class="mc-list-wrap" id="mc-tab-list">
+      <div class="mc-controls" id="mc-controls" style="display:none;">
+        <input id="mc-search-input" class="mc-input" type="search" placeholder="タイトル・チャンネル・メモを検索 / Search...">
+        <div class="mc-filter-chips" id="mc-filter-chips">
+          <button type="button" class="mc-chip is-active" data-filter="all"><span data-lang="ja">すべて</span><span data-lang="en">All</span></button>
+          <button type="button" class="mc-chip" data-filter="unwatched"><span data-lang="ja">未視聴</span><span data-lang="en">Unwatched</span></button>
+          <button type="button" class="mc-chip" data-filter="short"><span data-lang="ja">10分以下</span><span data-lang="en">≤10m</span></button>
+          <button type="button" class="mc-chip" data-filter="noted"><span data-lang="ja">メモあり</span><span data-lang="en">Noted</span></button>
+          <button type="button" class="mc-chip" data-filter="queued"><span data-lang="ja">予約済み</span><span data-lang="en">Queued</span></button>
+        </div>
+        <div class="mc-topch-box" id="mc-topch-box"></div>
+        <div class="mc-bulk-bar" id="mc-bulk-bar">
+          <span id="mc-bulk-label"></span>
+          <div class="mc-row">
+            <button type="button" class="btn btn--sm" id="mc-bulk-remove-btn">
+              <span data-lang="ja">🗑️ 表示中を一括削除予約</span>
+              <span data-lang="en">🗑️ Queue Remove Shown</span>
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="mc-bulk-clear-ch-btn">✕</button>
+          </div>
+        </div>
+      </div>
+      <div class="mc-list" id="mc-list"></div>
+      <div style="text-align:center;margin-top:12px;">
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-load-more-btn" style="display:none;"></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="mc-toast" id="mc-toast"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Service Worker 登録（PWA オフライン起動対応）
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('./mobile-sw.js').catch(function () {});
+    }
+
+    var DB_NAME = 'shelfcat_mobile_companion_v1';
+    var STORE_NAME = 'state';
+    var STATE_KEY = 'active_session_v1';
+    var LP_URL = 'https://shelfcatlabs.github.io/yt-organizer-docs/mobile.html';
+
+    var state = {
+      pack: null,
+      activePlaylistId: 'WL',
+      activeTab: 'swipe',
+      filter: 'all',
+      channelFilter: '',
+      query: '',
+      dataSaver: false,
+      listLimit: 100,
+      activeVideo: null,
+      // opsMap: key = playlistId + ':' + videoId -> operation
+      opsMap: {},
+      // editedNotes: videoId -> { text, updatedAt }
+      editedNotes: {},
+      // スワイプ済み（キープ含む）履歴スタック（Undo 用）
+      swipeSkipped: {},
+      swipeHistory: []
+    };
+
+    var ytPlayer = null;
+    var ytApiReady = false;
+    var ytApiLoading = false;
+    var pendingVideoId = null;
+    var cloudPushTimer = null;
+
+    function isJa() { return document.documentElement.getAttribute('data-active-lang') !== 'en'; }
+    function msg(ja, en) { return isJa() ? ja : en; }
+    function opKey(pid, vid) { return pid + ':' + vid; }
+
+    function showToast(text) {
+      var el = document.getElementById('mc-toast');
+      el.textContent = text;
+      el.classList.add('is-show');
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+    }
+
+    function openDb() {
+      return new Promise(function (resolve) {
+        if (!window.indexedDB) { resolve(null); return; }
+        var req = window.indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = function () {
+          if (!req.result.objectStoreNames.contains(STORE_NAME)) req.result.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = function () { resolve(req.result); };
+        req.onerror = function () { resolve(null); };
+      });
+    }
+
+    function buildPatchObject() {
+      return {
+        schema: 'shelfcat_mobile_patch_v1',
+        exportedAt: Date.now(),
+        operations: Object.keys(state.opsMap).map(function (k) { return state.opsMap[k]; }),
+        videoNotes: state.editedNotes
+      };
+    }
+
+    function scheduleCloudAutoPush() {
+      if (!window.ShelfCatMobileCloud || !window.ShelfCatMobileCloud.isConnected()) return;
+      window.clearTimeout(cloudPushTimer);
+      cloudPushTimer = window.setTimeout(function () {
+        window.ShelfCatMobileCloud.pushPatch(buildPatchObject()).then(function () {
+          showToast(msg('☁️ Google Drive へ自動保存しました', '☁️ Auto-saved to Google Drive'));
+        }).catch(function () {});
+      }, 1500);
+    }
+
+    function saveSessionToDb(triggerCloud) {
+      openDb().then(function (db) {
+        if (!db) return;
+        var tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put({
+          pack: state.pack,
+          activePlaylistId: state.activePlaylistId,
+          opsMap: state.opsMap,
+          editedNotes: state.editedNotes,
+          dataSaver: state.dataSaver,
+          swipeSkipped: state.swipeSkipped
+        }, STATE_KEY);
+      }).catch(function () {});
+      if (triggerCloud) scheduleCloudAutoPush();
+    }
+
+    function loadSessionFromDb() {
+      return openDb().then(function (db) {
+        if (!db) return null;
+        return new Promise(function (resolve) {
+          var tx = db.transaction(STORE_NAME, 'readonly');
+          var req = tx.objectStore(STORE_NAME).get(STATE_KEY);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { resolve(null); };
+        });
+      }).catch(function () { return null; });
+    }
+
+    function clearSessionDb() {
+      return openDb().then(function (db) {
+        if (!db) return;
+        db.transaction(STORE_NAME, 'readwrite').objectStore(STORE_NAME).delete(STATE_KEY);
+      }).catch(function () {});
+    }
+
+    function formatSec(sec) {
+      var s = Math.max(0, Math.floor(Number(sec) || 0));
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var r = s % 60;
+      var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+      return h > 0 ? (h + ':' + pad(m) + ':' + pad(r)) : (pad(m) + ':' + pad(r));
+    }
+
+    function parseTsToSec(ts) {
+      var parts = ts.split(':').map(Number);
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      return 0;
+    }
+
+    function getMergedNote(videoId) {
+      if (state.editedNotes && state.editedNotes[videoId]) return state.editedNotes[videoId].text || '';
+      if (state.pack && state.pack.videoNotes && state.pack.videoNotes[videoId]) {
+        var entry = state.pack.videoNotes[videoId];
+        return typeof entry === 'string' ? entry : (entry.text || '');
+      }
+      return '';
+    }
+
+    function getCurrentVideos() {
+      if (!state.pack || !state.pack.videosByPlaylist) return [];
+      return state.pack.videosByPlaylist[state.activePlaylistId] || [];
+    }
+
+    function getQuickSlotPlaylists() {
+      if (!state.pack || !Array.isArray(state.pack.playlists)) return [];
+      var byId = {};
+      state.pack.playlists.forEach(function (pl) { byId[pl.id] = pl; });
+      var out = [];
+      var rawSlots = Array.isArray(state.pack.quickSlots) ? state.pack.quickSlots : [];
+      rawSlots.forEach(function (id) {
+        if (id && id !== state.activePlaylistId && id !== 'LL' && byId[id]) out.push(byId[id]);
+      });
+      if (out.length === 0) {
+        state.pack.playlists.forEach(function (pl) {
+          if (out.length < 5 && pl.id !== state.activePlaylistId && pl.id !== 'LL') out.push(pl);
+        });
+      }
+      return out.slice(0, 5);
+    }
+
+    function thumbUrl(videoId) {
+      return 'https://i.ytimg.com/vi/' + encodeURIComponent(videoId) + '/mqdefault.jpg';
+    }
+
+    function ensureYouTubeApi(videoId) {
+      pendingVideoId = videoId;
+      if (ytApiReady && window.YT && window.YT.Player) {
+        mountOrLoadPlayer(videoId);
+        return;
+      }
+      if (!ytApiLoading) {
+        ytApiLoading = true;
+        window.onYouTubeIframeAPIReady = function () {
+          ytApiReady = true;
+          if (pendingVideoId) mountOrLoadPlayer(pendingVideoId);
+        };
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+      }
+    }
+
+    function mountOrLoadPlayer(videoId) {
+      document.getElementById('mc-embed-fallback').classList.remove('is-show');
+      document.getElementById('mc-ended-prompt').classList.remove('is-show');
+      document.getElementById('mc-open-yt-link').href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId);
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        ytPlayer.loadVideoById(videoId);
+        return;
+      }
+      ytPlayer = new window.YT.Player('mc-yt-player', {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: videoId,
+        playerVars: { playsinline: 1, rel: 0 },
+        events: {
+          onStateChange: function (ev) {
+            if (ev && window.YT && ev.data === window.YT.PlayerState.ENDED) {
+              document.getElementById('mc-ended-prompt').classList.add('is-show');
+            }
+          },
+          onError: function (ev) {
+            if (ev && (ev.data === 101 || ev.data === 150 || ev.data === 100)) {
+              document.getElementById('mc-embed-fallback').classList.add('is-show');
+            }
+          }
+        }
+      });
+    }
+
+    function renderMeter() {
+      var box = document.getElementById('mc-meter');
+      if (!state.pack) { box.classList.remove('is-show'); return; }
+      box.classList.add('is-show');
+      var vids = getCurrentVideos();
+      var unwatched = vids.filter(function (v) { return !v.watched; }).length;
+      var queuedHere = vids.filter(function (v) { return Boolean(state.opsMap[opKey(state.activePlaylistId, v.videoId)]); }).length;
+      var after = Math.max(0, vids.length - queuedHere);
+      document.getElementById('mc-meter-title').textContent = msg(
+        '現在のリスト：' + vids.length.toLocaleString() + ' 本（仕分け予約 ' + queuedHere + ' 本 → 残り ' + after.toLocaleString() + ' 本）',
+        'Current list: ' + vids.length.toLocaleString() + ' videos (' + queuedHere + ' queued → ' + after.toLocaleString() + ' left)'
+      );
+      document.getElementById('mc-meter-sub').textContent = msg(
+        '未視聴 ' + unwatched.toLocaleString() + ' 本 · 親指スワイプでどんどん減らせます🐈',
+        unwatched.toLocaleString() + ' unwatched · Swipe to clear them fast 🐈'
+      );
+      var tweetText = isJa()
+        ? 'スマホの ShelfCat Mobile で YouTube の積読を ' + queuedHere + ' 本スワイプ仕分けしました🐈（残り ' + after.toLocaleString() + ' 本）\n#積読メーター\n' + LP_URL
+        : 'Just swipe-triaged ' + queuedHere + ' YouTube videos on ShelfCat Mobile 🐈 (' + after.toLocaleString() + ' left)\n' + LP_URL;
+      document.getElementById('mc-meter-share').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(tweetText);
+    }
+
+    function renderPatchBar() {
+      var bar = document.getElementById('mc-patch-bar');
+      var statsEl = document.getElementById('mc-patch-stats');
+      var ops = Object.keys(state.opsMap).map(function (k) { return state.opsMap[k]; });
+      var delCnt = ops.filter(function (o) { return o.type === 'remove'; }).length;
+      var moveCnt = ops.filter(function (o) { return o.type === 'move'; }).length;
+      var noteCnt = Object.keys(state.editedNotes).length;
+      if (!state.pack || (delCnt === 0 && moveCnt === 0 && noteCnt === 0)) {
+        bar.classList.remove('is-show');
+        return;
+      }
+      bar.classList.add('is-show');
+      statsEl.innerHTML = ''
+        + '<span class="mc-badge mc-badge--del">' + msg('🗑️ 削除: ', '🗑️ Del: ') + delCnt + '</span>'
+        + '<span class="mc-badge mc-badge--move">' + msg('📂 移動: ', '📂 Move: ') + moveCnt + '</span>'
+        + '<span class="mc-badge mc-badge--note">' + msg('📝 メモ: ', '📝 Note: ') + noteCnt + '</span>';
+    }
+
+    function renderTsChips(text) {
+      var box = document.getElementById('mc-ts-chips');
+      box.innerHTML = '';
+      var matches = String(text || '').match(/\[(\d{1,2}:\d{2}(?::\d{2})?)\]/g) || [];
+      var seen = {};
+      matches.forEach(function (raw) {
+        var ts = raw.slice(1, -1);
+        if (seen[ts]) return;
+        seen[ts] = true;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mc-ts-chip';
+        b.textContent = '▶ ' + ts;
+        b.addEventListener('click', function () {
+          if (ytPlayer && typeof ytPlayer.seekTo === 'function') {
+            ytPlayer.seekTo(parseTsToSec(ts), true);
+            if (typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo();
+          }
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function queueRemove(video, quiet) {
+      var key = opKey(state.activePlaylistId, video.videoId);
+      state.opsMap[key] = {
+        id: 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type: 'remove',
+        playlistId: state.activePlaylistId,
+        videoId: video.videoId,
+        setVideoId: video.setVideoId || '',
+        title: video.title || '',
+        createdAt: Date.now()
+      };
+      if (!quiet) showToast(msg('🗑️ 削除予約に追加しました', '🗑️ Queued for removal'));
+    }
+
+    function queueMove(video, toId, toTitle, quiet) {
+      var key = opKey(state.activePlaylistId, video.videoId);
+      state.opsMap[key] = {
+        id: 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        type: 'move',
+        fromPlaylistId: state.activePlaylistId,
+        toPlaylistId: toId,
+        toPlaylistTitle: toTitle || toId,
+        videoId: video.videoId,
+        setVideoId: video.setVideoId || '',
+        title: video.title || '',
+        createdAt: Date.now()
+      };
+      if (!quiet) showToast(msg('📂 「' + toTitle + '」へ移動予約しました', '📂 Queued move to ' + toTitle));
+    }
+
+    function updateCompanionButtons() {
+      if (!state.activeVideo) return;
+      var key = opKey(state.activePlaylistId, state.activeVideo.videoId);
+      var existing = state.opsMap[key];
+      document.getElementById('mc-toggle-remove-btn').textContent = (existing && existing.type === 'remove')
+        ? msg('↩ 削除予約を取消', '↩ Undo Remove')
+        : msg('🗑️ 削除予約', '🗑️ Queue Remove');
+    }
+
+    function openCompanion(video) {
+      state.activeVideo = video;
+      var card = document.getElementById('mc-player-card');
+      card.classList.add('is-open');
+      document.getElementById('mc-player-title').textContent = video.title || video.videoId;
+      document.getElementById('mc-player-meta').textContent = (video.channelName || '') + ' · ' + formatSec(video.durationSec);
+      var noteEl = document.getElementById('mc-note-area');
+      var noteText = getMergedNote(video.videoId);
+      noteEl.value = noteText;
+      renderTsChips(noteText);
+      updateCompanionButtons();
+      ensureYouTubeApi(video.videoId);
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /* ===== スワイプ仕分け UI ===== */
+    function getSwipeQueue() {
+      var vids = getCurrentVideos();
+      return vids.filter(function (v) {
+        var key = opKey(state.activePlaylistId, v.videoId);
+        return !state.opsMap[key] && !state.swipeSkipped[key];
+      });
+    }
+
+    function performSwipeAction(action, video, slotObj) {
+      var key = opKey(state.activePlaylistId, video.videoId);
+      state.swipeHistory.push({ key: key, action: action, video: video });
+      if (action === 'remove') {
+        queueRemove(video, false);
+      } else if (action === 'move' && slotObj) {
+        queueMove(video, slotObj.id, slotObj.title, false);
+      } else {
+        state.swipeSkipped[key] = true;
+        showToast(msg('⏭ キープしました', '⏭ Kept'));
+      }
+      saveSessionToDb(action !== 'keep');
+      renderAllViews();
+    }
+
+    function undoLastSwipe() {
+      var last = state.swipeHistory.pop();
+      if (!last) { showToast(msg('戻せる操作がありません', 'Nothing to undo')); return; }
+      delete state.opsMap[last.key];
+      delete state.swipeSkipped[last.key];
+      saveSessionToDb(true);
+      renderAllViews();
+      showToast(msg('↩ 1 つ前に戻しました', '↩ Undid last action'));
+    }
+
+    function renderSwipeView() {
+      var host = document.getElementById('mc-swipe-content');
+      if (!state.pack) return;
+      var queue = getSwipeQueue();
+      var total = getCurrentVideos().length;
+      var done = total - queue.length;
+
+      if (queue.length === 0) {
+        host.innerHTML = ''
+          + '<div class="mc-empty">'
+          + '<p style="font-size:16px;font-weight:800;margin:0 0 8px;">🎉 ' + msg('このリストの仕分けが完了しました！', 'All videos in this list triaged!') + '</p>'
+          + '<p style="margin:0 0 12px;">' + msg('上部の「📤 PC 反映用パッチ書出」から PC 版へ 1 クリック反映できます。', 'Tap "📤 Export Patch for PC" above to apply in 1 click on PC.') + '</p>'
+          + '<div class="mc-row" style="justify-content:center;">'
+          + '<button type="button" class="btn btn--ghost btn--sm" id="mc-swipe-reset-btn">' + msg('🔄 キープ分をやり直す', '🔄 Review Kept Videos') + '</button>'
+          + '</div></div>';
+        var resetBtn = document.getElementById('mc-swipe-reset-btn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            state.swipeSkipped = {};
+            saveSessionToDb(false);
+            renderSwipeView();
+          });
+        }
+        return;
+      }
+
+      var cur = queue[0];
+      var slots = getQuickSlotPlaylists();
+      host.innerHTML = ''
+        + '<div class="mc-swipe-progress">' + msg('進捗: ' + done + ' / ' + total + ' 本（残り ' + queue.length + ' 本 · 左スワイプで削除 / 右でキープ）', 'Progress: ' + done + ' / ' + total + ' (' + queue.length + ' left · Swipe Left=Remove / Right=Keep)') + '</div>'
+        + '<div class="mc-swipe-stage">'
+        + '  <div class="mc-swipe-card" id="mc-swipe-card">'
+        + '    <div class="mc-swipe-stamp mc-swipe-stamp--del" id="mc-stamp-del">' + msg('🗑️ 削除予約', '🗑️ REMOVE') + '</div>'
+        + '    <div class="mc-swipe-stamp mc-swipe-stamp--keep" id="mc-stamp-keep">' + msg('⏭ キープ', '⏭ KEEP') + '</div>'
+        + '    <img class="mc-swipe-thumb" src="' + thumbUrl(cur.videoId) + '" alt="" loading="lazy">'
+        + '    <div class="mc-swipe-body">'
+        + '      <p class="mc-swipe-title" id="mc-swipe-card-title"></p>'
+        + '      <div class="mc-swipe-meta" id="mc-swipe-card-meta"></div>'
+        + '      <div style="margin-top:8px;">'
+        + '        <button type="button" class="btn btn--ghost btn--sm" id="mc-swipe-watch-btn">' + msg('▶ 観て決める・メモする', '▶ Watch & Note') + '</button>'
+        + '      </div>'
+        + '    </div>'
+        + '  </div>'
+        + '</div>'
+        + '<div class="mc-swipe-btns">'
+        + '  <button type="button" class="btn mc-btn-del" id="mc-swipe-btn-del">' + msg('← 🗑️ 削除予約', '← 🗑️ Remove') + '</button>'
+        + '  <button type="button" class="btn btn--ghost" id="mc-swipe-btn-undo" title="Undo">↩</button>'
+        + '  <button type="button" class="btn mc-btn-keep" id="mc-swipe-btn-keep">' + msg('キープ ⏭ →', 'Keep ⏭ →') + '</button>'
+        + '</div>'
+        + '<div class="mc-slots-box">'
+        + '  <div class="mc-slots-label">' + msg('📂 1 タップ移動予約（PC の 5 スロット連動）', '📂 1-Tap Move Queue (Synced 5 Slots)') + '</div>'
+        + '  <div class="mc-slots-row" id="mc-swipe-slots"></div>'
+        + '</div>';
+
+      document.getElementById('mc-swipe-card-title').textContent = cur.title || cur.videoId;
+      document.getElementById('mc-swipe-card-meta').textContent = (cur.channelName || '') + ' · ' + formatSec(cur.durationSec) + (cur.watched ? msg(' · 視聴済', ' · Watched') : '');
+
+      var slotsRow = document.getElementById('mc-swipe-slots');
+      if (slots.length === 0) {
+        slotsRow.innerHTML = '<span style="font-size:12px;color:var(--muted);">' + msg('移動先リストがありません（PC で他リストもキャッシュして書き出すと表示されます）', 'No other playlists cached yet.') + '</span>';
+      } else {
+        slots.forEach(function (pl, idx) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mc-slot-btn';
+          b.textContent = (idx + 1) + '. ' + pl.title;
+          b.addEventListener('click', function () { performSwipeAction('move', cur, pl); });
+          slotsRow.appendChild(b);
+        });
+      }
+
+      document.getElementById('mc-swipe-watch-btn').addEventListener('click', function () { openCompanion(cur); });
+      document.getElementById('mc-swipe-btn-del').addEventListener('click', function () { performSwipeAction('remove', cur); });
+      document.getElementById('mc-swipe-btn-keep').addEventListener('click', function () { performSwipeAction('keep', cur); });
+      document.getElementById('mc-swipe-btn-undo').addEventListener('click', undoLastSwipe);
+
+      // タッチ／ポインターによる滑らかスワイプ操作
+      var card = document.getElementById('mc-swipe-card');
+      var stampDel = document.getElementById('mc-stamp-del');
+      var stampKeep = document.getElementById('mc-stamp-keep');
+      var startX = 0, startY = 0, dx = 0, dragging = false;
+
+      card.addEventListener('pointerdown', function (ev) {
+        if (ev.target && ev.target.closest('button')) return;
+        startX = ev.clientX;
+        startY = ev.clientY;
+        dx = 0;
+        dragging = true;
+        card.classList.add('is-dragging');
+        if (card.setPointerCapture) { try { card.setPointerCapture(ev.pointerId); } catch (_e) {} }
+      });
+      card.addEventListener('pointermove', function (ev) {
+        if (!dragging) return;
+        var curDx = ev.clientX - startX;
+        var curDy = ev.clientY - startY;
+        if (Math.abs(curDy) > 36 && Math.abs(curDx) < 20) { dragging = false; card.classList.remove('is-dragging'); return; }
+        dx = curDx;
+        var rot = Math.max(-14, Math.min(14, dx / 18));
+        card.style.transform = 'translateX(' + dx + 'px) rotate(' + rot + 'deg)';
+        card.classList.toggle('is-hint-del', dx < -45);
+        card.classList.toggle('is-hint-keep', dx > 45);
+        stampDel.style.opacity = dx < -20 ? String(Math.min(1, Math.abs(dx) / 95)) : '0';
+        stampKeep.style.opacity = dx > 20 ? String(Math.min(1, dx / 95)) : '0';
+      });
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('is-dragging', 'is-hint-del', 'is-hint-keep');
+        if (dx < -85) {
+          card.style.transform = 'translateX(-120%) rotate(-15deg)';
+          window.setTimeout(function () { performSwipeAction('remove', cur); }, 140);
+        } else if (dx > 85) {
+          card.style.transform = 'translateX(120%) rotate(15deg)';
+          window.setTimeout(function () { performSwipeAction('keep', cur); }, 140);
+        } else {
+          card.style.transform = '';
+          stampDel.style.opacity = '0';
+          stampKeep.style.opacity = '0';
+        }
+      }
+      card.addEventListener('pointerup', endDrag);
+      card.addEventListener('pointercancel', endDrag);
+    }
+
+    /* ===== 一覧＆多いチャンネルチップ ===== */
+    function getFilteredList() {
+      var vids = getCurrentVideos();
+      var q = state.query.trim().toLowerCase();
+      return vids.filter(function (v) {
+        if (state.channelFilter && (v.channelName || '') !== state.channelFilter) return false;
+        if (q) {
+          var hay = ((v.title || '') + ' ' + (v.channelName || '') + ' ' + getMergedNote(v.videoId)).toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        var key = opKey(state.activePlaylistId, v.videoId);
+        if (state.filter === 'unwatched' && v.watched) return false;
+        if (state.filter === 'short' && (Number(v.durationSec) || 0) > 600) return false;
+        if (state.filter === 'noted' && !getMergedNote(v.videoId).trim()) return false;
+        if (state.filter === 'queued' && !state.opsMap[key]) return false;
+        return true;
+      });
+    }
+
+    function renderTopChannels() {
+      var box = document.getElementById('mc-topch-box');
+      box.innerHTML = '';
+      var counts = {};
+      getCurrentVideos().forEach(function (v) {
+        var ch = (v.channelName || '').trim();
+        if (!ch) return;
+        counts[ch] = (counts[ch] || 0) + 1;
+      });
+      var sorted = Object.keys(counts)
+        .filter(function (ch) { return counts[ch] >= 2; })
+        .sort(function (a, b) { return counts[b] - counts[a]; })
+        .slice(0, 8);
+      if (sorted.length === 0) return;
+      var lbl = document.createElement('span');
+      lbl.style.fontSize = '11.5px';
+      lbl.style.color = 'var(--muted)';
+      lbl.style.fontWeight = '700';
+      lbl.textContent = msg('🏷 多いチャンネル:', '🏷 Top channels:');
+      box.appendChild(lbl);
+      sorted.forEach(function (ch) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mc-chip' + (state.channelFilter === ch ? ' is-active' : '');
+        b.textContent = ch + ' (' + counts[ch] + ')';
+        b.addEventListener('click', function () {
+          state.channelFilter = (state.channelFilter === ch) ? '' : ch;
+          state.listLimit = 100;
+          renderListView();
+        });
+        box.appendChild(b);
+      });
+    }
+
+    function renderListView() {
+      var listEl = document.getElementById('mc-list');
+      var moreBtn = document.getElementById('mc-load-more-btn');
+      var bulkBar = document.getElementById('mc-bulk-bar');
+      if (!state.pack) return;
+      document.getElementById('mc-controls').style.display = 'flex';
+      renderTopChannels();
+
+      var filtered = getFilteredList();
+      if (state.channelFilter && filtered.length > 0) {
+        bulkBar.classList.add('is-show');
+        document.getElementById('mc-bulk-label').textContent = msg(
+          '「' + state.channelFilter + '」: ' + filtered.length + ' 本表示中',
+          '"' + state.channelFilter + '": ' + filtered.length + ' shown'
+        );
+      } else {
+        bulkBar.classList.remove('is-show');
+      }
+
+      listEl.innerHTML = '';
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="mc-empty">' + msg('条件に一致する動画がありません。', 'No videos match your filter.') + '</div>';
+        moreBtn.style.display = 'none';
+        return;
+      }
+
+      filtered.slice(0, state.listLimit).forEach(function (v) {
+        var key = opKey(state.activePlaylistId, v.videoId);
+        var op = state.opsMap[key];
+        var note = getMergedNote(v.videoId).trim();
+
+        var item = document.createElement('div');
+        item.className = 'mc-item' + (state.activeVideo && state.activeVideo.videoId === v.videoId ? ' is-selected' : '');
+
+        var img = document.createElement('img');
+        img.className = 'mc-item-thumb';
+        img.src = thumbUrl(v.videoId);
+        img.alt = '';
+        img.loading = 'lazy';
+
+        var body = document.createElement('div');
+        body.className = 'mc-item-body';
+        var title = document.createElement('div');
+        title.className = 'mc-item-title';
+        title.textContent = v.title || v.videoId;
+
+        var meta = document.createElement('div');
+        meta.className = 'mc-item-meta';
+        var mText = document.createElement('span');
+        mText.textContent = (v.channelName || '') + ' · ' + formatSec(v.durationSec) + (v.watched ? msg(' · 視聴済', ' · Watched') : '');
+        meta.appendChild(mText);
+        if (op && op.type === 'remove') {
+          var bDel = document.createElement('span');
+          bDel.className = 'mc-badge mc-badge--del';
+          bDel.textContent = msg('🗑️ 削除予約', '🗑️ Remove');
+          meta.appendChild(bDel);
+        } else if (op && op.type === 'move') {
+          var bMov = document.createElement('span');
+          bMov.className = 'mc-badge mc-badge--move';
+          bMov.textContent = '📂 → ' + (op.toPlaylistTitle || op.toPlaylistId);
+          meta.appendChild(bMov);
+        }
+        if (note) {
+          var bNote = document.createElement('span');
+          bNote.className = 'mc-badge mc-badge--note';
+          bNote.textContent = msg('📝 メモ', '📝 Note');
+          meta.appendChild(bNote);
+        }
+
+        body.appendChild(title);
+        body.appendChild(meta);
+        item.appendChild(img);
+        item.appendChild(body);
+        item.addEventListener('click', function () { openCompanion(v); });
+        listEl.appendChild(item);
+      });
+
+      if (filtered.length > state.listLimit) {
+        moreBtn.style.display = 'inline-block';
+        moreBtn.textContent = msg('さらに表示（残り ' + (filtered.length - state.listLimit) + ' 本）', 'Load more (' + (filtered.length - state.listLimit) + ' left)');
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
+
+    function renderPlaylists() {
+      if (!state.pack) return;
+      var sel = document.getElementById('mc-playlist-select');
+      var moveSel = document.getElementById('mc-move-select');
+      sel.innerHTML = '';
+      moveSel.innerHTML = '';
+      var pls = state.pack.playlists || [];
+      pls.forEach(function (pl) {
+        var opt = document.createElement('option');
+        opt.value = pl.id;
+        opt.textContent = pl.title + ' (' + (pl.count || 0) + ')';
+        sel.appendChild(opt);
+        if (pl.id !== 'LL') {
+          var mopt = document.createElement('option');
+          mopt.value = pl.id;
+          mopt.textContent = pl.title;
+          moveSel.appendChild(mopt);
+        }
+      });
+      if (!state.pack.videosByPlaylist[state.activePlaylistId] && pls.length > 0) {
+        state.activePlaylistId = pls[0].id;
+      }
+      sel.value = state.activePlaylistId;
+      document.getElementById('mc-top-toolbar').style.display = 'flex';
+      document.getElementById('mc-tabs').classList.add('is-show');
+      var dt = state.pack.exportedAt ? new Date(state.pack.exportedAt).toLocaleString() : '-';
+      document.getElementById('mc-pack-info').textContent = msg(
+        '読込済み: ' + pls.length + ' リスト（書出日時: ' + dt + '）',
+        'Loaded: ' + pls.length + ' playlists (exported: ' + dt + ')'
+      );
+    }
+
+    function renderAllViews() {
+      renderMeter();
+      renderPatchBar();
+      renderSwipeView();
+      renderListView();
+      updateCompanionButtons();
+    }
+
+    function loadPackObject(pack, fromCloud) {
+      if (!pack || pack.schema !== 'shelfcat_mobile_pack_v1' || !pack.videosByPlaylist) {
+        showToast(msg('ShelfCat モバイルパック形式ではありません', 'Invalid ShelfCat mobile pack JSON'));
+        return;
+      }
+      state.pack = pack;
+      state.activeVideo = null;
+      state.channelFilter = '';
+      state.listLimit = 100;
+      document.getElementById('mc-player-card').classList.remove('is-open');
+      document.getElementById('mc-guide').open = false;
+      renderPlaylists();
+      renderAllViews();
+      saveSessionToDb(false);
+      showToast(fromCloud
+        ? msg('☁️ Google Drive から最新リストを取得しました🐈', '☁️ Synced latest pack from Google Drive 🐈')
+        : msg('モバイルパックを読み込みました🐈', 'Mobile pack loaded 🐈'));
+    }
+
+    function initCloudUi() {
+      var cloud = window.ShelfCatMobileCloud;
+      var connectBtn = document.getElementById('mc-cloud-connect-btn');
+      var syncBtn = document.getElementById('mc-cloud-sync-btn');
+      var badge = document.getElementById('mc-cloud-pending-badge');
+      if (!cloud || !cloud.isConfigured()) {
+        badge.style.display = 'inline-block';
+        return;
+      }
+      connectBtn.style.display = 'inline-block';
+      connectBtn.addEventListener('click', function () {
+        cloud.connect().then(function () {
+          connectBtn.style.display = 'none';
+          syncBtn.style.display = 'inline-block';
+          showToast(msg('☁️ Google Drive に接続しました', '☁️ Connected to Google Drive'));
+          return cloud.pullPack();
+        }).then(function (pack) {
+          if (pack) loadPackObject(pack, true);
+        }).catch(function () {
+          showToast(msg('Google Drive 接続がキャンセルされました', 'Google Drive sign-in canceled'));
+        });
+      });
+      syncBtn.addEventListener('click', function () {
+        cloud.pushPatch(buildPatchObject()).then(function () {
+          return cloud.pullPack();
+        }).then(function (pack) {
+          if (pack) loadPackObject(pack, true);
+          else showToast(msg('☁️ 同期完了（PC 側パック未作成）', '☁️ Synced (no PC pack yet)'));
+        }).catch(function () {
+          showToast(msg('同期に失敗しました', 'Sync failed'));
+        });
+      });
+    }
+
+    // イベント登録
+    document.querySelectorAll('#mc-tabs .mc-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        state.activeTab = tab.getAttribute('data-tab') || 'swipe';
+        document.querySelectorAll('#mc-tabs .mc-tab').forEach(function (t) { t.classList.toggle('is-active', t === tab); });
+        document.getElementById('mc-tab-swipe').classList.toggle('is-active', state.activeTab === 'swipe');
+        document.getElementById('mc-tab-list').classList.toggle('is-active', state.activeTab === 'list');
+      });
+    });
+
+    document.getElementById('mc-datasaver-chk').addEventListener('change', function (ev) {
+      state.dataSaver = Boolean(ev.target.checked);
+      document.getElementById('mc-root').classList.toggle('is-data-saver', state.dataSaver);
+      saveSessionToDb(false);
+    });
+
+    document.getElementById('mc-file-input').addEventListener('change', function (ev) {
+      var file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      file.text().then(function (txt) { loadPackObject(JSON.parse(txt), false); }).catch(function () {
+        showToast(msg('JSON の読み込みに失敗しました', 'Failed to parse JSON'));
+      });
+      ev.target.value = '';
+    });
+
+    document.getElementById('mc-demo-btn').addEventListener('click', function () {
+      state.opsMap = {};
+      state.editedNotes = {};
+      state.swipeSkipped = {};
+      state.swipeHistory = [];
+      loadPackObject({
+        schema: 'shelfcat_mobile_pack_v1',
+        exportedAt: Date.now(),
+        lang: isJa() ? 'ja' : 'en',
+        quickSlots: ['PL_TECH', 'PL_MUSIC'],
+        playlists: [
+          { id: 'WL', title: msg('後で見る (サンプル)', 'Watch Later (Sample)'), count: 4 },
+          { id: 'PL_TECH', title: msg('あとで学ぶ技術', 'Tech Study'), count: 0 },
+          { id: 'PL_MUSIC', title: msg('作業用BGM', 'Focus Music'), count: 0 }
+        ],
+        videosByPlaylist: {
+          WL: [
+            { videoId: 'aqz-KE-bpKQ', setVideoId: 'demo_1', title: 'Big Buck Bunny 60fps 4K (Sample Video)', channelName: 'Blender', durationSec: 634, watched: false },
+            { videoId: 'M7lc1UVf-VE', setVideoId: 'demo_2', title: 'YouTube Developers Live: Embedded Player Demo', channelName: 'YouTube Developers', durationSec: 1320, watched: false },
+            { videoId: 'YE7VzlLtp-4', setVideoId: 'demo_3', title: 'Big Buck Bunny Official Trailer', channelName: 'Blender', durationSec: 33, watched: false },
+            { videoId: 'jNQXAC9IVRw', setVideoId: 'demo_4', title: 'Me at the zoo (YouTube First Video)', channelName: 'jawed', durationSec: 19, watched: true }
+          ],
+          PL_TECH: [],
+          PL_MUSIC: []
+        },
+        videoNotes: {
+          'aqz-KE-bpKQ': { text: '[00:30] ' + msg('タップすると 00:30 へジャンプします', 'Tap chip to seek to 00:30'), updatedAt: Date.now() }
+        }
+      }, false);
+    });
+
+    document.getElementById('mc-clear-btn').addEventListener('click', function () {
+      state.pack = null;
+      state.opsMap = {};
+      state.editedNotes = {};
+      state.swipeSkipped = {};
+      state.swipeHistory = [];
+      state.activeVideo = null;
+      clearSessionDb();
+      document.getElementById('mc-player-card').classList.remove('is-open');
+      document.getElementById('mc-meter').classList.remove('is-show');
+      document.getElementById('mc-patch-bar').classList.remove('is-show');
+      document.getElementById('mc-top-toolbar').style.display = 'none';
+      document.getElementById('mc-tabs').classList.remove('is-show');
+      document.getElementById('mc-controls').style.display = 'none';
+      document.getElementById('mc-pack-info').textContent = '';
+      document.getElementById('mc-swipe-content').innerHTML = '<div class="mc-empty">' + msg('端末内のデータを消去しました。', 'Local data cleared.') + '</div>';
+      document.getElementById('mc-list').innerHTML = '';
+      showToast(msg('端末データを消去しました', 'Cleared local data'));
+    });
+
+    document.getElementById('mc-playlist-select').addEventListener('change', function (ev) {
+      state.activePlaylistId = ev.target.value;
+      state.channelFilter = '';
+      state.listLimit = 100;
+      renderAllViews();
+      saveSessionToDb(false);
+    });
+
+    document.getElementById('mc-search-input').addEventListener('input', function (ev) {
+      state.query = ev.target.value || '';
+      state.listLimit = 100;
+      renderListView();
+    });
+
+    document.querySelectorAll('#mc-filter-chips .mc-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        state.filter = chip.getAttribute('data-filter') || 'all';
+        state.listLimit = 100;
+        document.querySelectorAll('#mc-filter-chips .mc-chip').forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+        renderListView();
+      });
+    });
+
+    document.getElementById('mc-bulk-remove-btn').addEventListener('click', function () {
+      var list = getFilteredList();
+      if (list.length === 0) return;
+      list.forEach(function (v) { queueRemove(v, true); });
+      saveSessionToDb(true);
+      renderAllViews();
+      showToast(msg('🗑️ ' + list.length + ' 本を一括削除予約しました', '🗑️ Queued ' + list.length + ' videos for removal'));
+    });
+
+    document.getElementById('mc-bulk-clear-ch-btn').addEventListener('click', function () {
+      state.channelFilter = '';
+      renderListView();
+    });
+
+    document.getElementById('mc-load-more-btn').addEventListener('click', function () {
+      state.listLimit += 100;
+      renderListView();
+    });
+
+    document.getElementById('mc-player-close').addEventListener('click', function () {
+      document.getElementById('mc-player-card').classList.remove('is-open');
+      if (ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+    });
+
+    document.getElementById('mc-ended-remove-btn').addEventListener('click', function () {
+      if (!state.activeVideo) return;
+      queueRemove(state.activeVideo, false);
+      document.getElementById('mc-ended-prompt').classList.remove('is-show');
+      saveSessionToDb(true);
+      renderAllViews();
+    });
+
+    document.getElementById('mc-insert-ts-btn').addEventListener('click', function () {
+      if (!state.activeVideo) return;
+      var sec = (ytPlayer && typeof ytPlayer.getCurrentTime === 'function') ? ytPlayer.getCurrentTime() : 0;
+      var area = document.getElementById('mc-note-area');
+      var prefix = area.value && !area.value.endsWith('\n') ? '\n' : '';
+      area.value = area.value + prefix + '[' + formatSec(sec) + '] ';
+      area.dispatchEvent(new Event('input'));
+      area.focus();
+    });
+
+    document.getElementById('mc-note-area').addEventListener('input', function (ev) {
+      if (!state.activeVideo) return;
+      var txt = ev.target.value || '';
+      state.editedNotes[state.activeVideo.videoId] = { text: txt, updatedAt: Date.now() };
+      renderTsChips(txt);
+      renderPatchBar();
+      saveSessionToDb(true);
+    });
+
+    document.getElementById('mc-toggle-remove-btn').addEventListener('click', function () {
+      if (!state.activeVideo) return;
+      var key = opKey(state.activePlaylistId, state.activeVideo.videoId);
+      if (state.opsMap[key] && state.opsMap[key].type === 'remove') {
+        delete state.opsMap[key];
+        showToast(msg('削除予約を取り消しました', 'Removed from queue'));
+      } else {
+        queueRemove(state.activeVideo, false);
+      }
+      saveSessionToDb(true);
+      renderAllViews();
+    });
+
+    document.getElementById('mc-queue-move-btn').addEventListener('click', function () {
+      if (!state.activeVideo) return;
+      var sel = document.getElementById('mc-move-select');
+      var toId = sel.value;
+      if (!toId || toId === state.activePlaylistId) {
+        showToast(msg('別の移動先プレイリストを選んでください', 'Select a different target playlist'));
+        return;
+      }
+      var toTitle = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : toId;
+      queueMove(state.activeVideo, toId, toTitle, false);
+      saveSessionToDb(true);
+      renderAllViews();
+    });
+
+    document.getElementById('mc-export-patch-btn').addEventListener('click', function () {
+      var patch = buildPatchObject();
+      var filename = 'shelfcat_mobile_patch.json';
+      var blob = new Blob([JSON.stringify(patch, null, 2)], { type: 'application/json' });
+      var file = typeof File === 'function' ? new File([blob], filename, { type: 'application/json' }) : null;
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'ShelfCat Mobile Patch' }).catch(function () {});
+        return;
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      showToast(msg('パッチを保存しました！PC 版で 1 クリック反映できます', 'Patch saved! Apply in PC ShelfCat'));
+    });
+
+    // 初期化
+    window.addEventListener('DOMContentLoaded', initCloudUi);
+    loadSessionFromDb().then(function (saved) {
+      if (saved) {
+        state.dataSaver = Boolean(saved.dataSaver);
+        document.getElementById('mc-datasaver-chk').checked = state.dataSaver;
+        document.getElementById('mc-root').classList.toggle('is-data-saver', state.dataSaver);
+      }
+      if (saved && saved.pack) {
+        state.pack = saved.pack;
+        state.activePlaylistId = saved.activePlaylistId || 'WL';
+        state.opsMap = saved.opsMap || {};
+        state.editedNotes = saved.editedNotes || {};
+        state.swipeSkipped = saved.swipeSkipped || {};
+        renderPlaylists();
+        renderAllViews();
+      } else {
+        document.getElementById('mc-guide').open = true;
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
