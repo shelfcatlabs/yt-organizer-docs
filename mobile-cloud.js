@@ -9,7 +9,7 @@
   'use strict';
 
   // Google Cloud Console で発行した Web 用 OAuth 2.0 クライアント ID をここに設定すると自動点灯
-  var GDRIVE_CLIENT_ID = '';
+  var GDRIVE_CLIENT_ID = '950372003301-l7hircllbhm4bsbcmepr9vobidjrnuhr.apps.googleusercontent.com';
 
   var SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
   var PACK_FILENAME = 'shelfcat_mobile_pack.json';
