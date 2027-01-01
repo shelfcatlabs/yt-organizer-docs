@@ -178,16 +178,16 @@
         </summary>
         <div data-lang="ja">
           <ol>
-            <li><strong>PC 版 ShelfCat</strong> の設定 →「データ管理」で <strong>「📱 モバイル同期パック書出」</strong> を押し、Google Drive / iCloud 等へ保存します。</li>
+            <li><strong>PC 版 ShelfCat</strong> の設定 →「データ管理」で <strong>「📁 同期先ファイルに上書き保存」</strong> を選び、Google Drive / iCloud フォルダへ保存します（2 回目以降は 1 クリック上書き）。</li>
             <li><strong>スマホ（この画面）</strong> の「📂 パック読込」でファイルを選ぶと端末内に保存され、<strong>親指スワイプ仕分け＆視聴メモ</strong>が使えます（ホーム画面に追加するとアプリ感覚で起動できます）。</li>
-            <li>仕分けが終わったら上部の <strong>「📤 PC 反映用パッチを書き出す」</strong> を押し、PC 版の <strong>「📱 モバイル差分パッチ適用」</strong> で 1 クリック一括反映します。</li>
+            <li>仕分けが終わったら上部の <strong>「📋 コードをコピー」</strong>（または「💬 共有」）を押し、PC 版の <strong>「📋 コード貼付でパッチ適用」</strong> へ貼るだけでファイル保存なしに一括反映できます（従来の .json 往復も利用可）。</li>
           </ol>
         </div>
         <div data-lang="en">
           <ol>
-            <li>In <strong>PC ShelfCat</strong> Settings → Data, click <strong>"📱 Export Mobile Pack"</strong> and save it to Google Drive / iCloud.</li>
+            <li>In <strong>PC ShelfCat</strong> Settings → Data, click <strong>"📁 Save to Sync Folder"</strong> to overwrite a single file in your Google Drive / iCloud folder (1-click overwrite from next time).</li>
             <li>Open this page on your phone, tap <strong>"📂 Load Pack"</strong>, and swipe-triage or take timestamped notes (Add to Home Screen for an app-like experience).</li>
-            <li>Tap <strong>"📤 Export Patch for PC"</strong> and import it via <strong>"📱 Apply Mobile Patch"</strong> in PC ShelfCat to apply all changes in 1 click.</li>
+            <li>Tap <strong>"📋 Copy Code"</strong> (or "💬 Share") and paste it via <strong>"📋 Paste Patch Code"</strong> in PC ShelfCat — no file transfer needed (.json export also available).</li>
           </ol>
         </div>
       </details>
@@ -208,10 +208,20 @@
 
     <div class="mc-patch-bar" id="mc-patch-bar">
       <div class="mc-patch-stats" id="mc-patch-stats"></div>
-      <button type="button" class="btn btn--sm" id="mc-export-patch-btn">
-        <span data-lang="ja">📤 PC 反映用パッチ書出</span>
-        <span data-lang="en">📤 Export Patch for PC</span>
-      </button>
+      <div class="mc-row">
+        <button type="button" class="btn btn--sm" id="mc-copy-patch-btn">
+          <span data-lang="ja">📋 コードをコピー</span>
+          <span data-lang="en">📋 Copy Code</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-share-patch-btn">
+          <span data-lang="ja">💬 共有</span>
+          <span data-lang="en">💬 Share</span>
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-export-patch-btn">
+          <span data-lang="ja">📤 .json 書出</span>
+          <span data-lang="en">📤 .json</span>
+        </button>
+      </div>
     </div>
 
     <div class="mc-toolbar-mini" id="mc-top-toolbar" style="display:none;">
@@ -1216,6 +1226,83 @@
       renderAllViews();
     });
 
+    function bytesToBase64Url(bytes) {
+      var bin = '';
+      var chunkSize = 0x8000;
+      for (var i = 0; i < bytes.length; i += chunkSize) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function encodePatchCode(patchObj) {
+      var jsonStr = JSON.stringify(patchObj);
+      var rawBytes = new TextEncoder().encode(jsonStr);
+      if (typeof CompressionStream === 'function') {
+        try {
+          var stream = new Blob([rawBytes]).stream().pipeThrough(new CompressionStream('gzip'));
+          return new Response(stream).arrayBuffer().then(function (buf) {
+            return 'SC1:' + bytesToBase64Url(new Uint8Array(buf));
+          }).catch(function () {
+            return 'SC0:' + bytesToBase64Url(rawBytes);
+          });
+        } catch (_e) {
+          return Promise.resolve('SC0:' + bytesToBase64Url(rawBytes));
+        }
+      }
+      return Promise.resolve('SC0:' + bytesToBase64Url(rawBytes));
+    }
+
+    function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text);
+      }
+      return new Promise(function (resolve, reject) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) resolve(); else reject(new Error('COPY_FAILED'));
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    document.getElementById('mc-copy-patch-btn').addEventListener('click', function () {
+      encodePatchCode(buildPatchObject()).then(function (code) {
+        return copyTextToClipboard(code).then(function () {
+          showToast(msg(
+            'パッチコードをコピーしました（' + code.length + '文字）！PC 版の「📋 コード貼付でパッチ適用」へ貼るだけで反映できます',
+            'Patch code copied (' + code.length + ' chars)! Paste it in PC ShelfCat.'
+          ));
+        });
+      }).catch(function () {
+        showToast(msg('コピーに失敗しました。「📤 .json 書出」をお試しください', 'Copy failed. Try .json export instead.'));
+      });
+    });
+
+    document.getElementById('mc-share-patch-btn').addEventListener('click', function () {
+      encodePatchCode(buildPatchObject()).then(function (code) {
+        if (typeof navigator.share === 'function') {
+          return navigator.share({
+            title: 'ShelfCat Mobile Patch',
+            text: code
+          }).catch(function () {});
+        }
+        return copyTextToClipboard(code).then(function () {
+          showToast(msg('共有非対応のためクリップボードへコピーしました', 'Copied patch code to clipboard'));
+        });
+      }).catch(function () {
+        showToast(msg('共有に失敗しました', 'Share failed'));
+      });
+    });
+
     document.getElementById('mc-export-patch-btn').addEventListener('click', function () {
       var patch = buildPatchObject();
       var filename = 'shelfcat_mobile_patch.json';
@@ -1235,6 +1322,22 @@
       window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
       showToast(msg('パッチを保存しました！PC 版で 1 クリック反映できます', 'Patch saved! Apply in PC ShelfCat'));
     });
+
+    // .json ファイルのドラッグ＆ドロップ読込対応
+    var mcRootEl = document.getElementById('mc-root');
+    if (mcRootEl) {
+      mcRootEl.addEventListener('dragover', function (ev) {
+        ev.preventDefault();
+      });
+      mcRootEl.addEventListener('drop', function (ev) {
+        ev.preventDefault();
+        var file = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (!file) return;
+        file.text().then(function (txt) { loadPackObject(JSON.parse(txt), false); }).catch(function () {
+          showToast(msg('JSON の読み込みに失敗しました', 'Failed to parse JSON'));
+        });
+      });
+    }
 
     // 初期化
     window.addEventListener('DOMContentLoaded', initCloudUi);
