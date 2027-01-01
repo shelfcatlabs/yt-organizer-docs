@@ -87,26 +87,70 @@
     .mc-ts-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
     .mc-ts-chip { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* 一覧＆多いチャンネルチップ */
+    /* 一覧＆横スクロール絞り込み・複数選択・ボトムシート */
+    .mc-slim-bar { display: none; align-items: center; gap: 8px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 7px 10px; box-shadow: 0 2px 8px rgba(38, 20, 9, 0.05); }
+    .mc-slim-bar.is-show { display: flex; }
+    .mc-pl-picker-btn { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-weight: 800; font-size: 13.5px; cursor: pointer; text-align: left; }
+    .mc-pl-picker-btn-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .mc-sync-toggle-btn { position: relative; flex-shrink: 0; }
+    .mc-sync-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; margin-right: 4px; vertical-align: middle; }
+    .mc-sync-dot.is-on { background: #10b981; }
+    .mc-hero.is-collapsed { display: none; }
+    .mc-tabs-row { display: none; gap: 6px; align-items: center; margin-bottom: 10px; }
+    .mc-tabs-row.is-show { display: flex; }
+    .mc-tabs-row .mc-tabs { flex: 1; display: flex; margin-bottom: 0; }
+    .mc-select-toggle-btn { flex-shrink: 0; padding: 8px 11px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text-strong); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .mc-select-toggle-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .mc-list-wrap { display: none; }
     .mc-list-wrap.is-active { display: block; }
-    .mc-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 11px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
-    .mc-filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .mc-chip { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .mc-controls { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .mc-search-row { display: flex; align-items: center; gap: 6px; }
+    .mc-search-box { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; }
+    .mc-search-box .mc-input { width: 100%; padding-right: 30px; }
+    .mc-search-clear { position: absolute; right: 6px; border: 0; background: transparent; color: var(--muted); font-size: 14px; cursor: pointer; padding: 4px; display: none; }
+    .mc-search-clear.is-show { display: inline-block; }
+    .mc-filter-btn { position: relative; flex-shrink: 0; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .mc-filter-btn.has-extra { border-color: var(--accent); color: var(--accent); }
+    .mc-filter-chips { display: flex; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .mc-filter-chips::-webkit-scrollbar { display: none; }
+    .mc-chip { flex: 0 0 auto; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .mc-chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .mc-topch-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-    .mc-bulk-bar { display: none; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
-    .mc-bulk-bar.is-show { display: flex; }
+    .mc-list-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .mc-select-head-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 10px; background: #fff4ec; border: 1px solid rgba(217, 72, 59, 0.35); margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: var(--text-strong); }
+    .mc-select-head-bar.is-show { display: flex; }
     .mc-list { display: flex; flex-direction: column; gap: 8px; }
-    .mc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+    .mc-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; user-select: none; -webkit-touch-callout: none; }
     .mc-item:hover { border-color: var(--accent); }
     .mc-item.is-selected { border-color: var(--accent); background: #fff9f5; }
+    .mc-item.is-checked { border-color: #d9483b; background: #fff4f2; box-shadow: 0 0 0 1px rgba(217, 72, 59, 0.25); }
+    .mc-item-check { display: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border); align-items: center; justify-content: center; flex-shrink: 0; margin-top: 14px; font-size: 12px; font-weight: 800; color: #fff; background: var(--surface); }
+    .is-select-mode .mc-item-check { display: inline-flex; }
+    .mc-item.is-checked .mc-item-check { background: #d9483b; border-color: #d9483b; }
     .mc-item-thumb { width: 104px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex-shrink: 0; background: #1c1714; }
     .mc-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-    .mc-item-title { font-weight: 700; font-size: 13.5px; color: var(--text-strong); line-height: 1.35; }
+    .mc-item-title { font-weight: 700; font-size: 13.5px; color: var(--text-strong); line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .mc-item-meta { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .mc-empty { text-align: center; padding: 26px 14px; color: var(--muted); font-size: 13.5px; background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; }
-    .mc-toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #261409; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 99; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.22); max-width: 90vw; text-align: center; }
+    .mc-select-bar { position: fixed; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(696px, calc(100vw - 20px)); background: #261409; color: #fff; border-radius: 16px; padding: 10px 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); z-index: 60; display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mc-select-bar.is-show { display: flex; }
+    .mc-select-bar-count { font-size: 13px; font-weight: 800; }
+    .mc-select-bar-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mc-sb-btn { border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff; border-radius: 9px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .mc-sb-btn--del { background: #d9483b; border-color: #d9483b; }
+    .mc-sb-btn--move { background: #0f8a5f; border-color: #0f8a5f; }
+    .mc-sheet-backdrop { position: fixed; inset: 0; background: rgba(20, 12, 6, 0.45); z-index: 80; display: none; align-items: flex-end; justify-content: center; }
+    .mc-sheet-backdrop.is-open { display: flex; }
+    .mc-sheet { width: min(720px, 100vw); max-height: 78vh; background: var(--surface); border-radius: 18px 18px 0 0; padding: 14px 14px max(18px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; box-shadow: 0 -8px 30px rgba(0,0,0,0.2); overflow: hidden; }
+    .mc-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mc-sheet-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--text-strong); }
+    .mc-sheet-body { overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-bottom: 4px; }
+    .mc-pl-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-strong); font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: left; }
+    .mc-pl-item.is-active { border-color: var(--accent); background: #fff5ee; color: var(--accent); }
+    .mc-pl-item-meta { display: inline-flex; gap: 5px; align-items: center; flex-shrink: 0; font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .mc-sheet-sec-label { font-size: 11.5px; font-weight: 800; color: var(--muted); margin-top: 4px; }
+    .mc-swipe-filter-banner { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 11px; border-radius: 10px; background: #fff4ec; border: 1px solid rgba(217, 72, 59, 0.3); font-size: 12px; font-weight: 700; color: var(--text-strong); margin-bottom: 8px; }
+    .mc-swipe-filter-banner.is-show { display: flex; }
+    .mc-toast { position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%); background: #261409; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 99; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.22); max-width: 90vw; text-align: center; }
     .mc-toast.is-show { display: block; }
     .is-data-saver .mc-item-thumb, .is-data-saver .mc-swipe-thumb { display: none; }
   </style>
@@ -125,7 +169,17 @@
       </nav>
     </header>
 
-    <section class="mc-hero">
+    <div class="mc-slim-bar" id="mc-slim-bar">
+      <button type="button" class="mc-pl-picker-btn" id="mc-pl-picker-btn" aria-label="Switch playlist">
+        <span class="mc-pl-picker-btn-text" id="mc-pl-picker-label">📺 後で見る</span>
+        <span>▾</span>
+      </button>
+      <button type="button" class="btn btn--ghost btn--sm mc-sync-toggle-btn" id="mc-sync-drawer-btn">
+        <span class="mc-sync-dot" id="mc-sync-dot"></span><span data-lang="ja">同期</span><span data-lang="en">Sync</span>
+      </button>
+    </div>
+
+    <section class="mc-hero" id="mc-hero">
       <div data-lang="ja">
         <h1>📱 ShelfCat Mobile Companion</h1>
         <p>スキマ時間に親指だけで YouTube「後で見る」をスワイプ振り分け＆タイムスタンプメモ。PC へ戻したら 1 クリックで YouTube 本体へ一括反映できます（完全ローカル・ホーム画面アプリ対応）。</p>
@@ -215,7 +269,7 @@
     </div>
 
     <div class="mc-toolbar-mini" id="mc-top-toolbar" style="display:none;">
-      <select id="mc-playlist-select" class="mc-select" style="flex:1;min-width:170px;" aria-label="Select playlist"></select>
+      <select id="mc-playlist-select" class="mc-select" style="display:none;" aria-label="Select playlist"></select>
       <label class="mc-toggle-label">
         <input type="checkbox" id="mc-datasaver-chk">
         <span data-lang="ja">省データ（画像OFF）</span>
@@ -223,14 +277,20 @@
       </label>
     </div>
 
-    <div class="mc-tabs" id="mc-tabs" role="tablist">
-      <button type="button" class="mc-tab is-active" data-tab="swipe" role="tab">
-        <span data-lang="ja">⚡ スワイプ仕分け</span>
-        <span data-lang="en">⚡ Swipe Triage</span>
-      </button>
-      <button type="button" class="mc-tab" data-tab="list" role="tab">
-        <span data-lang="ja">📋 一覧・視聴メモ</span>
-        <span data-lang="en">📋 List &amp; Notes</span>
+    <div class="mc-tabs-row" id="mc-tabs-row">
+      <div class="mc-tabs" id="mc-tabs" role="tablist">
+        <button type="button" class="mc-tab is-active" data-tab="swipe" role="tab">
+          <span data-lang="ja">⚡ スワイプ</span>
+          <span data-lang="en">⚡ Swipe</span>
+        </button>
+        <button type="button" class="mc-tab" data-tab="list" role="tab">
+          <span data-lang="ja">📋 一覧・検索</span>
+          <span data-lang="en">📋 List &amp; Search</span>
+        </button>
+      </div>
+      <button type="button" class="mc-select-toggle-btn" id="mc-select-mode-btn">
+        <span data-lang="ja">☑ 選択</span>
+        <span data-lang="en">☑ Select</span>
       </button>
     </div>
 
@@ -280,42 +340,101 @@
 
     <!-- タブ 1：親指スワイプ仕分け -->
     <section class="mc-swipe-wrap is-active" id="mc-tab-swipe">
+      <div class="mc-swipe-filter-banner" id="mc-swipe-filter-banner">
+        <span id="mc-swipe-filter-text"></span>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-swipe-filter-clear">
+          <span data-lang="ja">全件に戻す</span>
+          <span data-lang="en">Show All</span>
+        </button>
+      </div>
       <div id="mc-swipe-content">
         <div class="mc-empty">
-          <span data-lang="ja">上の「📂 パック読込」または「✨ サンプルで試す」をタップすると、親指スワイプ仕分けが始まります🐈</span>
-          <span data-lang="en">Tap "📂 Load Pack" or "✨ Try Sample" above to start thumb-swipe triage 🐈</span>
+          <span data-lang="ja">上の「☁️ Google で接続」または「📂 手動読込」をタップすると、親指スワイプ仕分けが始まります🐈</span>
+          <span data-lang="en">Tap "☁️ Connect Google" or "📂 Manual Load" above to start thumb-swipe triage 🐈</span>
         </div>
       </div>
     </section>
 
-    <!-- タブ 2：一覧・多いチャンネル一括・検索 -->
+    <!-- タブ 2：一覧・検索・絞り込み・複数選択 -->
     <section class="mc-list-wrap" id="mc-tab-list">
       <div class="mc-controls" id="mc-controls" style="display:none;">
-        <input id="mc-search-input" class="mc-input" type="search" placeholder="タイトル・チャンネル・メモを検索 / Search...">
+        <div class="mc-search-row">
+          <div class="mc-search-box">
+            <input id="mc-search-input" class="mc-input" type="search" placeholder="タイトル・チャンネル・メモを検索 / Search...">
+            <button type="button" class="mc-search-clear" id="mc-search-clear" aria-label="Clear search">✕</button>
+          </div>
+          <button type="button" class="mc-filter-btn" id="mc-detail-filter-btn">
+            <span data-lang="ja">🎛️ 詳細</span>
+            <span data-lang="en">🎛️ More</span>
+          </button>
+        </div>
         <div class="mc-filter-chips" id="mc-filter-chips">
           <button type="button" class="mc-chip is-active" data-filter="all"><span data-lang="ja">すべて</span><span data-lang="en">All</span></button>
           <button type="button" class="mc-chip" data-filter="unwatched"><span data-lang="ja">未視聴</span><span data-lang="en">Unwatched</span></button>
+          <button type="button" class="mc-chip" data-filter="watched"><span data-lang="ja">視聴済</span><span data-lang="en">Watched</span></button>
+          <button type="button" class="mc-chip" data-filter="shorts"><span data-lang="ja">ショート</span><span data-lang="en">Shorts</span></button>
           <button type="button" class="mc-chip" data-filter="short"><span data-lang="ja">10分以下</span><span data-lang="en">≤10m</span></button>
+          <button type="button" class="mc-chip" data-filter="long"><span data-lang="ja">30分以上</span><span data-lang="en">≥30m</span></button>
           <button type="button" class="mc-chip" data-filter="noted"><span data-lang="ja">メモあり</span><span data-lang="en">Noted</span></button>
           <button type="button" class="mc-chip" data-filter="queued"><span data-lang="ja">予約済み</span><span data-lang="en">Queued</span></button>
         </div>
-        <div class="mc-topch-box" id="mc-topch-box"></div>
-        <div class="mc-bulk-bar" id="mc-bulk-bar">
-          <span id="mc-bulk-label"></span>
-          <div class="mc-row">
-            <button type="button" class="btn btn--sm" id="mc-bulk-remove-btn">
-              <span data-lang="ja">🗑️ 表示中を一括削除予約</span>
-              <span data-lang="en">🗑️ Queue Remove Shown</span>
-            </button>
-            <button type="button" class="btn btn--ghost btn--sm" id="mc-bulk-clear-ch-btn">✕</button>
-          </div>
+        <div class="mc-list-meta-row">
+          <span id="mc-list-count-label"></span>
+          <label class="mc-toggle-label">
+            <input type="checkbox" id="mc-cross-search-chk">
+            <span data-lang="ja">🌐 全リスト横断</span>
+            <span data-lang="en">🌐 All Lists</span>
+          </label>
         </div>
       </div>
+
+      <div class="mc-select-head-bar" id="mc-select-head-bar">
+        <span id="mc-select-head-label"></span>
+        <div class="mc-row">
+          <button type="button" class="btn btn--ghost btn--sm" id="mc-select-all-btn"></button>
+          <button type="button" class="btn btn--ghost btn--sm" id="mc-select-done-btn">
+            <span data-lang="ja">完了</span>
+            <span data-lang="en">Done</span>
+          </button>
+        </div>
+      </div>
+
       <div class="mc-list" id="mc-list"></div>
       <div style="text-align:center;margin-top:12px;">
         <button type="button" class="btn btn--ghost btn--sm" id="mc-load-more-btn" style="display:none;"></button>
       </div>
     </section>
+  </div>
+
+  <!-- 複数選択フローティングボトムバー -->
+  <div class="mc-select-bar" id="mc-select-bar">
+    <span class="mc-select-bar-count" id="mc-select-bar-count"></span>
+    <div class="mc-select-bar-btns">
+      <button type="button" class="mc-sb-btn mc-sb-btn--del" id="mc-sb-remove-btn">
+        <span data-lang="ja">🗑️ 削除予約</span>
+        <span data-lang="en">🗑️ Remove</span>
+      </button>
+      <button type="button" class="mc-sb-btn mc-sb-btn--move" id="mc-sb-move-btn">
+        <span data-lang="ja">📂 リスト移動</span>
+        <span data-lang="en">📂 Move</span>
+      </button>
+      <button type="button" class="mc-sb-btn" id="mc-sb-undo-btn">
+        <span data-lang="ja">↩ 予約取消</span>
+        <span data-lang="en">↩ Clear</span>
+      </button>
+      <button type="button" class="mc-sb-btn" id="mc-sb-close-btn" aria-label="Exit select mode">✕</button>
+    </div>
+  </div>
+
+  <!-- 共通ボトムシート（リスト切替 / 一括移動先選択 / 詳細絞り込み） -->
+  <div class="mc-sheet-backdrop" id="mc-sheet-backdrop">
+    <div class="mc-sheet" role="dialog" aria-modal="true">
+      <div class="mc-sheet-head">
+        <h3 class="mc-sheet-title" id="mc-sheet-title"></h3>
+        <button type="button" class="btn btn--ghost btn--sm" id="mc-sheet-close">✕</button>
+      </div>
+      <div class="mc-sheet-body" id="mc-sheet-body"></div>
+    </div>
   </div>
 
   <div class="mc-toast" id="mc-toast"></div>
@@ -341,6 +460,12 @@
       filter: 'all',
       channelFilter: '',
       query: '',
+      sortBy: 'default',
+      crossListSearch: false,
+      swipeFilteredOnly: false,
+      selectMode: false,
+      selectedKeys: {},
+      syncDrawerOpen: false,
       dataSaver: false,
       listLimit: 100,
       activeVideo: null,
@@ -599,12 +724,13 @@
       });
     }
 
-    function queueRemove(video, quiet) {
-      var key = opKey(state.activePlaylistId, video.videoId);
+    function queueRemove(video, quiet, overridePid) {
+      var pid = overridePid || video._playlistId || state.activePlaylistId;
+      var key = opKey(pid, video.videoId);
       state.opsMap[key] = {
         id: 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         type: 'remove',
-        playlistId: state.activePlaylistId,
+        playlistId: pid,
         videoId: video.videoId,
         setVideoId: video.setVideoId || '',
         title: video.title || '',
@@ -613,12 +739,13 @@
       if (!quiet) showToast(msg('🗑️ 削除予約に追加しました', '🗑️ Queued for removal'));
     }
 
-    function queueMove(video, toId, toTitle, quiet) {
-      var key = opKey(state.activePlaylistId, video.videoId);
+    function queueMove(video, toId, toTitle, quiet, overridePid) {
+      var pid = overridePid || video._playlistId || state.activePlaylistId;
+      var key = opKey(pid, video.videoId);
       state.opsMap[key] = {
         id: 'op_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
         type: 'move',
-        fromPlaylistId: state.activePlaylistId,
+        fromPlaylistId: pid,
         toPlaylistId: toId,
         toPlaylistTitle: toTitle || toId,
         videoId: video.videoId,
@@ -655,9 +782,22 @@
 
     /* ===== スワイプ仕分け UI ===== */
     function getSwipeQueue() {
-      var vids = getCurrentVideos();
+      var banner = document.getElementById('mc-swipe-filter-banner');
+      var vids = state.swipeFilteredOnly ? getFilteredList() : getCurrentVideos();
+      if (banner) {
+        if (state.swipeFilteredOnly) {
+          banner.classList.add('is-show');
+          document.getElementById('mc-swipe-filter-text').textContent = msg(
+            '🔍 絞り込み結果のみスワイプ中（対象 ' + vids.length + ' 本）',
+            '🔍 Swiping filtered subset (' + vids.length + ' videos)'
+          );
+        } else {
+          banner.classList.remove('is-show');
+        }
+      }
       return vids.filter(function (v) {
-        var key = opKey(state.activePlaylistId, v.videoId);
+        var pid = v._playlistId || state.activePlaylistId;
+        var key = opKey(pid, v.videoId);
         return !state.opsMap[key] && !state.swipeSkipped[key];
       });
     }
@@ -811,78 +951,370 @@
       card.addEventListener('pointercancel', endDrag);
     }
 
-    /* ===== 一覧＆多いチャンネルチップ ===== */
+    /* ===== 共通ボトムシート ===== */
+    function closeSheet() {
+      document.getElementById('mc-sheet-backdrop').classList.remove('is-open');
+    }
+
+    function openSheet(titleText, renderFn) {
+      document.getElementById('mc-sheet-title').textContent = titleText;
+      var body = document.getElementById('mc-sheet-body');
+      body.innerHTML = '';
+      renderFn(body);
+      document.getElementById('mc-sheet-backdrop').classList.add('is-open');
+    }
+
+    function getPlaylistTitleById(pid) {
+      if (!state.pack || !Array.isArray(state.pack.playlists)) return pid;
+      for (var i = 0; i < state.pack.playlists.length; i++) {
+        if (state.pack.playlists[i].id === pid) return state.pack.playlists[i].title || pid;
+      }
+      return pid;
+    }
+
+    function countOpsInPlaylist(pid) {
+      var del = 0;
+      var mov = 0;
+      Object.keys(state.opsMap).forEach(function (k) {
+        var op = state.opsMap[k];
+        if (!op) return;
+        if (op.type === 'remove' && op.playlistId === pid) del++;
+        if (op.type === 'move' && op.fromPlaylistId === pid) mov++;
+      });
+      return { del: del, mov: mov };
+    }
+
+    function openPlaylistPickerSheet(mode, onSelect) {
+      if (!state.pack || !Array.isArray(state.pack.playlists)) return;
+      var title = mode === 'move'
+        ? msg('📂 移動先のプレイリストを選択', '📂 Choose destination playlist')
+        : msg('📺 プレイリストを変更', '📺 Switch playlist');
+      openSheet(title, function (body) {
+        var searchInp = document.createElement('input');
+        searchInp.type = 'search';
+        searchInp.className = 'mc-input';
+        searchInp.placeholder = msg('リスト名で絞り込み…', 'Filter playlists…');
+        body.appendChild(searchInp);
+
+        var listHost = document.createElement('div');
+        listHost.style.display = 'flex';
+        listHost.style.flexDirection = 'column';
+        listHost.style.gap = '6px';
+        body.appendChild(listHost);
+
+        var quickSlots = getQuickSlotPlaylists();
+        var quickIds = {};
+        quickSlots.forEach(function (pl) { quickIds[pl.id] = true; });
+
+        function draw(qStr) {
+          listHost.innerHTML = '';
+          var q = String(qStr || '').trim().toLowerCase();
+          var allPls = (state.pack.playlists || []).filter(function (pl) {
+            if (mode === 'move' && pl.id === 'LL') return false;
+            if (q && (pl.title || pl.id).toLowerCase().indexOf(q) === -1) return false;
+            return true;
+          });
+
+          function appendBtn(pl) {
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mc-pl-item' + (mode === 'switch' && pl.id === state.activePlaylistId ? ' is-active' : '');
+            var nameSpan = document.createElement('span');
+            nameSpan.textContent = pl.title || pl.id;
+            var metaSpan = document.createElement('span');
+            metaSpan.className = 'mc-pl-item-meta';
+            var cnt = (state.pack.videosByPlaylist && state.pack.videosByPlaylist[pl.id])
+              ? state.pack.videosByPlaylist[pl.id].length
+              : (pl.count || 0);
+            metaSpan.textContent = cnt + msg('本', '');
+            var ops = countOpsInPlaylist(pl.id);
+            if (ops.del > 0) {
+              var b1 = document.createElement('span');
+              b1.className = 'mc-badge mc-badge--del';
+              b1.textContent = '🗑️' + ops.del;
+              metaSpan.appendChild(b1);
+            }
+            if (ops.mov > 0) {
+              var b2 = document.createElement('span');
+              b2.className = 'mc-badge mc-badge--move';
+              b2.textContent = '📂' + ops.mov;
+              metaSpan.appendChild(b2);
+            }
+            btn.appendChild(nameSpan);
+            btn.appendChild(metaSpan);
+            btn.addEventListener('click', function () {
+              closeSheet();
+              onSelect(pl);
+            });
+            listHost.appendChild(btn);
+          }
+
+          if (!q && quickSlots.length > 0 && mode === 'move') {
+            var lbl1 = document.createElement('div');
+            lbl1.className = 'mc-sheet-sec-label';
+            lbl1.textContent = msg('⭐ よく使う 5 スロット', '⭐ Quick 5 Slots');
+            listHost.appendChild(lbl1);
+            quickSlots.forEach(appendBtn);
+            var lbl2 = document.createElement('div');
+            lbl2.className = 'mc-sheet-sec-label';
+            lbl2.textContent = msg('📋 すべてのプレイリスト', '📋 All Playlists');
+            listHost.appendChild(lbl2);
+          }
+
+          var rendered = 0;
+          allPls.forEach(function (pl) {
+            if (!q && mode === 'move' && quickIds[pl.id]) return;
+            appendBtn(pl);
+            rendered++;
+          });
+          if (rendered === 0 && (q || quickSlots.length === 0)) {
+            var emp = document.createElement('div');
+            emp.className = 'mc-empty';
+            emp.textContent = msg('一致するプレイリストがありません', 'No matching playlists');
+            listHost.appendChild(emp);
+          }
+        }
+
+        searchInp.addEventListener('input', function () { draw(searchInp.value); });
+        draw('');
+      });
+    }
+
+    function openDetailFilterSheet() {
+      openSheet(msg('🎛️ 詳細絞り込み・並び替え', '🎛️ Sort & Advanced Filters'), function (body) {
+        // 並び替え
+        var sortLbl = document.createElement('div');
+        sortLbl.className = 'mc-sheet-sec-label';
+        sortLbl.textContent = msg('↕ 並び替え', '↕ Sort by');
+        body.appendChild(sortLbl);
+
+        var sortRow = document.createElement('div');
+        sortRow.className = 'mc-row';
+        [
+          { id: 'default', ja: '元の順', en: 'Default' },
+          { id: 'short', ja: '短い順', en: 'Shortest' },
+          { id: 'long', ja: '長い順', en: 'Longest' },
+          { id: 'channel', ja: 'チャンネル順', en: 'Channel' }
+        ].forEach(function (opt) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'mc-chip' + (state.sortBy === opt.id ? ' is-active' : '');
+          b.textContent = msg(opt.ja, opt.en);
+          b.addEventListener('click', function () {
+            state.sortBy = opt.id;
+            state.listLimit = 100;
+            renderListView();
+            closeSheet();
+          });
+          sortRow.appendChild(b);
+        });
+        body.appendChild(sortRow);
+
+        // 多いチャンネル上位 8 件
+        var counts = {};
+        getBaseVideoPool().forEach(function (v) {
+          var ch = (v.channelName || '').trim();
+          if (!ch) return;
+          counts[ch] = (counts[ch] || 0) + 1;
+        });
+        var sortedCh = Object.keys(counts)
+          .filter(function (ch) { return counts[ch] >= 2; })
+          .sort(function (a, b) { return counts[b] - counts[a]; })
+          .slice(0, 8);
+        if (sortedCh.length > 0) {
+          var chLbl = document.createElement('div');
+          chLbl.className = 'mc-sheet-sec-label';
+          chLbl.textContent = msg('🏷 多いチャンネルで絞る', '🏷 Filter by Top Channel');
+          body.appendChild(chLbl);
+          var chRow = document.createElement('div');
+          chRow.className = 'mc-row';
+          sortedCh.forEach(function (ch) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'mc-chip' + (state.channelFilter === ch ? ' is-active' : '');
+            b.textContent = ch + ' (' + counts[ch] + ')';
+            b.addEventListener('click', function () {
+              state.channelFilter = (state.channelFilter === ch) ? '' : ch;
+              state.listLimit = 100;
+              renderListView();
+              closeSheet();
+            });
+            chRow.appendChild(b);
+          });
+          body.appendChild(chRow);
+        }
+
+        // アクション行（絞り込み結果でスワイプ / リセット）
+        var actRow = document.createElement('div');
+        actRow.className = 'mc-row';
+        actRow.style.marginTop = '8px';
+
+        var swipeFilteredBtn = document.createElement('button');
+        swipeFilteredBtn.type = 'button';
+        swipeFilteredBtn.className = 'btn btn--sm';
+        swipeFilteredBtn.textContent = msg('⚡ この絞り込み結果でスワイプ仕分け', '⚡ Swipe Filtered Videos');
+        swipeFilteredBtn.addEventListener('click', function () {
+          state.swipeFilteredOnly = true;
+          setActiveTab('swipe');
+          renderSwipeView();
+          closeSheet();
+        });
+
+        var resetBtn = document.createElement('button');
+        resetBtn.type = 'button';
+        resetBtn.className = 'btn btn--ghost btn--sm';
+        resetBtn.textContent = msg('↺ 条件をリセット', '↺ Reset Filters');
+        resetBtn.addEventListener('click', function () {
+          state.filter = 'all';
+          state.channelFilter = '';
+          state.query = '';
+          state.sortBy = 'default';
+          state.crossListSearch = false;
+          state.swipeFilteredOnly = false;
+          document.getElementById('mc-search-input').value = '';
+          document.getElementById('mc-cross-search-chk').checked = false;
+          document.querySelectorAll('#mc-filter-chips .mc-chip').forEach(function (c) {
+            c.classList.toggle('is-active', c.getAttribute('data-filter') === 'all');
+          });
+          renderAllViews();
+          closeSheet();
+        });
+
+        actRow.appendChild(swipeFilteredBtn);
+        actRow.appendChild(resetBtn);
+        body.appendChild(actRow);
+      });
+    }
+
+    function setActiveTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('#mc-tabs .mc-tab').forEach(function (t) {
+        t.classList.toggle('is-active', t.getAttribute('data-tab') === tabName);
+      });
+      document.getElementById('mc-tab-swipe').classList.toggle('is-active', tabName === 'swipe');
+      document.getElementById('mc-tab-list').classList.toggle('is-active', tabName === 'list');
+    }
+
+    function setSelectMode(enabled) {
+      state.selectMode = Boolean(enabled);
+      if (!state.selectMode) state.selectedKeys = {};
+      document.getElementById('mc-root').classList.toggle('is-select-mode', state.selectMode);
+      var btn = document.getElementById('mc-select-mode-btn');
+      if (btn) btn.classList.toggle('is-active', state.selectMode);
+      if (state.selectMode && state.activeTab !== 'list') {
+        setActiveTab('list');
+      }
+      renderSelectBars();
+      renderListView();
+    }
+
+    function getSelectedCount() {
+      return Object.keys(state.selectedKeys).length;
+    }
+
+    function renderSelectBars() {
+      var headBar = document.getElementById('mc-select-head-bar');
+      var botBar = document.getElementById('mc-select-bar');
+      var cnt = getSelectedCount();
+      if (!state.selectMode) {
+        headBar.classList.remove('is-show');
+        botBar.classList.remove('is-show');
+        return;
+      }
+      headBar.classList.add('is-show');
+      var filtered = getFilteredList();
+      document.getElementById('mc-select-head-label').textContent = msg(
+        cnt + ' 件選択中（長押し・タップで選択）',
+        cnt + ' selected (tap cards to toggle)'
+      );
+      var allSelected = filtered.length > 0 && filtered.every(function (v) {
+        return Boolean(state.selectedKeys[opKey(v._playlistId || state.activePlaylistId, v.videoId)]);
+      });
+      document.getElementById('mc-select-all-btn').textContent = allSelected
+        ? msg('選択解除', 'Deselect All')
+        : msg('表示中を全選択 (' + filtered.length + ')', 'Select All (' + filtered.length + ')');
+
+      if (cnt > 0) {
+        botBar.classList.add('is-show');
+        document.getElementById('mc-select-bar-count').textContent = msg(cnt + ' 件選択中', cnt + ' selected');
+      } else {
+        botBar.classList.remove('is-show');
+      }
+    }
+
+    /* ===== 一覧＆検索・絞り込み ===== */
+    function getBaseVideoPool() {
+      if (!state.pack || !state.pack.videosByPlaylist) return [];
+      if (!state.crossListSearch) {
+        return (state.pack.videosByPlaylist[state.activePlaylistId] || []).map(function (v) {
+          return Object.assign({}, v, { _playlistId: state.activePlaylistId });
+        });
+      }
+      var all = [];
+      (state.pack.playlists || []).forEach(function (pl) {
+        var list = state.pack.videosByPlaylist[pl.id] || [];
+        list.forEach(function (v) {
+          all.push(Object.assign({}, v, { _playlistId: pl.id, _playlistTitle: pl.title || pl.id }));
+        });
+      });
+      return all;
+    }
+
     function getFilteredList() {
-      var vids = getCurrentVideos();
+      var vids = getBaseVideoPool();
       var q = state.query.trim().toLowerCase();
-      return vids.filter(function (v) {
+      var out = vids.filter(function (v) {
+        var pid = v._playlistId || state.activePlaylistId;
         if (state.channelFilter && (v.channelName || '') !== state.channelFilter) return false;
         if (q) {
           var hay = ((v.title || '') + ' ' + (v.channelName || '') + ' ' + getMergedNote(v.videoId)).toLowerCase();
           if (hay.indexOf(q) === -1) return false;
         }
-        var key = opKey(state.activePlaylistId, v.videoId);
+        var key = opKey(pid, v.videoId);
+        var dur = Number(v.durationSec) || 0;
         if (state.filter === 'unwatched' && v.watched) return false;
-        if (state.filter === 'short' && (Number(v.durationSec) || 0) > 600) return false;
+        if (state.filter === 'watched' && !v.watched) return false;
+        if (state.filter === 'shorts' && !(v.isShort || (dur > 0 && dur <= 65))) return false;
+        if (state.filter === 'short' && (dur <= 0 || dur > 600)) return false;
+        if (state.filter === 'long' && dur < 1800) return false;
         if (state.filter === 'noted' && !getMergedNote(v.videoId).trim()) return false;
         if (state.filter === 'queued' && !state.opsMap[key]) return false;
         return true;
       });
-    }
-
-    function renderTopChannels() {
-      var box = document.getElementById('mc-topch-box');
-      box.innerHTML = '';
-      var counts = {};
-      getCurrentVideos().forEach(function (v) {
-        var ch = (v.channelName || '').trim();
-        if (!ch) return;
-        counts[ch] = (counts[ch] || 0) + 1;
-      });
-      var sorted = Object.keys(counts)
-        .filter(function (ch) { return counts[ch] >= 2; })
-        .sort(function (a, b) { return counts[b] - counts[a]; })
-        .slice(0, 8);
-      if (sorted.length === 0) return;
-      var lbl = document.createElement('span');
-      lbl.style.fontSize = '11.5px';
-      lbl.style.color = 'var(--muted)';
-      lbl.style.fontWeight = '700';
-      lbl.textContent = msg('🏷 多いチャンネル:', '🏷 Top channels:');
-      box.appendChild(lbl);
-      sorted.forEach(function (ch) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'mc-chip' + (state.channelFilter === ch ? ' is-active' : '');
-        b.textContent = ch + ' (' + counts[ch] + ')';
-        b.addEventListener('click', function () {
-          state.channelFilter = (state.channelFilter === ch) ? '' : ch;
-          state.listLimit = 100;
-          renderListView();
-        });
-        box.appendChild(b);
-      });
+      if (state.sortBy === 'short') {
+        out.sort(function (a, b) { return (Number(a.durationSec) || 999999) - (Number(b.durationSec) || 999999); });
+      } else if (state.sortBy === 'long') {
+        out.sort(function (a, b) { return (Number(b.durationSec) || 0) - (Number(a.durationSec) || 0); });
+      } else if (state.sortBy === 'channel') {
+        out.sort(function (a, b) { return String(a.channelName || '').localeCompare(String(b.channelName || '')); });
+      }
+      return out;
     }
 
     function renderListView() {
       var listEl = document.getElementById('mc-list');
       var moreBtn = document.getElementById('mc-load-more-btn');
-      var bulkBar = document.getElementById('mc-bulk-bar');
       if (!state.pack) return;
       document.getElementById('mc-controls').style.display = 'flex';
-      renderTopChannels();
 
-      var filtered = getFilteredList();
-      if (state.channelFilter && filtered.length > 0) {
-        bulkBar.classList.add('is-show');
-        document.getElementById('mc-bulk-label').textContent = msg(
-          '「' + state.channelFilter + '」: ' + filtered.length + ' 本表示中',
-          '"' + state.channelFilter + '": ' + filtered.length + ' shown'
-        );
-      } else {
-        bulkBar.classList.remove('is-show');
+      var clearBtn = document.getElementById('mc-search-clear');
+      if (clearBtn) clearBtn.classList.toggle('is-show', Boolean(state.query));
+
+      var detailBtn = document.getElementById('mc-detail-filter-btn');
+      if (detailBtn) {
+        var hasExtra = Boolean(state.channelFilter) || state.sortBy !== 'default';
+        detailBtn.classList.toggle('has-extra', hasExtra);
       }
 
+      var filtered = getFilteredList();
+      var totalBase = getBaseVideoPool().length;
+      var extraNote = state.channelFilter ? (' · 🏷 ' + state.channelFilter) : '';
+      document.getElementById('mc-list-count-label').textContent = msg(
+        filtered.length.toLocaleString() + ' / ' + totalBase.toLocaleString() + ' 件表示' + extraNote,
+        filtered.length.toLocaleString() + ' / ' + totalBase.toLocaleString() + ' shown' + extraNote
+      );
+
+      renderSelectBars();
       listEl.innerHTML = '';
       if (filtered.length === 0) {
         listEl.innerHTML = '<div class="mc-empty">' + msg('条件に一致する動画がありません。', 'No videos match your filter.') + '</div>';
@@ -891,12 +1323,20 @@
       }
 
       filtered.slice(0, state.listLimit).forEach(function (v) {
-        var key = opKey(state.activePlaylistId, v.videoId);
+        var pid = v._playlistId || state.activePlaylistId;
+        var key = opKey(pid, v.videoId);
         var op = state.opsMap[key];
         var note = getMergedNote(v.videoId).trim();
+        var isChecked = Boolean(state.selectedKeys[key]);
 
         var item = document.createElement('div');
-        item.className = 'mc-item' + (state.activeVideo && state.activeVideo.videoId === v.videoId ? ' is-selected' : '');
+        item.className = 'mc-item'
+          + (state.activeVideo && state.activeVideo.videoId === v.videoId ? ' is-selected' : '')
+          + (state.selectMode && isChecked ? ' is-checked' : '');
+
+        var checkEl = document.createElement('span');
+        checkEl.className = 'mc-item-check';
+        checkEl.textContent = isChecked ? '✓' : '';
 
         var img = document.createElement('img');
         img.className = 'mc-item-thumb';
@@ -915,6 +1355,12 @@
         var mText = document.createElement('span');
         mText.textContent = (v.channelName || '') + ' · ' + formatSec(v.durationSec) + (v.watched ? msg(' · 視聴済', ' · Watched') : '');
         meta.appendChild(mText);
+        if (state.crossListSearch && v._playlistTitle) {
+          var bPl = document.createElement('span');
+          bPl.className = 'mc-badge';
+          bPl.textContent = '📺 ' + v._playlistTitle;
+          meta.appendChild(bPl);
+        }
         if (op && op.type === 'remove') {
           var bDel = document.createElement('span');
           bDel.className = 'mc-badge mc-badge--del';
@@ -935,9 +1381,44 @@
 
         body.appendChild(title);
         body.appendChild(meta);
+        item.appendChild(checkEl);
         item.appendChild(img);
         item.appendChild(body);
-        item.addEventListener('click', function () { openCompanion(v); });
+
+        // 長押し（450ms）で複数選択モードへシームレス突入
+        var lpTimer = null;
+        var lpTriggered = false;
+        item.addEventListener('pointerdown', function () {
+          if (state.selectMode) return;
+          lpTriggered = false;
+          lpTimer = window.setTimeout(function () {
+            lpTriggered = true;
+            state.selectedKeys[key] = v;
+            setSelectMode(true);
+          }, 450);
+        });
+        function cancelLp() {
+          if (lpTimer) { window.clearTimeout(lpTimer); lpTimer = null; }
+        }
+        item.addEventListener('pointermove', cancelLp);
+        item.addEventListener('pointerup', cancelLp);
+        item.addEventListener('pointercancel', cancelLp);
+
+        item.addEventListener('click', function () {
+          if (lpTriggered) { lpTriggered = false; return; }
+          if (state.selectMode) {
+            if (state.selectedKeys[key]) delete state.selectedKeys[key];
+            else state.selectedKeys[key] = v;
+            renderSelectBars();
+            renderListView();
+            return;
+          }
+          if (v._playlistId && v._playlistId !== state.activePlaylistId) {
+            state.activePlaylistId = v._playlistId;
+            renderPlaylists();
+          }
+          openCompanion(v);
+        });
         listEl.appendChild(item);
       });
 
@@ -946,6 +1427,24 @@
         moreBtn.textContent = msg('さらに表示（残り ' + (filtered.length - state.listLimit) + ' 本）', 'Load more (' + (filtered.length - state.listLimit) + ' left)');
       } else {
         moreBtn.style.display = 'none';
+      }
+    }
+
+    function updateSlimHeader() {
+      var slimBar = document.getElementById('mc-slim-bar');
+      var hero = document.getElementById('mc-hero');
+      var syncDot = document.getElementById('mc-sync-dot');
+      var hasPack = Boolean(state.pack);
+      slimBar.classList.toggle('is-show', hasPack);
+      hero.classList.toggle('is-collapsed', hasPack && !state.syncDrawerOpen);
+      if (syncDot) {
+        var isConn = Boolean(window.ShelfCatMobileCloud && window.ShelfCatMobileCloud.isConnected());
+        syncDot.classList.toggle('is-on', isConn);
+      }
+      if (hasPack) {
+        var curTitle = getPlaylistTitleById(state.activePlaylistId);
+        var curCnt = getCurrentVideos().length;
+        document.getElementById('mc-pl-picker-label').textContent = '📺 ' + curTitle + ' (' + curCnt + ')';
       }
     }
 
@@ -973,7 +1472,8 @@
       }
       sel.value = state.activePlaylistId;
       document.getElementById('mc-top-toolbar').style.display = 'flex';
-      document.getElementById('mc-tabs').classList.add('is-show');
+      document.getElementById('mc-tabs-row').classList.add('is-show');
+      updateSlimHeader();
       var dt = state.pack.exportedAt ? new Date(state.pack.exportedAt).toLocaleString() : '-';
       document.getElementById('mc-pack-info').textContent = msg(
         '読込済み: ' + pls.length + ' リスト（書出日時: ' + dt + '）',
@@ -1023,6 +1523,7 @@
         cloud.connect().then(function () {
           connectBtn.style.display = 'none';
           syncBtn.style.display = 'inline-block';
+          updateSlimHeader();
           showToast(msg('☁️ Google Drive に接続しました', '☁️ Connected to Google Drive'));
           return cloud.pullPack();
         }).then(function (pack) {
@@ -1114,25 +1615,156 @@
       document.getElementById('mc-meter').classList.remove('is-show');
       document.getElementById('mc-patch-bar').classList.remove('is-show');
       document.getElementById('mc-top-toolbar').style.display = 'none';
-      document.getElementById('mc-tabs').classList.remove('is-show');
+      document.getElementById('mc-tabs-row').classList.remove('is-show');
       document.getElementById('mc-controls').style.display = 'none';
+      state.syncDrawerOpen = true;
+      setSelectMode(false);
+      updateSlimHeader();
       document.getElementById('mc-pack-info').textContent = '';
       document.getElementById('mc-swipe-content').innerHTML = '<div class="mc-empty">' + msg('端末内のデータを消去しました。', 'Local data cleared.') + '</div>';
       document.getElementById('mc-list').innerHTML = '';
       showToast(msg('端末データを消去しました', 'Cleared local data'));
     });
 
+    document.getElementById('mc-pl-picker-btn').addEventListener('click', function () {
+      openPlaylistPickerSheet('switch', function (pl) {
+        state.activePlaylistId = pl.id;
+        state.channelFilter = '';
+        state.swipeFilteredOnly = false;
+        state.listLimit = 100;
+        setSelectMode(false);
+        renderPlaylists();
+        renderAllViews();
+        saveSessionToDb(false);
+      });
+    });
+
+    document.getElementById('mc-sync-drawer-btn').addEventListener('click', function () {
+      state.syncDrawerOpen = !state.syncDrawerOpen;
+      updateSlimHeader();
+    });
+
+    document.getElementById('mc-select-mode-btn').addEventListener('click', function () {
+      setSelectMode(!state.selectMode);
+    });
+
+    document.getElementById('mc-select-done-btn').addEventListener('click', function () {
+      setSelectMode(false);
+    });
+
+    document.getElementById('mc-select-all-btn').addEventListener('click', function () {
+      var filtered = getFilteredList();
+      var allSelected = filtered.length > 0 && filtered.every(function (v) {
+        return Boolean(state.selectedKeys[opKey(v._playlistId || state.activePlaylistId, v.videoId)]);
+      });
+      if (allSelected) {
+        state.selectedKeys = {};
+      } else {
+        filtered.forEach(function (v) {
+          state.selectedKeys[opKey(v._playlistId || state.activePlaylistId, v.videoId)] = v;
+        });
+      }
+      renderSelectBars();
+      renderListView();
+    });
+
+    document.getElementById('mc-sb-remove-btn').addEventListener('click', function () {
+      var keys = Object.keys(state.selectedKeys);
+      if (keys.length === 0) return;
+      keys.forEach(function (k) {
+        var v = state.selectedKeys[k];
+        if (v) queueRemove(v, true, v._playlistId || state.activePlaylistId);
+      });
+      var n = keys.length;
+      setSelectMode(false);
+      saveSessionToDb(true);
+      renderAllViews();
+      showToast(msg('🗑️ ' + n + ' 本を一括削除予約しました', '🗑️ Queued ' + n + ' videos for removal'));
+    });
+
+    document.getElementById('mc-sb-move-btn').addEventListener('click', function () {
+      var keys = Object.keys(state.selectedKeys);
+      if (keys.length === 0) return;
+      openPlaylistPickerSheet('move', function (targetPl) {
+        var moved = 0;
+        keys.forEach(function (k) {
+          var v = state.selectedKeys[k];
+          var fromPid = (v && v._playlistId) || state.activePlaylistId;
+          if (v && fromPid !== targetPl.id) {
+            queueMove(v, targetPl.id, targetPl.title || targetPl.id, true, fromPid);
+            moved++;
+          }
+        });
+        setSelectMode(false);
+        saveSessionToDb(true);
+        renderAllViews();
+        showToast(msg(
+          '📂 ' + moved + ' 本を「' + (targetPl.title || targetPl.id) + '」へ移動予約しました',
+          '📂 Queued ' + moved + ' videos to ' + (targetPl.title || targetPl.id)
+        ));
+      });
+    });
+
+    document.getElementById('mc-sb-undo-btn').addEventListener('click', function () {
+      var keys = Object.keys(state.selectedKeys);
+      if (keys.length === 0) return;
+      var cleared = 0;
+      keys.forEach(function (k) {
+        if (state.opsMap[k]) {
+          delete state.opsMap[k];
+          cleared++;
+        }
+      });
+      setSelectMode(false);
+      saveSessionToDb(true);
+      renderAllViews();
+      showToast(msg('↩ ' + cleared + ' 件の予約を取り消しました', '↩ Cleared ' + cleared + ' queued actions'));
+    });
+
+    document.getElementById('mc-sb-close-btn').addEventListener('click', function () {
+      setSelectMode(false);
+    });
+
+    document.getElementById('mc-sheet-close').addEventListener('click', closeSheet);
+    document.getElementById('mc-sheet-backdrop').addEventListener('click', function (ev) {
+      if (ev.target === ev.currentTarget) closeSheet();
+    });
+
+    document.getElementById('mc-detail-filter-btn').addEventListener('click', openDetailFilterSheet);
+
+    document.getElementById('mc-swipe-filter-clear').addEventListener('click', function () {
+      state.swipeFilteredOnly = false;
+      renderSwipeView();
+    });
+
+    document.getElementById('mc-cross-search-chk').addEventListener('change', function (ev) {
+      state.crossListSearch = Boolean(ev.target.checked);
+      state.listLimit = 100;
+      renderListView();
+    });
+
     document.getElementById('mc-playlist-select').addEventListener('change', function (ev) {
       state.activePlaylistId = ev.target.value;
       state.channelFilter = '';
       state.listLimit = 100;
+      renderPlaylists();
       renderAllViews();
       saveSessionToDb(false);
     });
 
+    var searchDebounceTimer = null;
     document.getElementById('mc-search-input').addEventListener('input', function (ev) {
       state.query = ev.target.value || '';
       state.listLimit = 100;
+      window.clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = window.setTimeout(renderListView, 140);
+    });
+
+    document.getElementById('mc-search-clear').addEventListener('click', function () {
+      state.query = '';
+      var inp = document.getElementById('mc-search-input');
+      inp.value = '';
+      inp.focus();
       renderListView();
     });
 
@@ -1143,20 +1775,6 @@
         document.querySelectorAll('#mc-filter-chips .mc-chip').forEach(function (c) { c.classList.toggle('is-active', c === chip); });
         renderListView();
       });
-    });
-
-    document.getElementById('mc-bulk-remove-btn').addEventListener('click', function () {
-      var list = getFilteredList();
-      if (list.length === 0) return;
-      list.forEach(function (v) { queueRemove(v, true); });
-      saveSessionToDb(true);
-      renderAllViews();
-      showToast(msg('🗑️ ' + list.length + ' 本を一括削除予約しました', '🗑️ Queued ' + list.length + ' videos for removal'));
-    });
-
-    document.getElementById('mc-bulk-clear-ch-btn').addEventListener('click', function () {
-      state.channelFilter = '';
-      renderListView();
     });
 
     document.getElementById('mc-load-more-btn').addEventListener('click', function () {
