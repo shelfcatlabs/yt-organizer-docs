@@ -170,6 +170,8 @@
     .mc-tray-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 12.5px; color: var(--muted); }
     .mc-reconnect { display: none; width: 100%; margin-bottom: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(217, 72, 59, 0.45); background: #fff4f2; color: var(--text-strong); font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
     .mc-reconnect.is-show { display: block; }
+    /* 一覧がまだ無い端末（QR で開いた直後など）は、接続ボタンを大きくする */
+    .mc-hero:not(.has-pack) #mc-cloud-connect-btn { width: 100%; padding: 14px 16px; font-size: 16px; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -212,8 +214,8 @@
         </div>
         <div class="mc-row">
           <button type="button" class="btn btn--sm" id="mc-cloud-connect-btn" style="display:none;">
-            <span data-lang="ja">☁️ Google で接続</span>
-            <span data-lang="en">☁️ Connect Google</span>
+            <span data-lang="ja">☁️ Google で接続して一覧を読む</span>
+            <span data-lang="en">☁️ Connect Google and load your lists</span>
           </button>
           <button type="button" class="btn btn--sm" id="mc-cloud-sync-btn" style="display:none;">
             <span data-lang="ja">🔄 最新を同期</span>
@@ -1641,6 +1643,7 @@
       var hasPack = Boolean(state.pack);
       slimBar.classList.toggle('is-show', hasPack);
       hero.classList.toggle('is-collapsed', hasPack && !state.syncDrawerOpen);
+      hero.classList.toggle('has-pack', hasPack);
       if (syncDot) {
         var isConn = Boolean(window.ShelfCatMobileCloud && window.ShelfCatMobileCloud.isConnected());
         syncDot.classList.toggle('is-on', isConn);
