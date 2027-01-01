@@ -96,7 +96,7 @@
 
   function findAppDataFileId(filename) {
     var q = encodeURIComponent("name='" + filename + "' and 'appDataFolder' in parents and trashed=false");
-    var url = 'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id,name,modifiedTime)&q=' + q;
+    var url = 'https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&orderBy=modifiedTime%20desc&fields=files(id,name,modifiedTime)&q=' + q;
     return driveFetch(url, { method: 'GET' })
       .then(function (res) { return res.json(); })
       .then(function (data) {
