@@ -144,9 +144,25 @@
     .mc-player-card.is-open.is-mini { position: sticky; top: 0; z-index: 30; padding: 8px; box-shadow: 0 8px 20px rgba(38, 20, 9, 0.18); }
     .mc-player-card.is-mini .mc-player-head { margin-bottom: 6px; align-items: center; }
     .mc-player-card.is-mini .mc-player-title { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-    .mc-player-card.is-mini .mc-player-frame-wrap { max-width: calc(30vh * 16 / 9); margin: 0 auto; }
-    .mc-player-card.is-mini > :not(.mc-player-head):not(.mc-player-frame-wrap):not(.mc-embed-fallback) { display: none; }
+    .mc-player-card.is-mini .mc-player-frame-wrap { width: var(--mc-vw, 100%); margin: 0 auto; }
+    .mc-player-card.is-mini > :not(.mc-player-head):not(.mc-player-frame-wrap):not(.mc-embed-fallback):not(.mc-size-handle) { display: none; }
     .mc-player-card.is-mini .mc-player-head .mc-item-meta { display: none; }
+    /* 見出しのボタンは縮めない（曲名が長いと縦書きに潰れるため） */
+    .mc-player-head > div:first-child { flex: 1; min-width: 0; }
+    .mc-player-head-btns { flex-shrink: 0; flex-wrap: nowrap; }
+    .mc-player-head-btns .btn { white-space: nowrap; }
+    #mc-mini-remove-btn, .mc-size-handle { display: none; }
+    .mc-player-card.is-mini #mc-mini-remove-btn { display: inline-block; }
+    /* 大きさの変更：動画の上の指はプレーヤーに渡るので、周りの余白とつまみで受ける */
+    .mc-player-card.is-mini { touch-action: pan-y; }
+    .mc-player-card.is-mini .mc-size-handle { display: block; width: 100%; padding: 5px 0 1px; border: 0; background: transparent; color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: ns-resize; touch-action: none; user-select: none; -webkit-user-select: none; }
+    /* 小さくしたら、空いた右側に曲名とボタンを並べる（動画の要素は動かさない） */
+    .mc-player-card.is-open.is-mini.is-small { display: grid; grid-template-columns: var(--mc-vw) minmax(0, 1fr); column-gap: 8px; align-items: start; }
+    .mc-player-card.is-mini.is-small .mc-player-frame-wrap { grid-column: 1; grid-row: 1; width: 100%; margin: 0; }
+    .mc-player-card.is-mini.is-small .mc-player-head { grid-column: 2; grid-row: 1; flex-direction: column; align-items: stretch; gap: 4px; margin: 0; }
+    .mc-player-card.is-mini.is-small .mc-player-title { -webkit-line-clamp: 2; }
+    .mc-player-card.is-mini.is-small .mc-player-head-btns { flex-wrap: wrap; gap: 4px; }
+    .mc-player-card.is-mini.is-small .mc-size-handle, .mc-player-card.is-mini.is-small .mc-embed-fallback { grid-column: 1 / -1; }
     .mc-select-bar-count { font-size: 13px; font-weight: 800; }
     .mc-select-bar-btns { display: flex; flex-wrap: wrap; gap: 6px; }
     .mc-sb-btn { border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff; border-radius: 9px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
@@ -350,12 +366,17 @@
           <p class="mc-player-title" id="mc-player-title"></p>
           <div class="mc-item-meta" id="mc-player-meta"></div>
         </div>
-        <div class="mc-row" style="flex-wrap:nowrap;">
+        <div class="mc-row mc-player-head-btns">
           <button type="button" class="btn btn--ghost btn--sm" id="mc-player-expand"></button>
+          <button type="button" class="btn btn--ghost btn--sm" id="mc-mini-remove-btn"></button>
           <button type="button" class="btn btn--ghost btn--sm" id="mc-player-close">✕</button>
         </div>
       </div>
       <div class="mc-player-frame-wrap"><div id="mc-yt-player"></div></div>
+      <button type="button" class="mc-size-handle" id="mc-size-handle">
+        <span data-lang="ja">⇕ 大きさ（引っぱる・押す）</span>
+        <span data-lang="en">⇕ Size (drag or tap)</span>
+      </button>
       <div class="mc-embed-fallback" id="mc-embed-fallback">
         <span data-lang="ja">埋め込み再生が制限された動画です。</span>
         <span data-lang="en">Embedding is disabled by the uploader.</span>
@@ -894,6 +915,9 @@
       document.getElementById('mc-toggle-remove-btn').textContent = (existing && existing.type === 'remove')
         ? msg('↩ 削除予約を取消', '↩ Undo Remove')
         : msg('🗑️ 削除予約', '🗑️ Queue Remove');
+      document.getElementById('mc-mini-remove-btn').textContent = (existing && existing.type === 'remove')
+        ? msg('↩ 取消', '↩ Undo')
+        : msg('🗑️ 予約', '🗑️ Queue');
     }
 
     function openCompanion(video) {
@@ -921,6 +945,95 @@
       document.getElementById('mc-player-expand').textContent = state.playerExpanded
         ? msg('▲ 小さく', '▲ Shrink')
         : msg('📝 メモ', '📝 Notes');
+      applyMiniSize();
+    }
+
+    /* ===== 小さい再生画面の大きさ ===== */
+    var MINI_SIZE_KEY = 'shelfcat_mobile_mini_width';
+    var miniWidth = Number(window.localStorage.getItem(MINI_SIZE_KEY)) || 0; // 0 は最大
+
+    function miniSizeRange() {
+      var inner = document.getElementById('mc-player-card').clientWidth - 16;
+      var min = Math.min(200, inner); // YouTube の埋め込みは幅 200px が下限の目安
+      var max = Math.max(min, Math.min(inner, Math.round(window.innerHeight * 0.3 * 16 / 9)));
+      return { inner: inner, min: min, max: max };
+    }
+
+    function applyMiniSize() {
+      var card = document.getElementById('mc-player-card');
+      if (!card.classList.contains('is-mini') || !card.clientWidth) {
+        card.classList.remove('is-small');
+        return;
+      }
+      var r = miniSizeRange();
+      var w = miniWidth ? Math.max(r.min, Math.min(r.max, miniWidth)) : r.max;
+      card.style.setProperty('--mc-vw', w + 'px');
+      // 右側にボタンが並ぶだけの幅が空いたら横並びにする
+      card.classList.toggle('is-small', r.inner - w >= 110);
+    }
+
+    function setMiniWidth(w) {
+      var r = miniSizeRange();
+      miniWidth = w >= r.max ? 0 : Math.max(r.min, Math.round(w));
+      window.localStorage.setItem(MINI_SIZE_KEY, String(miniWidth));
+      applyMiniSize();
+    }
+
+    function currentMiniWidth() {
+      return document.querySelector('#mc-player-card .mc-player-frame-wrap').offsetWidth;
+    }
+
+    function bindMiniResize() {
+      var card = document.getElementById('mc-player-card');
+      var handle = document.getElementById('mc-size-handle');
+      var drag = null;
+      var pinch = null;
+      var dragged = false;
+      var distance = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
+
+      handle.addEventListener('pointerdown', function (ev) {
+        if (!ev.isPrimary) return;
+        dragged = false;
+        drag = { y: ev.clientY, w: currentMiniWidth() };
+        try { handle.setPointerCapture(ev.pointerId); } catch (_e) { /* 無視 */ }
+      });
+      handle.addEventListener('pointermove', function (ev) {
+        if (!drag || pinch) return;
+        var dy = ev.clientY - drag.y;
+        if (Math.abs(dy) > 6) dragged = true;
+        if (dragged) setMiniWidth(drag.w + dy * 16 / 9);
+      });
+      ['pointerup', 'pointercancel'].forEach(function (type) {
+        handle.addEventListener(type, function () { drag = null; });
+      });
+      // 押すだけのときは 大 → 中 → 小 の順に切り替える
+      handle.addEventListener('click', function () {
+        if (dragged) {
+          dragged = false;
+          return;
+        }
+        var r = miniSizeRange();
+        var mid = Math.round((r.min + r.max) / 2);
+        var w = currentMiniWidth();
+        setMiniWidth(w > mid + 2 ? mid : (w > r.min + 2 ? r.min : r.max));
+      });
+
+      card.addEventListener('touchstart', function (ev) {
+        if (ev.touches.length === 2 && card.classList.contains('is-mini')) {
+          pinch = { d: distance(ev.touches), w: currentMiniWidth() };
+          dragged = true;
+        }
+      }, { passive: true });
+      card.addEventListener('touchmove', function (ev) {
+        if (!pinch || ev.touches.length !== 2) return;
+        ev.preventDefault();
+        if (pinch.d > 0) setMiniWidth(pinch.w * distance(ev.touches) / pinch.d);
+      }, { passive: false });
+      ['touchend', 'touchcancel'].forEach(function (type) {
+        card.addEventListener(type, function (ev) { if (ev.touches.length < 2) pinch = null; }, { passive: true });
+      });
+
+      window.addEventListener('resize', applyMiniSize);
     }
 
     /* ===== スワイプ仕分け UI ===== */
@@ -1958,6 +2071,12 @@
       state.playerExpanded = !state.playerExpanded;
       updatePlayerMode();
       if (state.playerExpanded) document.getElementById('mc-player-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    bindMiniResize();
+
+    document.getElementById('mc-mini-remove-btn').addEventListener('click', function () {
+      document.getElementById('mc-toggle-remove-btn').click();
     });
 
     document.getElementById('mc-sb-remove-btn').addEventListener('click', function () {
