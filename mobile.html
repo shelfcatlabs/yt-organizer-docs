@@ -95,6 +95,11 @@
     .mc-sync-toggle-btn { position: relative; flex-shrink: 0; }
     .mc-sync-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; margin-right: 4px; vertical-align: middle; }
     .mc-sync-dot.is-on { background: #10b981; }
+    .mc-status { display: none; align-items: center; gap: 8px; margin-bottom: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+    .mc-status.is-show { display: flex; }
+    .mc-status-lines { flex: 1; min-width: 0; }
+    .mc-status-conn, .mc-status-queue { font-weight: 800; color: var(--text-strong); }
+    .mc-status .btn { flex-shrink: 0; white-space: nowrap; }
     .mc-hero.is-collapsed { display: none; }
     .mc-tabs-row { display: none; gap: 6px; align-items: center; margin-bottom: 10px; }
     .mc-tabs-row.is-show { display: flex; }
@@ -226,6 +231,16 @@
       <button type="button" class="btn btn--ghost btn--sm mc-sync-toggle-btn" id="mc-sync-drawer-btn">
         <span class="mc-sync-dot" id="mc-sync-dot"></span><span data-lang="ja">同期</span><span data-lang="en">Sync</span>
       </button>
+    </div>
+
+    <div class="mc-status" id="mc-status" role="status">
+      <div class="mc-status-lines">
+        <div class="mc-status-conn"><span class="mc-sync-dot" id="mc-status-dot"></span><span id="mc-status-conn"></span></div>
+        <div id="mc-status-pc"></div>
+        <div class="mc-status-queue" id="mc-status-queue"></div>
+        <div id="mc-status-applied"></div>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="mc-status-refresh"></button>
     </div>
 
     <section class="mc-hero" id="mc-hero">
@@ -560,6 +575,8 @@
       anchorKey: '',
       // Drive へまだ送れていない変更がある
       pendingPush: false,
+      checkedAt: 0,
+      lastApplied: null,
       rev: 0,
       dataSaver: false,
       listLimit: 100,
@@ -641,6 +658,48 @@
       }
     }
 
+    function shortTime(ts) {
+      return new Date(ts).toLocaleString(isJa() ? 'ja-JP' : 'en-US', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+
+    // 接続状況・PC の一覧の時刻・予約がどこまで進んだかをまとめて出す
+    function renderStatus() {
+      var box = document.getElementById('mc-status');
+      box.classList.toggle('is-show', Boolean(state.pack));
+      if (!state.pack) return;
+      var cloud = window.ShelfCatMobileCloud;
+      var usable = Boolean(cloud && cloud.isConfigured());
+      var connected = usable && cloud.isConnected();
+      var used = false;
+      try { used = window.localStorage.getItem(CONNECTED_KEY) === '1'; } catch (_e) { /* 無視 */ }
+
+      document.getElementById('mc-status-dot').classList.toggle('is-on', connected);
+      var conn = connected ? msg('Google Drive に接続中', 'Connected to Google Drive')
+        : (used ? msg('Google の接続が切れています', 'Google sign-in expired') : msg('Google Drive 未接続', 'Not connected to Google Drive'));
+      if (connected && state.checkedAt) conn += msg('（確認 ' + shortTime(state.checkedAt) + '）', ' (checked ' + shortTime(state.checkedAt) + ')');
+      document.getElementById('mc-status-conn').textContent = conn;
+      document.getElementById('mc-status-pc').textContent = state.pack.exportedAt
+        ? msg('PC の一覧：' + shortTime(state.pack.exportedAt) + ' 時点', 'PC list as of ' + shortTime(state.pack.exportedAt))
+        : msg('PC の一覧：時刻なし', 'PC list: no timestamp');
+
+      var count = Object.keys(state.opsMap).length;
+      var queue;
+      if (state.pendingPush && used) queue = msg('📤 未送信の変更があります', '📤 Changes not sent yet') + (count ? msg('（予約 ' + count + ' 件）', ' (' + count + ' queued)') : '');
+      else if (!count) queue = msg('予約はありません', 'Nothing queued');
+      else if (used) queue = msg('⏳ PC の実行待ち：' + count + ' 件（送信済み）', '⏳ Waiting for PC: ' + count + ' (sent)');
+      else queue = msg('予約 ' + count + ' 件（ファイルで PC へ渡してください）', count + ' queued (pass to PC as a file)');
+      document.getElementById('mc-status-queue').textContent = queue;
+
+      var done = state.lastApplied;
+      document.getElementById('mc-status-applied').textContent = done
+        ? msg('✅ PC で実行済み：' + done.n + ' 件（' + shortTime(done.at) + ' に確認）', '✅ Done on PC: ' + done.n + ' (seen ' + shortTime(done.at) + ')')
+        : '';
+
+      var btn = document.getElementById('mc-status-refresh');
+      btn.style.display = usable ? '' : 'none';
+      btn.textContent = connected ? msg('🔄 更新', '🔄 Refresh') : msg('☁️ 接続', '☁️ Connect');
+    }
+
     // 送信は順番に行う。送信中に次の変更があった場合は未送信のままにする
     function pushPending() {
       pushChain = pushChain.catch(function () {}).then(function () {
@@ -659,7 +718,9 @@
     function syncCloud(force) {
       if (!isCloudConnected()) return Promise.resolve(null);
       return window.ShelfCatMobileCloud.pullPack().then(function (pack) {
+        state.checkedAt = Date.now();
         if (pack && (force || !state.pack || pack.exportedAt !== state.pack.exportedAt)) loadPackObject(pack, true);
+        renderStatus();
         if (!force && !state.pendingPush) return pack;
         return pushPending().then(function () { return pack; });
       });
@@ -681,6 +742,7 @@
 
     function saveSessionToDb(triggerCloud) {
       if (triggerCloud) { state.pendingPush = true; state.rev++; }
+      renderStatus();
       openDb().then(function (db) {
         if (!db) return;
         var tx = db.transaction(STORE_NAME, 'readwrite');
@@ -692,6 +754,8 @@
           dataSaver: state.dataSaver,
           gridView: state.gridView,
           pendingPush: state.pendingPush,
+          checkedAt: state.checkedAt,
+          lastApplied: state.lastApplied,
           swipeSkipped: state.swipeSkipped
         }, STATE_KEY);
       }).catch(function () {});
@@ -1802,6 +1866,7 @@
         }).length;
         document.getElementById('mc-pl-picker-label').textContent = '📺 ' + curTitle + ' (' + curCnt + ')';
       }
+      renderStatus();
     }
 
     function renderPlaylists() {
@@ -1856,9 +1921,14 @@
       // PC で実行済みの予約を取り下げる（残すと次の自動保存で再送してしまう）
       var applied = {};
       (pack.appliedOpIds || []).forEach(function (id) { applied[id] = true; });
+      var doneCount = 0;
       Object.keys(state.opsMap).forEach(function (k) {
-        if (applied[state.opsMap[k].id]) delete state.opsMap[k];
+        if (applied[state.opsMap[k].id]) {
+          delete state.opsMap[k];
+          doneCount++;
+        }
       });
+      if (doneCount) state.lastApplied = { n: doneCount, at: Date.now() };
       state.activeVideo = null;
       state.channelFilter = '';
       state.listLimit = 100;
@@ -1913,6 +1983,10 @@
         }).catch(failToast('Google Drive 接続に失敗しました', 'Google Drive sign-in failed'));
       }
       connectBtn.addEventListener('click', connectAndSync);
+      document.getElementById('mc-status-refresh').addEventListener('click', function () {
+        if (cloud.isConnected()) syncBtn.click();
+        else connectAndSync();
+      });
       document.getElementById('mc-reconnect-btn').addEventListener('click', connectAndSync);
       syncBtn.addEventListener('click', function () {
         syncCloud(true).then(function (pack) {
@@ -1996,6 +2070,8 @@
       state.swipeHistory = [];
       state.activeVideo = null;
       state.pendingPush = false;
+      state.checkedAt = 0;
+      state.lastApplied = null;
       clearSessionDb();
       document.getElementById('mc-player-card').classList.remove('is-open');
       document.getElementById('mc-meter').classList.remove('is-show');
@@ -2296,6 +2372,8 @@
       if (saved) {
         state.gridView = Boolean(saved.gridView);
         state.pendingPush = Boolean(saved.pendingPush);
+        state.checkedAt = Number(saved.checkedAt) || 0;
+        state.lastApplied = saved.lastApplied || null;
         state.dataSaver = Boolean(saved.dataSaver);
         document.getElementById('mc-datasaver-chk').checked = state.dataSaver;
         document.getElementById('mc-root').classList.toggle('is-data-saver', state.dataSaver);
